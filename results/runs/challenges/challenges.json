@@ -1,7 +1,7 @@
 {
   "manifest": {
-    "git_sha": "50777f0",
-    "git_dirty": false,
+    "git_sha": "c535377",
+    "git_dirty": true,
     "config": {
       "seed": 0,
       "seeds": [
@@ -13,8 +13,8 @@
     },
     "config_hash": "fce76727e3",
     "fingerprints": {
-      "source": "76eebacf7b66",
-      "prompts": "f9352f57f9ee",
+      "source": "da50b6e83e6e",
+      "prompts": "714f78a3a556",
       "tasks": "31cf06aeb6b9"
     }
   },
@@ -771,6 +771,210 @@
     },
     {
       "system": "static_cost_aware",
+      "case": "budget-3-components-3",
+      "min_components": 3,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "REPLAN_LOCAL_ACCOMMODATION",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 9,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-1-components-0",
+      "min_components": 1,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 2,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-1-components-1",
+      "min_components": 1,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 2,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-1-components-2",
+      "min_components": 1,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 2,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-1-components-3",
+      "min_components": 1,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 2,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-2-components-0",
+      "min_components": 2,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 3,
+      "excess_edits": 5,
+      "edit_optimal_preservation": 0.5
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-2-components-1",
+      "min_components": 2,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 3,
+      "excess_edits": 5,
+      "edit_optimal_preservation": 0.5
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-2-components-2",
+      "min_components": 2,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 3,
+      "excess_edits": 5,
+      "edit_optimal_preservation": 0.5
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-2-components-3",
+      "min_components": 2,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 3,
+      "excess_edits": 5,
+      "edit_optimal_preservation": 0.5
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-3-components-0",
+      "min_components": 3,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "REPLAN_LOCAL_ACCOMMODATION",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 9,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-3-components-1",
+      "min_components": 3,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "REPLAN_LOCAL_ACCOMMODATION",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 9,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
+      "case": "budget-3-components-2",
+      "min_components": 3,
+      "success": true,
+      "actions": [
+        "REPLAN_LOCAL_TRANSPORT",
+        "VERIFY",
+        "REPLAN_LOCAL_MEALS",
+        "VERIFY",
+        "REPLAN_LOCAL_ACCOMMODATION",
+        "VERIFY",
+        "STOP"
+      ],
+      "terminal": "STOP",
+      "minimum_edits": 9,
+      "excess_edits": 0,
+      "edit_optimal_preservation": 1.0
+    },
+    {
+      "system": "static_ask_first",
       "case": "budget-3-components-3",
       "min_components": 3,
       "success": true,

@@ -1,0 +1,2098 @@
+{
+ "manifest": {
+  "git_sha": "c535377",
+  "git_dirty": true,
+  "config": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "split": "test",
+   "limit": null,
+   "skip_recovery": true,
+   "model_suffix": "",
+   "call_cap": null,
+   "systems": [
+    "always_global",
+    "bc_aug_dagger3",
+    "llm_coordinator",
+    "single_agent",
+    "static_ask_first",
+    "static_cost_aware"
+   ],
+   "llm": {
+    "provider": "openai",
+    "model": "gpt-oss-120b",
+    "endpoint": "https://openai.rc.asu.edu/v1",
+    "temperature": 0.0,
+    "effort": "high"
+   },
+   "models": "68f7d13117d8"
+  },
+  "config_hash": "c9d17b9f64",
+  "fingerprints": {
+   "source": "8d52cb8ed1a6",
+   "prompts": "714f78a3a556",
+   "tasks": "31cf06aeb6b9"
+  }
+ },
+ "systems": {
+  "always_global": {
+   "summary": {
+    "episodes": {
+     "mean": 276,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.6533775549846977,
+     "std": 0.0
+    },
+    "edit_rate": {
+     "mean": 0.4167582417582417,
+     "std": 0.0
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.225,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 4.192857142857143,
+     "std": 0.0
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.6365356022945309,
+     "std": 0.0
+    },
+    "edit_scored_turns": {
+     "mean": 560,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 4.187227866473149,
+     "std": 0.0
+    },
+    "tool_calls_per_turn": {
+     "mean": 3.0,
+     "std": 0.0
+    },
+    "est_tokens_per_turn": {
+     "mean": 6056.168359941945,
+     "std": 0.0
+    },
+    "steps_per_turn": {
+     "mean": 3.0,
+     "std": 0.0
+    },
+    "tracker_accuracy": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 4.970972423802612,
+     "std": 0.0
+    },
+    "measured_tokens_per_turn": {
+     "mean": 9500.764876632802,
+     "std": 0.0
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 468,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 4.477157360406092,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.652829164631195,
+     "edit_scored_turns": 394,
+     "minimum_edits": 1.5558375634517767,
+     "excess_edits": 4.477157360406092,
+     "edit_optimal_preservation": 0.6013228029725491,
+     "llm_calls_per_turn": 4.1581196581196584
+    },
+    "delete": {
+     "turns": 49,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 4.408163265306122,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6609105180533752,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.0,
+     "excess_edits": 4.408163265306122,
+     "edit_optimal_preservation": 0.6609105180533752,
+     "llm_calls_per_turn": 4.0
+    },
+    "replace": {
+     "turns": 102,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 2.830769230769231,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.7197802197802198,
+     "edit_scored_turns": 65,
+     "minimum_edits": 0.7230769230769231,
+     "excess_edits": 2.830769230769231,
+     "edit_optimal_preservation": 0.7717948717948717,
+     "llm_calls_per_turn": 4.362745098039215
+    },
+    "reprioritize": {
+     "turns": 70,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.5384615384615383,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.567430966469428,
+     "edit_scored_turns": 52,
+     "minimum_edits": 0.5,
+     "excess_edits": 3.5384615384615383,
+     "edit_optimal_preservation": 0.7112975165859781,
+     "llm_calls_per_turn": 4.257142857142857
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 62,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 2.5,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6840659340659341,
+     "edit_scored_turns": 28,
+     "minimum_edits": 0.5714285714285714,
+     "excess_edits": 2.5,
+     "edit_optimal_preservation": 0.8001373626373628,
+     "llm_calls_per_turn": 4.548387096774194
+    },
+    "cuisine": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 6.486111111111111,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6137820512820513,
+     "edit_scored_turns": 144,
+     "minimum_edits": 0.7361111111111112,
+     "excess_edits": 6.486111111111111,
+     "edit_optimal_preservation": 0.47084223646723644,
+     "llm_calls_per_turn": 4.013698630136986
+    },
+    "house_rule": {
+     "turns": 91,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.026666666666667,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.7596581196581196,
+     "edit_scored_turns": 75,
+     "minimum_edits": 0.4,
+     "excess_edits": 3.026666666666667,
+     "edit_optimal_preservation": 0.7596581196581197,
+     "llm_calls_per_turn": 4.175824175824176
+    },
+    "min_rating": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 4.868852459016393,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.494295231180477,
+     "edit_scored_turns": 122,
+     "minimum_edits": 3.4508196721311477,
+     "excess_edits": 4.868852459016393,
+     "edit_optimal_preservation": 0.49722263164886116,
+     "llm_calls_per_turn": 4.164383561643835
+    },
+    "priority": {
+     "turns": 73,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.4545454545454546,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.5826340326340327,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.4727272727272727,
+     "excess_edits": 3.4545454545454546,
+     "edit_optimal_preservation": 0.7186533163805892,
+     "llm_calls_per_turn": 4.2465753424657535
+    },
+    "room_type": {
+     "turns": 74,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.8727272727272728,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.85,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.4727272727272727,
+     "excess_edits": 1.8727272727272728,
+     "edit_optimal_preservation": 0.85,
+     "llm_calls_per_turn": 4.256756756756757
+    },
+    "transport": {
+     "turns": 97,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 2.8395061728395063,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.7688854355521021,
+     "edit_scored_turns": 81,
+     "minimum_edits": 0.7530864197530864,
+     "excess_edits": 2.8395061728395063,
+     "edit_optimal_preservation": 0.7696710696710696,
+     "llm_calls_per_turn": 4.164948453608248
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 69,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.9074074074074074,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6873548262437149,
+     "edit_scored_turns": 54,
+     "minimum_edits": 0.8148148148148148,
+     "excess_edits": 3.9074074074074074,
+     "edit_optimal_preservation": 0.6783921839477395,
+     "llm_calls_per_turn": 4.217391304347826
+    },
+    "turn 1": {
+     "turns": 276,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 4.695652173913044,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.594802661107009,
+     "edit_scored_turns": 230,
+     "minimum_edits": 1.4173913043478261,
+     "excess_edits": 4.695652173913044,
+     "edit_optimal_preservation": 0.5854082511691208,
+     "llm_calls_per_turn": 4.166666666666667
+    },
+    "turn 2": {
+     "turns": 210,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.7988505747126435,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6933474730888525,
+     "edit_scored_turns": 174,
+     "minimum_edits": 1.3333333333333333,
+     "excess_edits": 3.7988505747126435,
+     "edit_optimal_preservation": 0.6665959678890713,
+     "llm_calls_per_turn": 4.171428571428572
+    },
+    "turn 3": {
+     "turns": 134,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.8823529411764706,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6992862529627237,
+     "edit_scored_turns": 102,
+     "minimum_edits": 0.8235294117647058,
+     "excess_edits": 3.8823529411764706,
+     "edit_optimal_preservation": 0.6783839526486585,
+     "llm_calls_per_turn": 4.2388059701492535
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 66,
+     "final_pass_rate": 1.0
+    },
+    "L=2": {
+     "episodes": 76,
+     "final_pass_rate": 1.0
+    },
+    "L=3": {
+     "episodes": 65,
+     "final_pass_rate": 1.0
+    },
+    "L=4 (held-out)": {
+     "episodes": 69,
+     "final_pass_rate": 1.0
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 689,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 4.192857142857143,
+     "global_replan_rate": 1.0,
+     "unaffected_preserved": 0.6533775549846977,
+     "edit_scored_turns": 560,
+     "minimum_edits": 1.225,
+     "excess_edits": 4.192857142857143,
+     "edit_optimal_preservation": 0.6365356022945309,
+     "llm_calls_per_turn": 4.187227866473149
+    }
+   },
+   "recovery": {},
+   "llm_usage": {
+    "requests": 3425,
+    "calls": 0,
+    "cache_hits": 3425,
+    "errors": 0,
+    "tokens": 6546027,
+    "billed_input_tokens": 0,
+    "billed_output_tokens": 0,
+    "fallbacks": {
+     "meals": 170,
+     "accommodation": 221,
+     "attractions": 3
+    },
+    "fallback_rate": 0.11503649635036496,
+    "degraded": true
+   }
+  },
+  "static_cost_aware": {
+   "summary": {
+    "episodes": {
+     "mean": 276,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.9604253633271491,
+     "std": 0.0
+    },
+    "edit_rate": {
+     "mean": 0.18914835164835167,
+     "std": 0.0
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.2535714285714286,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 1.2053571428571428,
+     "std": 0.0
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.8924212791177076,
+     "std": 0.0
+    },
+    "edit_scored_turns": {
+     "mean": 560,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 0.001451378809869376,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 0.8461538461538461,
+     "std": 0.0
+    },
+    "tool_calls_per_turn": {
+     "mean": 0.637155297532656,
+     "std": 0.0
+    },
+    "est_tokens_per_turn": {
+     "mean": 1297.677793904209,
+     "std": 0.0
+    },
+    "steps_per_turn": {
+     "mean": 2.941944847605225,
+     "std": 0.0
+    },
+    "tracker_accuracy": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 1.629898403483309,
+     "std": 0.0
+    },
+    "measured_tokens_per_turn": {
+     "mean": 3088.912917271408,
+     "std": 0.0
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 468,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.5812182741116751,
+     "global_replan_rate": 0.002136752136752137,
+     "unaffected_preserved": 0.9437517854396027,
+     "edit_scored_turns": 394,
+     "minimum_edits": 1.5888324873096447,
+     "excess_edits": 1.5812182741116751,
+     "edit_optimal_preservation": 0.8582868203426579,
+     "llm_calls_per_turn": 0.9423076923076923
+    },
+    "delete": {
+     "turns": 49,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.0,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.0
+    },
+    "replace": {
+     "turns": 102,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.6307692307692307,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 65,
+     "minimum_edits": 0.7846153846153846,
+     "excess_edits": 0.6307692307692307,
+     "edit_optimal_preservation": 0.9469696969696969,
+     "llm_calls_per_turn": 0.8823529411764706
+    },
+    "reprioritize": {
+     "turns": 70,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.21153846153846154,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 52,
+     "minimum_edits": 0.4807692307692308,
+     "excess_edits": 0.21153846153846154,
+     "edit_optimal_preservation": 0.9814976689976689,
+     "llm_calls_per_turn": 0.7428571428571429
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 62,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.14285714285714285,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 28,
+     "minimum_edits": 0.75,
+     "excess_edits": 0.14285714285714285,
+     "edit_optimal_preservation": 0.987012987012987,
+     "llm_calls_per_turn": 0.8709677419354839
+    },
+    "cuisine": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.1458333333333335,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 144,
+     "minimum_edits": 0.7361111111111112,
+     "excess_edits": 3.1458333333333335,
+     "edit_optimal_preservation": 0.7378472222222221,
+     "llm_calls_per_turn": 0.7534246575342466
+    },
+    "house_rule": {
+     "turns": 91,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 75,
+     "minimum_edits": 0.44,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.7142857142857143
+    },
+    "min_rating": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.6967213114754098,
+     "global_replan_rate": 0.00684931506849315,
+     "unaffected_preserved": 0.8198362429919807,
+     "edit_scored_turns": 122,
+     "minimum_edits": 3.4836065573770494,
+     "excess_edits": 1.6967213114754098,
+     "edit_optimal_preservation": 0.8264891301776548,
+     "llm_calls_per_turn": 1.1712328767123288
+    },
+    "priority": {
+     "turns": 73,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.2,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.45454545454545453,
+     "excess_edits": 0.2,
+     "edit_optimal_preservation": 0.9825068870523415,
+     "llm_calls_per_turn": 0.7123287671232876
+    },
+    "room_type": {
+     "turns": 74,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.4727272727272727,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.8648648648648649
+    },
+    "transport": {
+     "turns": 97,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9977553310886643,
+     "edit_scored_turns": 81,
+     "minimum_edits": 0.8148148148148148,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.6907216494845361
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 69,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0,
+     "global_replan_rate": 0.014492753623188406,
+     "unaffected_preserved": 0.968527871305649,
+     "edit_scored_turns": 54,
+     "minimum_edits": 0.9074074074074074,
+     "excess_edits": 1.0,
+     "edit_optimal_preservation": 0.912186681631126,
+     "llm_calls_per_turn": 0.855072463768116
+    },
+    "turn 1": {
+     "turns": 276,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.3608695652173912,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9548583662714096,
+     "edit_scored_turns": 230,
+     "minimum_edits": 1.4173913043478261,
+     "excess_edits": 1.3608695652173912,
+     "edit_optimal_preservation": 0.8781502917372483,
+     "llm_calls_per_turn": 0.8695652173913043
+    },
+    "turn 2": {
+     "turns": 210,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.1724137931034482,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9578417591348626,
+     "edit_scored_turns": 174,
+     "minimum_edits": 1.3563218390804597,
+     "excess_edits": 1.1724137931034482,
+     "edit_optimal_preservation": 0.894388051284603,
+     "llm_calls_per_turn": 0.819047619047619
+    },
+    "turn 3": {
+     "turns": 134,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0196078431372548,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9730961576549811,
+     "edit_scored_turns": 102,
+     "minimum_edits": 0.8921568627450981,
+     "excess_edits": 1.0196078431372548,
+     "edit_optimal_preservation": 0.9107818379877203,
+     "llm_calls_per_turn": 0.835820895522388
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 66,
+     "final_pass_rate": 1.0
+    },
+    "L=2": {
+     "episodes": 76,
+     "final_pass_rate": 1.0
+    },
+    "L=3": {
+     "episodes": 65,
+     "final_pass_rate": 1.0
+    },
+    "L=4 (held-out)": {
+     "episodes": 69,
+     "final_pass_rate": 1.0
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 689,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.2053571428571428,
+     "global_replan_rate": 0.001451378809869376,
+     "unaffected_preserved": 0.9604253633271491,
+     "edit_scored_turns": 560,
+     "minimum_edits": 1.2535714285714286,
+     "excess_edits": 1.2053571428571428,
+     "edit_optimal_preservation": 0.8924212791177076,
+     "llm_calls_per_turn": 0.8461538461538461
+    }
+   },
+   "recovery": {},
+   "llm_usage": {
+    "requests": 1123,
+    "calls": 0,
+    "cache_hits": 1123,
+    "errors": 0,
+    "tokens": 2128261,
+    "billed_input_tokens": 0,
+    "billed_output_tokens": 0,
+    "fallbacks": {
+     "meals": 109,
+     "accommodation": 64
+    },
+    "fallback_rate": 0.15405164737310775,
+    "degraded": true
+   }
+  },
+  "static_ask_first": {
+   "summary": {
+    "episodes": {
+     "mean": 276,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.9604253633271491,
+     "std": 0.0
+    },
+    "edit_rate": {
+     "mean": 0.18914835164835167,
+     "std": 0.0
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.2535714285714286,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 1.2053571428571428,
+     "std": 0.0
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.8924212791177076,
+     "std": 0.0
+    },
+    "edit_scored_turns": {
+     "mean": 560,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 0.001451378809869376,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 0.7169811320754716,
+     "std": 0.0
+    },
+    "tool_calls_per_turn": {
+     "mean": 0.6894049346879536,
+     "std": 0.0
+    },
+    "est_tokens_per_turn": {
+     "mean": 1124.8185776487662,
+     "std": 0.0
+    },
+    "steps_per_turn": {
+     "mean": 2.7358490566037736,
+     "std": 0.0
+    },
+    "tracker_accuracy": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 1.5297532656023223,
+     "std": 0.0
+    },
+    "measured_tokens_per_turn": {
+     "mean": 2799.1915820029026,
+     "std": 0.0
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 468,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.5812182741116751,
+     "global_replan_rate": 0.002136752136752137,
+     "unaffected_preserved": 0.9437517854396027,
+     "edit_scored_turns": 394,
+     "minimum_edits": 1.5888324873096447,
+     "excess_edits": 1.5812182741116751,
+     "edit_optimal_preservation": 0.8582868203426579,
+     "llm_calls_per_turn": 0.782051282051282
+    },
+    "delete": {
+     "turns": 49,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.0,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.0
+    },
+    "replace": {
+     "turns": 102,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.6307692307692307,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 65,
+     "minimum_edits": 0.7846153846153846,
+     "excess_edits": 0.6307692307692307,
+     "edit_optimal_preservation": 0.9469696969696969,
+     "llm_calls_per_turn": 0.8529411764705882
+    },
+    "reprioritize": {
+     "turns": 70,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.21153846153846154,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 52,
+     "minimum_edits": 0.4807692307692308,
+     "excess_edits": 0.21153846153846154,
+     "edit_optimal_preservation": 0.9814976689976689,
+     "llm_calls_per_turn": 0.5857142857142857
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 62,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.14285714285714285,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 28,
+     "minimum_edits": 0.75,
+     "excess_edits": 0.14285714285714285,
+     "edit_optimal_preservation": 0.987012987012987,
+     "llm_calls_per_turn": 0.8709677419354839
+    },
+    "cuisine": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.1458333333333335,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 144,
+     "minimum_edits": 0.7361111111111112,
+     "excess_edits": 3.1458333333333335,
+     "edit_optimal_preservation": 0.7378472222222221,
+     "llm_calls_per_turn": 0.7397260273972602
+    },
+    "house_rule": {
+     "turns": 91,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 75,
+     "minimum_edits": 0.44,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.5384615384615384
+    },
+    "min_rating": {
+     "turns": 146,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.6967213114754098,
+     "global_replan_rate": 0.00684931506849315,
+     "unaffected_preserved": 0.8198362429919807,
+     "edit_scored_turns": 122,
+     "minimum_edits": 3.4836065573770494,
+     "excess_edits": 1.6967213114754098,
+     "edit_optimal_preservation": 0.8264891301776548,
+     "llm_calls_per_turn": 1.0068493150684932
+    },
+    "priority": {
+     "turns": 73,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.2,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.45454545454545453,
+     "excess_edits": 0.2,
+     "edit_optimal_preservation": 0.9825068870523415,
+     "llm_calls_per_turn": 0.5616438356164384
+    },
+    "room_type": {
+     "turns": 74,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 55,
+     "minimum_edits": 0.4727272727272727,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.6081081081081081
+    },
+    "transport": {
+     "turns": 97,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9977553310886643,
+     "edit_scored_turns": 81,
+     "minimum_edits": 0.8148148148148148,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.5154639175257731
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 69,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0,
+     "global_replan_rate": 0.014492753623188406,
+     "unaffected_preserved": 0.968527871305649,
+     "edit_scored_turns": 54,
+     "minimum_edits": 0.9074074074074074,
+     "excess_edits": 1.0,
+     "edit_optimal_preservation": 0.912186681631126,
+     "llm_calls_per_turn": 0.7246376811594203
+    },
+    "turn 1": {
+     "turns": 276,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.3608695652173912,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9548583662714096,
+     "edit_scored_turns": 230,
+     "minimum_edits": 1.4173913043478261,
+     "excess_edits": 1.3608695652173912,
+     "edit_optimal_preservation": 0.8781502917372483,
+     "llm_calls_per_turn": 0.7644927536231884
+    },
+    "turn 2": {
+     "turns": 210,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.1724137931034482,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9578417591348626,
+     "edit_scored_turns": 174,
+     "minimum_edits": 1.3563218390804597,
+     "excess_edits": 1.1724137931034482,
+     "edit_optimal_preservation": 0.894388051284603,
+     "llm_calls_per_turn": 0.7047619047619048
+    },
+    "turn 3": {
+     "turns": 134,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0196078431372548,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9730961576549811,
+     "edit_scored_turns": 102,
+     "minimum_edits": 0.8921568627450981,
+     "excess_edits": 1.0196078431372548,
+     "edit_optimal_preservation": 0.9107818379877203,
+     "llm_calls_per_turn": 0.6343283582089553
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 66,
+     "final_pass_rate": 1.0
+    },
+    "L=2": {
+     "episodes": 76,
+     "final_pass_rate": 1.0
+    },
+    "L=3": {
+     "episodes": 65,
+     "final_pass_rate": 1.0
+    },
+    "L=4 (held-out)": {
+     "episodes": 69,
+     "final_pass_rate": 1.0
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 689,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.2053571428571428,
+     "global_replan_rate": 0.001451378809869376,
+     "unaffected_preserved": 0.9604253633271491,
+     "edit_scored_turns": 560,
+     "minimum_edits": 1.2535714285714286,
+     "excess_edits": 1.2053571428571428,
+     "edit_optimal_preservation": 0.8924212791177076,
+     "llm_calls_per_turn": 0.7169811320754716
+    }
+   },
+   "recovery": {},
+   "llm_usage": {
+    "requests": 1054,
+    "calls": 0,
+    "cache_hits": 1054,
+    "errors": 0,
+    "tokens": 1928643,
+    "billed_input_tokens": 0,
+    "billed_output_tokens": 0,
+    "fallbacks": {
+     "meals": 92,
+     "accommodation": 46
+    },
+    "fallback_rate": 0.13092979127134724,
+    "degraded": true
+   }
+  },
+  "llm_coordinator": {
+   "summary": {
+    "episodes": {
+     "mean": 276,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 0.9782608695652174,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 0.9825834542815675,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 0.9902152641878669,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.9398909523016665,
+     "std": 0.0
+    },
+    "edit_rate": {
+     "mean": 0.2017857142857143,
+     "std": 0.0
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.2445255474452555,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 1.3923357664233578,
+     "std": 0.0
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.8758186156908784,
+     "std": 0.0
+    },
+    "edit_scored_turns": {
+     "mean": 548,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 0.07402031930333818,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 0.9148936170212766,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.001451378809869376,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 1.0754716981132075,
+     "std": 0.0
+    },
+    "tool_calls_per_turn": {
+     "mean": 0.9129172714078374,
+     "std": 0.0
+    },
+    "est_tokens_per_turn": {
+     "mean": 1643.976777939042,
+     "std": 0.0
+    },
+    "steps_per_turn": {
+     "mean": 2.911465892597968,
+     "std": 0.0
+    },
+    "tracker_accuracy": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 4.76632801161103,
+     "std": 0.0
+    },
+    "measured_tokens_per_turn": {
+     "mean": 8601.882438316401,
+     "std": 0.0
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 468,
+     "revision_success_rate": 0.9829059829059829,
+     "excess_edits_per_turn": 1.7150259067357514,
+     "global_replan_rate": 0.07692307692307693,
+     "unaffected_preserved": 0.9290807049690298,
+     "edit_scored_turns": 386,
+     "minimum_edits": 1.577720207253886,
+     "excess_edits": 1.7150259067357514,
+     "edit_optimal_preservation": 0.8450046499269297,
+     "llm_calls_per_turn": 1.1111111111111112
+    },
+    "delete": {
+     "turns": 49,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.08163265306122448,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9937205651491366,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.0,
+     "excess_edits": 0.08163265306122448,
+     "edit_optimal_preservation": 0.9937205651491366,
+     "llm_calls_per_turn": 0.04081632653061224
+    },
+    "replace": {
+     "turns": 102,
+     "revision_success_rate": 0.9901960784313726,
+     "excess_edits_per_turn": 0.78125,
+     "global_replan_rate": 0.049019607843137254,
+     "unaffected_preserved": 0.9687235841081995,
+     "edit_scored_turns": 64,
+     "minimum_edits": 0.78125,
+     "excess_edits": 0.78125,
+     "edit_optimal_preservation": 0.9363253933566433,
+     "llm_calls_per_turn": 1.1176470588235294
+    },
+    "reprioritize": {
+     "turns": 70,
+     "revision_success_rate": 0.9571428571428572,
+     "excess_edits_per_turn": 0.9591836734693877,
+     "global_replan_rate": 0.14285714285714285,
+     "unaffected_preserved": 0.935034516765286,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.46938775510204084,
+     "excess_edits": 0.9591836734693877,
+     "edit_optimal_preservation": 0.9216259930545645,
+     "llm_calls_per_turn": 1.5
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 62,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.14285714285714285,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 28,
+     "minimum_edits": 0.75,
+     "excess_edits": 0.14285714285714285,
+     "edit_optimal_preservation": 0.987012987012987,
+     "llm_calls_per_turn": 0.8870967741935484
+    },
+    "cuisine": {
+     "turns": 146,
+     "revision_success_rate": 0.9726027397260274,
+     "excess_edits_per_turn": 3.3214285714285716,
+     "global_replan_rate": 0.07534246575342465,
+     "unaffected_preserved": 0.968279405779406,
+     "edit_scored_turns": 140,
+     "minimum_edits": 0.7642857142857142,
+     "excess_edits": 3.3214285714285716,
+     "edit_optimal_preservation": 0.723688811188811,
+     "llm_calls_per_turn": 1.0890410958904109
+    },
+    "house_rule": {
+     "turns": 91,
+     "revision_success_rate": 0.989010989010989,
+     "excess_edits_per_turn": 0.20270270270270271,
+     "global_replan_rate": 0.054945054945054944,
+     "unaffected_preserved": 0.9833333333333333,
+     "edit_scored_turns": 74,
+     "minimum_edits": 0.43243243243243246,
+     "excess_edits": 0.20270270270270271,
+     "edit_optimal_preservation": 0.9831081081081081,
+     "llm_calls_per_turn": 0.7582417582417582
+    },
+    "min_rating": {
+     "turns": 146,
+     "revision_success_rate": 0.9863013698630136,
+     "excess_edits_per_turn": 1.8,
+     "global_replan_rate": 0.1095890410958904,
+     "unaffected_preserved": 0.8112169706432002,
+     "edit_scored_turns": 120,
+     "minimum_edits": 3.425,
+     "excess_edits": 1.8,
+     "edit_optimal_preservation": 0.8119065656565656,
+     "llm_calls_per_turn": 1.452054794520548
+    },
+    "priority": {
+     "turns": 73,
+     "revision_success_rate": 0.958904109589041,
+     "excess_edits_per_turn": 0.9038461538461539,
+     "global_replan_rate": 0.136986301369863,
+     "unaffected_preserved": 0.9385780885780887,
+     "edit_scored_turns": 52,
+     "minimum_edits": 0.4423076923076923,
+     "excess_edits": 0.9038461538461539,
+     "edit_optimal_preservation": 0.9261475703783396,
+     "llm_calls_per_turn": 1.4383561643835616
+    },
+    "room_type": {
+     "turns": 74,
+     "revision_success_rate": 0.972972972972973,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.02702702702702703,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 53,
+     "minimum_edits": 0.4716981132075472,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.8108108108108109
+    },
+    "transport": {
+     "turns": 97,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.19753086419753085,
+     "global_replan_rate": 0.07216494845360824,
+     "unaffected_preserved": 0.9823016489683157,
+     "edit_scored_turns": 81,
+     "minimum_edits": 0.7777777777777778,
+     "excess_edits": 0.19753086419753085,
+     "edit_optimal_preservation": 0.9834239834239835,
+     "llm_calls_per_turn": 0.8350515463917526
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 69,
+     "revision_success_rate": 0.9710144927536232,
+     "excess_edits_per_turn": 1.0192307692307692,
+     "global_replan_rate": 0.057971014492753624,
+     "unaffected_preserved": 0.9602172518839185,
+     "edit_scored_turns": 52,
+     "minimum_edits": 0.8846153846153846,
+     "excess_edits": 1.0192307692307692,
+     "edit_optimal_preservation": 0.9104020979020978,
+     "llm_calls_per_turn": 0.9130434782608695
+    },
+    "turn 1": {
+     "turns": 276,
+     "revision_success_rate": 0.9927536231884058,
+     "excess_edits_per_turn": 1.5263157894736843,
+     "global_replan_rate": 0.06884057971014493,
+     "unaffected_preserved": 0.9365645224340876,
+     "edit_scored_turns": 228,
+     "minimum_edits": 1.4210526315789473,
+     "excess_edits": 1.5263157894736843,
+     "edit_optimal_preservation": 0.8637179706258654,
+     "llm_calls_per_turn": 1.0978260869565217
+    },
+    "turn 2": {
+     "turns": 210,
+     "revision_success_rate": 0.9714285714285714,
+     "excess_edits_per_turn": 1.4285714285714286,
+     "global_replan_rate": 0.09523809523809523,
+     "unaffected_preserved": 0.9281742682604752,
+     "edit_scored_turns": 168,
+     "minimum_edits": 1.3392857142857142,
+     "excess_edits": 1.4285714285714286,
+     "edit_optimal_preservation": 0.8698076394504966,
+     "llm_calls_per_turn": 1.1523809523809523
+    },
+    "turn 3": {
+     "turns": 134,
+     "revision_success_rate": 0.9850746268656716,
+     "excess_edits_per_turn": 1.22,
+     "global_replan_rate": 0.05970149253731343,
+     "unaffected_preserved": 0.9566180279415574,
+     "edit_scored_turns": 100,
+     "minimum_edits": 0.87,
+     "excess_edits": 1.22,
+     "edit_optimal_preservation": 0.8955231157731157,
+     "llm_calls_per_turn": 0.9925373134328358
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 66,
+     "final_pass_rate": 0.9848484848484849
+    },
+    "L=2": {
+     "episodes": 76,
+     "final_pass_rate": 0.9868421052631579
+    },
+    "L=3": {
+     "episodes": 65,
+     "final_pass_rate": 0.9692307692307692
+    },
+    "L=4 (held-out)": {
+     "episodes": 69,
+     "final_pass_rate": 0.9710144927536232
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 689,
+     "revision_success_rate": 0.9825834542815675,
+     "excess_edits_per_turn": 1.3923357664233578,
+     "global_replan_rate": 0.07402031930333818,
+     "unaffected_preserved": 0.9398909523016665,
+     "edit_scored_turns": 548,
+     "minimum_edits": 1.2445255474452555,
+     "excess_edits": 1.3923357664233578,
+     "edit_optimal_preservation": 0.8758186156908784,
+     "llm_calls_per_turn": 1.0754716981132075
+    }
+   },
+   "recovery": {},
+   "llm_usage": {
+    "requests": 3284,
+    "calls": 7,
+    "cache_hits": 3277,
+    "errors": 0,
+    "tokens": 5926697,
+    "billed_input_tokens": 5681,
+    "billed_output_tokens": 6522,
+    "fallbacks": {
+     "meals": 126,
+     "accommodation": 66,
+     "coordinator": 1
+    },
+    "fallback_rate": 0.05876979293544458,
+    "degraded": true
+   }
+  },
+  "single_agent": {
+   "summary": {
+    "episodes": {
+     "mean": 276,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 0.9528985507246377,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 0.9550072568940493,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 0.9569471624266145,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 0.9959090909090909,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.9922485847485847,
+     "std": 0.0
+    },
+    "edit_rate": {
+     "mean": 0.09560439560439563,
+     "std": 0.0
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.2344045368620038,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 0.08128544423440454,
+     "std": 0.0
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.9924005945745077,
+     "std": 0.0
+    },
+    "edit_scored_turns": {
+     "mean": 529,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 0.80625,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "tool_calls_per_turn": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "est_tokens_per_turn": {
+     "mean": 4676.342525399129,
+     "std": 0.0
+    },
+    "steps_per_turn": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_tokens_per_turn": {
+     "mean": 7445.300435413643,
+     "std": 0.0
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 468,
+     "revision_success_rate": 0.9465811965811965,
+     "excess_edits_per_turn": 0.08401084010840108,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9909351224072036,
+     "edit_scored_turns": 369,
+     "minimum_edits": 1.5880758807588076,
+     "excess_edits": 0.08401084010840108,
+     "edit_optimal_preservation": 0.9916417668450188,
+     "llm_calls_per_turn": 1.0
+    },
+    "delete": {
+     "turns": 49,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.02040816326530612,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.998430141287284,
+     "edit_scored_turns": 49,
+     "minimum_edits": 0.04081632653061224,
+     "excess_edits": 0.02040816326530612,
+     "edit_optimal_preservation": 0.998430141287284,
+     "llm_calls_per_turn": 1.0
+    },
+    "replace": {
+     "turns": 102,
+     "revision_success_rate": 0.9509803921568627,
+     "excess_edits_per_turn": 0.05,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9976331360946744,
+     "edit_scored_turns": 60,
+     "minimum_edits": 0.75,
+     "excess_edits": 0.05,
+     "edit_optimal_preservation": 0.9960470085470086,
+     "llm_calls_per_turn": 1.0
+    },
+    "reprioritize": {
+     "turns": 70,
+     "revision_success_rate": 0.9857142857142858,
+     "excess_edits_per_turn": 0.1568627450980392,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9896449704142013,
+     "edit_scored_turns": 51,
+     "minimum_edits": 0.39215686274509803,
+     "excess_edits": 0.1568627450980392,
+     "edit_optimal_preservation": 0.9878079436902966,
+     "llm_calls_per_turn": 1.0
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 62,
+     "revision_success_rate": 0.9193548387096774,
+     "excess_edits_per_turn": 0.08695652173913043,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9972527472527473,
+     "edit_scored_turns": 23,
+     "minimum_edits": 0.6956521739130435,
+     "excess_edits": 0.08695652173913043,
+     "edit_optimal_preservation": 0.9930323299888518,
+     "llm_calls_per_turn": 1.0
+    },
+    "cuisine": {
+     "turns": 146,
+     "revision_success_rate": 0.9794520547945206,
+     "excess_edits_per_turn": 0.06382978723404255,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9962606837606837,
+     "edit_scored_turns": 141,
+     "minimum_edits": 0.7304964539007093,
+     "excess_edits": 0.06382978723404255,
+     "edit_optimal_preservation": 0.9949990907437716,
+     "llm_calls_per_turn": 1.0
+    },
+    "house_rule": {
+     "turns": 91,
+     "revision_success_rate": 0.8901098901098901,
+     "excess_edits_per_turn": 0.015384615384615385,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9988888888888889,
+     "edit_scored_turns": 65,
+     "minimum_edits": 0.4153846153846154,
+     "excess_edits": 0.015384615384615385,
+     "edit_optimal_preservation": 0.9987179487179488,
+     "llm_calls_per_turn": 1.0
+    },
+    "min_rating": {
+     "turns": 146,
+     "revision_success_rate": 0.958904109589041,
+     "excess_edits_per_turn": 0.13793103448275862,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.980464480874317,
+     "edit_scored_turns": 116,
+     "minimum_edits": 3.4224137931034484,
+     "excess_edits": 0.13793103448275862,
+     "edit_optimal_preservation": 0.9835249042145594,
+     "llm_calls_per_turn": 1.0
+    },
+    "priority": {
+     "turns": 73,
+     "revision_success_rate": 0.9863013698630136,
+     "excess_edits_per_turn": 0.14814814814814814,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9902097902097903,
+     "edit_scored_turns": 54,
+     "minimum_edits": 0.37037037037037035,
+     "excess_edits": 0.14814814814814814,
+     "edit_optimal_preservation": 0.9884852801519469,
+     "llm_calls_per_turn": 1.0
+    },
+    "room_type": {
+     "turns": 74,
+     "revision_success_rate": 0.9459459459459459,
+     "excess_edits_per_turn": 0.11764705882352941,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9916083916083916,
+     "edit_scored_turns": 51,
+     "minimum_edits": 0.49019607843137253,
+     "excess_edits": 0.11764705882352941,
+     "edit_optimal_preservation": 0.9909502262443438,
+     "llm_calls_per_turn": 1.0
+    },
+    "transport": {
+     "turns": 97,
+     "revision_success_rate": 0.979381443298969,
+     "excess_edits_per_turn": 0.012658227848101266,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9968056634723302,
+     "edit_scored_turns": 79,
+     "minimum_edits": 0.8227848101265823,
+     "excess_edits": 0.012658227848101266,
+     "edit_optimal_preservation": 0.9990262901655307,
+     "llm_calls_per_turn": 1.0
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 69,
+     "revision_success_rate": 0.9130434782608695,
+     "excess_edits_per_turn": 0.0625,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9985754985754985,
+     "edit_scored_turns": 48,
+     "minimum_edits": 0.7083333333333334,
+     "excess_edits": 0.0625,
+     "edit_optimal_preservation": 0.9949252136752137,
+     "llm_calls_per_turn": 1.0
+    },
+    "turn 1": {
+     "turns": 276,
+     "revision_success_rate": 0.9710144927536232,
+     "excess_edits_per_turn": 0.05405405405405406,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9944583797844668,
+     "edit_scored_turns": 222,
+     "minimum_edits": 1.4324324324324325,
+     "excess_edits": 0.05405405405405406,
+     "edit_optimal_preservation": 0.9948217448217449,
+     "llm_calls_per_turn": 1.0
+    },
+    "turn 2": {
+     "turns": 210,
+     "revision_success_rate": 0.9476190476190476,
+     "excess_edits_per_turn": 0.10429447852760736,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9882356947012121,
+     "edit_scored_turns": 163,
+     "minimum_edits": 1.3251533742331287,
+     "excess_edits": 0.10429447852760736,
+     "edit_optimal_preservation": 0.9896649362907031,
+     "llm_calls_per_turn": 1.0
+    },
+    "turn 3": {
+     "turns": 134,
+     "revision_success_rate": 0.9552238805970149,
+     "excess_edits_per_turn": 0.11458333333333333,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9907616892911011,
+     "edit_scored_turns": 96,
+     "minimum_edits": 0.8854166666666666,
+     "excess_edits": 0.11458333333333333,
+     "edit_optimal_preservation": 0.9901842948717948,
+     "llm_calls_per_turn": 1.0
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 66,
+     "final_pass_rate": 0.9696969696969697
+    },
+    "L=2": {
+     "episodes": 76,
+     "final_pass_rate": 0.9868421052631579
+    },
+    "L=3": {
+     "episodes": 65,
+     "final_pass_rate": 0.9384615384615385
+    },
+    "L=4 (held-out)": {
+     "episodes": 69,
+     "final_pass_rate": 0.9130434782608695
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 689,
+     "revision_success_rate": 0.9550072568940493,
+     "excess_edits_per_turn": 0.08128544423440454,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9922485847485847,
+     "edit_scored_turns": 529,
+     "minimum_edits": 1.2344045368620038,
+     "excess_edits": 0.08128544423440454,
+     "edit_optimal_preservation": 0.9924005945745077,
+     "llm_calls_per_turn": 1.0
+    }
+   },
+   "recovery": {},
+   "llm_usage": {
+    "requests": 689,
+    "calls": 25,
+    "cache_hits": 664,
+    "errors": 0,
+    "tokens": 5129812,
+    "billed_input_tokens": 99745,
+    "billed_output_tokens": 100786,
+    "fallbacks": {},
+    "fallback_rate": 0.0,
+    "degraded": false
+   }
+  },
+  "bc_aug_dagger3": {
+   "summary": {
+    "episodes": {
+     "mean": 276.0,
+     "std": 0.0
+    },
+    "turns": {
+     "mean": 689.0,
+     "std": 0.0
+    },
+    "final_pass_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "revision_success_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "new_constraint_satisfaction": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "constraint_retention_rate": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "unaffected_preserved": {
+     "mean": 0.9602422131439989,
+     "std": 0.00025901347296205206
+    },
+    "edit_rate": {
+     "mean": 0.18946886446886446,
+     "std": 0.0002590134729621175
+    },
+    "minimum_edits_per_turn": {
+     "mean": 1.2535714285714286,
+     "std": 0.0
+    },
+    "excess_edits_per_turn": {
+     "mean": 1.2095238095238094,
+     "std": 0.003367175148507357
+    },
+    "edit_optimal_preservation": {
+     "mean": 0.8920757912722198,
+     "std": 0.0002590134729621044
+    },
+    "edit_scored_turns": {
+     "mean": 560.0,
+     "std": 0.0
+    },
+    "global_replan_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "clarification_recall": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "clarification_precision": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "timeout_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "budget_exhausted_rate": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "llm_calls_per_turn": {
+     "mean": 0.7208514755684567,
+     "std": 0.0024668696243796656
+    },
+    "tool_calls_per_turn": {
+     "mean": 0.6289308176100629,
+     "std": 0.0018101874149849804
+    },
+    "est_tokens_per_turn": {
+     "mean": 1108.176100628931,
+     "std": 4.325552578085581
+    },
+    "steps_per_turn": {
+     "mean": 2.6961780358006773,
+     "std": 0.006526723542927945
+    },
+    "tracker_accuracy": {
+     "mean": 1.0,
+     "std": 0.0
+    },
+    "measured_llm_requests_per_turn": {
+     "mean": 1.533139816158684,
+     "std": 0.0018101874149849312
+    },
+    "measured_tokens_per_turn": {
+     "mean": 2807.965166908563,
+     "std": 7.483004092698369
+    }
+   },
+   "by_op": {
+    "add": {
+     "turns": 1404,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.5846023688663282,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9434914704584755,
+     "edit_scored_turns": 1182,
+     "minimum_edits": 1.5888324873096447,
+     "excess_edits": 1.5846023688663282,
+     "edit_optimal_preservation": 0.8580265053615307,
+     "llm_calls_per_turn": 0.7827635327635327
+    },
+    "delete": {
+     "turns": 147,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 147,
+     "minimum_edits": 0.0,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.0
+    },
+    "replace": {
+     "turns": 306,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.6307692307692307,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 195,
+     "minimum_edits": 0.7846153846153846,
+     "excess_edits": 0.6307692307692307,
+     "edit_optimal_preservation": 0.9469696969696971,
+     "llm_calls_per_turn": 0.8562091503267973
+    },
+    "reprioritize": {
+     "turns": 210,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.23076923076923078,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 156,
+     "minimum_edits": 0.4807692307692308,
+     "excess_edits": 0.23076923076923078,
+     "edit_optimal_preservation": 0.9797494172494171,
+     "llm_calls_per_turn": 0.6142857142857143
+    }
+   },
+   "by_type": {
+    "budget": {
+     "turns": 186,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.14285714285714285,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 84,
+     "minimum_edits": 0.75,
+     "excess_edits": 0.14285714285714285,
+     "edit_optimal_preservation": 0.987012987012987,
+     "llm_calls_per_turn": 0.8763440860215054
+    },
+    "cuisine": {
+     "turns": 438,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 3.1550925925925926,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9992877492877492,
+     "edit_scored_turns": 432,
+     "minimum_edits": 0.7361111111111112,
+     "excess_edits": 3.1550925925925926,
+     "edit_optimal_preservation": 0.7371349715099714,
+     "llm_calls_per_turn": 0.7420091324200914
+    },
+    "house_rule": {
+     "turns": 273,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 225,
+     "minimum_edits": 0.44,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.5384615384615384
+    },
+    "min_rating": {
+     "turns": 438,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.6967213114754098,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.8198362429919807,
+     "edit_scored_turns": 366,
+     "minimum_edits": 3.4836065573770494,
+     "excess_edits": 1.6967213114754098,
+     "edit_optimal_preservation": 0.8264891301776548,
+     "llm_calls_per_turn": 1.0022831050228311
+    },
+    "priority": {
+     "turns": 219,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.21818181818181817,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 165,
+     "minimum_edits": 0.45454545454545453,
+     "excess_edits": 0.21818181818181817,
+     "edit_optimal_preservation": 0.9808539944903579,
+     "llm_calls_per_turn": 0.589041095890411
+    },
+    "room_type": {
+     "turns": 222,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 1.0,
+     "edit_scored_turns": 165,
+     "minimum_edits": 0.4727272727272727,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.6081081081081081
+    },
+    "transport": {
+     "turns": 291,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 0.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9977553310886643,
+     "edit_scored_turns": 243,
+     "minimum_edits": 0.8148148148148148,
+     "excess_edits": 0.0,
+     "edit_optimal_preservation": 1.0,
+     "llm_calls_per_turn": 0.5223367697594502
+    }
+   },
+   "by_turn": {
+    "held-out (4th turn)": {
+     "turns": 207,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9685278713056489,
+     "edit_scored_turns": 162,
+     "minimum_edits": 0.9074074074074074,
+     "excess_edits": 1.0,
+     "edit_optimal_preservation": 0.9121866816311259,
+     "llm_calls_per_turn": 0.7053140096618358
+    },
+    "turn 1": {
+     "turns": 828,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.3608695652173912,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9548583662714097,
+     "edit_scored_turns": 690,
+     "minimum_edits": 1.4173913043478261,
+     "excess_edits": 1.3608695652173912,
+     "edit_optimal_preservation": 0.8781502917372482,
+     "llm_calls_per_turn": 0.7644927536231884
+    },
+    "turn 2": {
+     "turns": 630,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.1800766283524904,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9572523102695516,
+     "edit_scored_turns": 522,
+     "minimum_edits": 1.3563218390804597,
+     "excess_edits": 1.1800766283524904,
+     "edit_optimal_preservation": 0.8937986024192921,
+     "llm_calls_per_turn": 0.7158730158730159
+    },
+    "turn 3": {
+     "turns": 402,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.0294117647058822,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9730961576549811,
+     "edit_scored_turns": 306,
+     "minimum_edits": 0.8921568627450981,
+     "excess_edits": 1.0294117647058822,
+     "edit_optimal_preservation": 0.9098905723905725,
+     "llm_calls_per_turn": 0.6467661691542289
+    }
+   },
+   "by_chain": {
+    "L=1": {
+     "episodes": 198,
+     "final_pass_rate": 1.0
+    },
+    "L=2": {
+     "episodes": 228,
+     "final_pass_rate": 1.0
+    },
+    "L=3": {
+     "episodes": 195,
+     "final_pass_rate": 1.0
+    },
+    "L=4 (held-out)": {
+     "episodes": 207,
+     "final_pass_rate": 1.0
+    }
+   },
+   "by_level": {
+    "v0": {
+     "turns": 2067,
+     "revision_success_rate": 1.0,
+     "excess_edits_per_turn": 1.2095238095238094,
+     "global_replan_rate": 0.0,
+     "unaffected_preserved": 0.9602422131439988,
+     "edit_scored_turns": 1680,
+     "minimum_edits": 1.2535714285714286,
+     "excess_edits": 1.2095238095238094,
+     "edit_optimal_preservation": 0.8920757912722197,
+     "llm_calls_per_turn": 0.7208514755684567
+    }
+   },
+   "recovery": {},
+   "error_vs_step": {
+    "by_step": {},
+    "by_turn": {}
+   },
+   "llm_usage": {
+    "requests": 1056,
+    "calls": 0,
+    "cache_hits": 1056,
+    "errors": 0,
+    "tokens": 1929057,
+    "billed_input_tokens": 0,
+    "billed_output_tokens": 0,
+    "fallbacks": {
+     "meals": 93,
+     "accommodation": 46
+    },
+    "fallback_rate": 0.13162878787878787,
+    "degraded": true
+   },
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ "recovery_episodes": 0,
+ "llm_usage_total": {
+  "requests": 12744,
+  "calls": 32,
+  "cache_hits": 12712,
+  "input_tokens": 10435823,
+  "output_tokens": 17027681,
+  "billed_input_tokens": 105426,
+  "billed_output_tokens": 107308,
+  "prompt_cache_read_tokens": 0,
+  "errors": 0,
+  "seconds": 1821.7987880706787,
+  "fallbacks": {
+   "meals": 777,
+   "accommodation": 535,
+   "attractions": 3,
+   "coordinator": 1
+  },
+  "fallback_reasons": {
+   "meals: Rejected: need 6 distinct shortlisted restaurants": 643,
+   "accommodation: KeyError: 'name'": 12,
+   "accommodation: Rejected: over budget while an affordable option exists": 218,
+   "accommodation: Rejected: unknown accommodation None": 301,
+   "attractions: Rejected: need 4 distinct shortlisted attractions": 3,
+   "meals: KeyError: 'restaurants'": 2,
+   "meals: LLMError: no JSON object in reply: 'I\u2019m sorry, but I can\u2019t select six different ": 2,
+   "accommodation: Rejected: unknown accommodation ''": 4,
+   "meals: Rejected: required cuisine not covered": 45,
+   "meals: Rejected: meals cost 784 > budget_left 680": 12,
+   "meals: Rejected: meals cost 972 > budget_left 680": 6,
+   "meals: Rejected: meals cost 1032 > budget_left 980": 6,
+   "meals: Rejected: meals cost 1800 > budget_left 1410": 6,
+   "meals: Rejected: meals cost 1424 > budget_left 1410": 6,
+   "meals: Rejected: meals cost 267 > budget_left 216": 6,
+   "meals: Rejected: meals cost 536 > budget_left 400": 6,
+   "meals: Rejected: meals cost 711 > budget_left 602": 6,
+   "meals: LLMError: no JSON object in reply: 'I\u2019m sorry, but I can\u2019t fulfill that request.": 1,
+   "meals: Rejected: meals cost 1216 > budget_left 892": 6,
+   "meals: Rejected: meals cost 253 > budget_left 203": 10,
+   "meals: Rejected: meals cost 500 > budget_left 489": 6,
+   "meals: Rejected: meals cost 768 > budget_left 360": 7,
+   "coordinator: invalid action 'VERIFY'": 1,
+   "meals: Rejected: meals cost 228 > budget_left 216": 1
+  },
+  "tokens": 27463504,
+  "degraded": true
+ },
+ "degraded": true
+}

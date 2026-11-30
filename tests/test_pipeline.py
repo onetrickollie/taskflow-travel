@@ -11,7 +11,7 @@ from taskflow.coordinators.oracle import Oracle
 from taskflow.data.tasks import TEMPLATES, build_dataset, candidate_diffs, load, render, split_queries
 from taskflow.data.travelplanner import load_queries
 from taskflow.env.episode import TurnEnv, run_episode
-from taskflow.env.state import ConstraintDiff, Constraints
+from taskflow.env.state import SLOTS, ConstraintDiff, Constraints
 from taskflow.env.tools import Cache
 from taskflow.env.verifier import verify
 from taskflow.learning.encode import action_mask, encode
@@ -106,3 +106,30 @@ def test_encoder_shape_and_mask(small, Q):
     env.step("REPLAN_LOCAL_MEALS")
     assert not action_mask(env)[0]  # KEEP_PLAN is masked once something changed
     assert encode(env).shape == x.shape
+
+
+def test_mask_blocks_no_op_repeats_and_unverified_endings(Q):
+    """Live agents answer the same request the same way, so a re-plan whose inputs have not
+    changed since it last ran is masked (the learned policy used to loop on one until TIMEOUT);
+    so is ending a turn before the verifier has passed the plan."""
+    from taskflow.env.state import A
+
+    q = next(iter(Q.values()))
+    c = Constraints(budget=5000, people=1)
+    cache = Cache()
+    plan = compose_global(q, c, cache)
+    env = TurnEnv(q, c, plan, cache, "Let's change the budget to $300.", random.Random(0))
+    m = action_mask(env)
+    assert not env.report.passed and not m[A["STOP"]] and not m[A["KEEP_PLAN"]] and not m[A["VERIFY"]]
+    assert not m[A["SEARCH_ACCOMMODATION"]]  # results are current for these constraints
+    env.step("REPLAN_LOCAL_ACCOMMODATION")
+    env.step("VERIFY")
+    m = action_mask(env)
+    assert not m[A["REPLAN_LOCAL_ACCOMMODATION"]] and m[A["REPLAN_LOCAL_MEALS"]]
+    meals_before = {s: env.plan[s] for s in SLOTS["meals"]}
+    env.step("REPLAN_LOCAL_MEALS")
+    # Re-planning accommodation is allowed again exactly when meals changed (its inputs did).
+    meals_changed = meals_before != {s: env.plan[s] for s in SLOTS["meals"]}
+    assert action_mask(env)[A["REPLAN_LOCAL_ACCOMMODATION"]] == meals_changed
+    env.step("REPLAN_GLOBAL")
+    assert not action_mask(env)[A["REPLAN_GLOBAL"]]

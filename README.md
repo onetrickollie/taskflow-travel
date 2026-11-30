@@ -106,10 +106,10 @@ There are two static baselines:
 | Always-Global (deterministic control) | 100.0 | 100.0 | 1.52 | 86.9 | 4.19 |
 | Static rules | 100.0 | 100.0 | 1.21 | 89.0 | 0.95 |
 | Static rules (cost-aware) | 100.0 | 100.0 | 1.16 | 89.7 | 0.84 |
-| BC | 99.4 ± 0.3 | 99.7 ± 0.2 | 1.16 | 89.6 | 0.72 |
+| BC | 100.0 | 100.0 | 1.16 | 89.7 | 0.72 |
 | BC + augmentation | 100.0 | 100.0 | 1.16 | 89.6 | 0.72 |
-| BC + DAgger (3 iters) | 99.5 ± 0.3 | 99.6 ± 0.3 | 1.17 | 89.6 | 0.72 |
-| BC + aug + DAgger (3) | 99.8 ± 0.2 | 99.6 ± 0.1 | 1.17 | 89.5 | 0.72 |
+| BC + DAgger (3 iters) | 99.6 ± 0.3 | 99.7 ± 0.3 | 1.17 | 89.6 | 0.72 |
+| BC + aug + DAgger (3) | 100.0 | 99.9 ± 0.1 | 1.17 | 89.6 | 0.72 |
 | Scripted expert (deterministic) | 100.0 | 100.0 | 1.16 | 89.7 | 0.71 |
 
 **Excess edits** are the slots changed beyond the exact minimum any valid repair needs. **Edit-optimal preservation** is 1 − excess / (13 − minimum). Both are computed by an exact solver after the run (`taskflow/eval/exact.py`), and failed turns get no credit.
@@ -118,8 +118,8 @@ There are two static baselines:
 
 | Cap | Static rules | Static (cost-aware) | BC | BC + aug | BC + DAgger (3) | BC + aug + DAgger (3) | Expert |
 |---|---|---|---|---|---|---|---|
-| 1 call | 72.4 | 79.7 | 97.9 | 97.8 | 97.7 | 97.6 | 98.5 |
-| 2 calls | 98.1 | 100.0 | 99.6 | 99.8 | 99.6 | 99.5 | 100.0 |
+| 1 call | 72.4 | 79.7 | 97.9 | 97.8 | 97.8 | 97.9 | 98.5 |
+| 2 calls | 98.1 | 100.0 | 99.7 | 99.9 | 99.4 | 99.8 | 100.0 |
 
 ### Multi-component budget cuts (`make evaluate-multi`)
 
@@ -132,19 +132,19 @@ Each episode starts from an expensive itinerary the user already approved, then 
 | Always-Global (deterministic) | 100.0 | 4.71 | 100% | 4.08 |
 | Static rules | 100.0 | 5.94 | 75% | 4.09 |
 | Static rules (cost-aware) | 100.0 | 1.03 | 0% | 2.01 |
-| BC | 98.8 ± 0.9 | 0.79 | 0% | 2.06 |
-| BC + aug + DAgger (3) | 100.0 | 0.82 | 0% | 2.02 |
+| BC | 100.0 | 0.83 | 0% | 2.03 |
+| BC + aug + DAgger (3) | 99.8 ± 0.3 | 0.81 | 0% | 2.02 |
 | Scripted expert | 100.0 | 0.78 | 0% | 2.01 |
 
 Per difficulty level, with excess edits for the learned coordinator vs. cost-aware static rules:
 
 | Level | Learned | Cost-aware static |
 |---|---|---|
-| 1 component | 0.13 | 0.33 |
+| 1 component | 0.11 | 0.33 |
 | 2 components | 0.41 | 0.81 |
-| 3 components | 1.79 | 1.79 |
+| 3 components | 1.80 | 1.79 |
 
-All three have 100% success at every level (`results/runs/test-multi/REPORT.md`).
+Success is 100% at every level, except one 3-component episode in one learned seed (99.2% on that level; `results/runs/test-multi/REPORT.md`).
 
 **Fixed synthetic stress suite** (12 cases, never trained on, but inspected during development): every system, and every learned seed, solves 12/12 (`results/runs/challenges/`).
 
@@ -155,23 +155,23 @@ All three have 100% success at every level (`results/runs/test-multi/REPORT.md`)
    - How much it disturbs the plan depends on how unstable regeneration is: 8.2 unnecessary slot changes per turn with sampled regeneration (our stand-in for an LLM rebuilding from scratch), 1.5 with deterministic regeneration. The real figure needs a real LLM.
 2. **The strong static baseline matters.**
    - Against the original static rules, the learned coordinator looked far better on multi-component cuts (0.8 vs 5.9 excess edits), but most of that gap came from a weak baseline.
-   - Against the cost-aware static rules, the learned coordinator is about 20% better on excess edits (0.82 vs 1.03), with the same success and LLM calls.
-   - On the main benchmark it uses about 14% fewer LLM calls (0.72 vs 0.84) at slightly lower success (99.6–100% vs 100%).
+   - Against the cost-aware static rules, the learned coordinator is about 20% better on excess edits (0.81 vs 1.03), with the same LLM calls and 99.8% vs 100% success.
+   - On the main benchmark it uses about 14% fewer LLM calls (0.72 vs 0.84) at slightly lower success (99.7–100% vs 100%).
 3. **Tight budgets are where learning clearly helps.** With 1 LLM call per turn, the learned coordinators reach about 98%, against 80% for cost-aware rules and 72% for the original rules. With 2 calls, the cost-aware rules catch up (100%).
 4. **Compounding error and recovery.** Forced-mistake recovery (cases where the forced action left the plan broken):
 
    | Method | Recovery |
    |---|---|
-   | BC | 90–96% |
-   | BC+DAgger(3) | 83–100% (varies by mistake) |
+   | BC | 100% |
+   | BC+DAgger(3) | 97–100% (varies by mistake) |
    | BC+augmentation | 99–100% |
    | BC+aug+DAgger(3) | 99–100% |
 
-   Augmentation is the reliable fix. Over a whole episode the gap is small: BC handles 98.6% of held-out 4th turns, seed 0.
+   Most of the recovery comes from the action mask: since the mask also blocks a repair whose inputs have not changed and ending a turn on an unverified plan (added Dec 1 for the live loop), BC recovers from every forced mistake. Before, BC recovered 90–96% and DAgger alone 83–100%, and augmentation was the reliable fix. All learned variants handle 100% of held-out 4th turns.
 5. **Against the proposal's rejection criterion.**
    - **Holds:** under a tight call budget, and on edit efficiency for multi-component cuts.
    - **Doesn't hold:** without a budget cap against the cost-aware rules, where success is equal or slightly lower, at modestly fewer calls.
-   - Everything still needs confirming with real LLM agents.
+   - With real LLM agents (docs/LIVE_EXPERIMENT.md) the learned coordinator transfers to unseen agent models on the main split, and the multi-component edge holds on edits but costs some success.
 
 ## Deviations from the plan (read before citing numbers)
 
@@ -179,7 +179,7 @@ All three have 100% success at every level (`results/runs/test-multi/REPORT.md`)
   - The sub-agents are deterministic searches, the tracker is rule-based, and update phrasings come from templates.
   - The expert is the privileged scripted oracle.
   - Per-action LLM calls and tokens come from a fixed **cost model** (`ACTION_COST` in `taskflow/env/state.py`).
-  - **Live runs** (real tracker, agents and coordinators, measured cost, a single-agent baseline, four models) are in [docs/LIVE_EXPERIMENT.md](docs/LIVE_EXPERIMENT.md). The LLM teacher has not been run live.
+  - **Live runs** (real tracker, agents and coordinators, measured cost, a single-agent baseline, four models) are in [docs/LIVE_EXPERIMENT.md](docs/LIVE_EXPERIMENT.md), together with the Nov 30 fix, the LLM-teacher experiment and a second setting per model (high reasoning effort / sampling).
 - **Scope:** 3-day, single-city TravelPlanner queries only, and FlexTravelBench is not used yet.
   - Train and validation queries keep their original constraints.
   - Test-file queries have hidden constraints, so their starting budget and constraints are sampled: budget is 1.2–1.7× the cheapest plan.
@@ -187,13 +187,13 @@ All three have 100% success at every level (`results/runs/test-multi/REPORT.md`)
 - **Simulated instability in global regeneration.** Global regeneration samples among near-best options, to mimic the instability of an LLM rebuilding a plan from scratch. The deterministic control (`always_global_det`) shows how much the preservation number depends on that choice: 31% vs. 93%.
 - **No TravelPlanner leaderboard comparison.** Splits are re-drawn, so numbers aren't comparable with the official leaderboard. Upstream compatibility is checked by running the upstream check functions on per-query data slices (`docs/review/upstream_adapter.py`). All 3,054 passing expert plans pass. This is not the official CLI or full database, and a few cost differences come from upstream's substring name matching (`LICENSES.md`).
 - **The expert searches up to three component repairs.** It used to stop at two and rebuild globally. A review showed three local repairs also solve those cases, so the search was extended, and the multi family no longer needs global rebuilds. Difficulty levels are still chosen with the same expert, so the results measure imitation of its decision boundary.
-- **Action mask.** The learned coordinator may not repeat the previous re-plan or search back to back. That's safe with deterministic planners. With live agents the learned coordinator can still loop on a repair that changes nothing (see docs/LIVE_EXPERIMENT.md).
+- **Action mask.** The coordinator may not take an action that cannot change anything (a re-plan whose inputs are unchanged since it last ran, a search whose results are current, `VERIFY` on a current report, a second rebuild), and may not end a turn before the verifier passed the plan. The expert never takes these actions. The second rule set was added on Nov 30 after live agents exposed a repair loop; the models were retrained (docs/LIVE_EXPERIMENT.md).
 - **Tooling:** dataclasses instead of pydantic, and pip + `requirements.txt` instead of uv. There's no CI.
 
 ## Next steps
 
 See [docs/STATUS.md](docs/STATUS.md) for the full list with suggested owners. In short:
-1. Fix the learned coordinator's no-op repair loop under live agents (on train/val), then re-test.
-2. Settle the validity questions in the checklist.
-3. Extend to LLM paraphrases, FlexTravelBench and multi-city trips.
-5. Package the dataset and the verifier for release.
+1. DAgger with live agents and the expert's minimal-repair preference, so the learned coordinator learns what to do when a live repair does not help (today it asks; an LLM teacher's student rebuilds, at a cost).
+2. Training scenarios where a global rebuild is necessary (review item H2).
+3. Settle the validity questions in the checklist; LLM paraphrases (T10), FlexTravelBench and multi-city trips.
+4. Package the dataset and the verifier for release.

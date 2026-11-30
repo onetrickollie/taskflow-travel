@@ -15,8 +15,8 @@ from taskflow.agents import tracker
 from taskflow.agents.planners import compose_global, replan_local
 from taskflow.data.tasks import Episode
 from taskflow.data.travelplanner import Query
-from taskflow.env.state import (ACTION_CACHE, ACTION_COST, ACTION_GROUP, ALL_SLOTS, TERMINAL,
-                                ConstraintDiff, Constraints, Plan)
+from taskflow.env.state import (ACTION_CACHE, ACTION_COST, ACTION_GROUP, ALL_SLOTS, CACHE_OF_GROUP,
+                                SLOT_GROUP, TERMINAL, ConstraintDiff, Constraints, Plan)
 from taskflow.env.tools import Cache
 from taskflow.env.verifier import Report, constraint_item_satisfied, verify
 
@@ -44,6 +44,7 @@ class TurnEnv:
         self.report: Report | None = verify(q, self.c, self.plan)
         self.history: list[str] = []
         self.changed: set[str] = set()
+        self.replanned_with: dict[str, tuple] = {}  # group -> replan_inputs() when last re-planned
         self.global_done = False
         self.failed_verifies = 0
         self.llm_calls = self.tool_calls = self.tokens = 0
@@ -55,8 +56,15 @@ class TurnEnv:
         n.__dict__.update(self.__dict__)
         n.plan, n.cache = dict(self.plan), self.cache.copy()
         n.history, n.changed = list(self.history), set(self.changed)
+        n.replanned_with = dict(self.replanned_with)
         n.rng = random.Random(self.rng.random())
         return n
+
+    def replan_inputs(self, group: str) -> tuple:
+        """Everything a re-plan of ``group`` depends on within a turn (the constraints are fixed):
+        the other components' slots and whether its search results are current."""
+        return (tuple(self.plan.get(s) for s in ALL_SLOTS if SLOT_GROUP[s] != group),
+                self.cache.fresh(CACHE_OF_GROUP[group], self.c))
 
     def step(self, action: str) -> None:
         assert not self.done
@@ -74,6 +82,7 @@ class TurnEnv:
             self.cache.search(ACTION_CACHE[action], self.q, self.c)
         elif action in ACTION_GROUP:
             g = ACTION_GROUP[action]
+            self.replanned_with[g] = self.replan_inputs(g)
             self.plan = replan_local(self.q, self.c, self.plan, g, self.cache, self.llm)
             self.changed.add(g)
             self.report = None

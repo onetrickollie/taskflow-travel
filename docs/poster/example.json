@@ -1,0 +1,123 @@
+{
+ "episode": "test-0104-m0-L2",
+ "message": "My spending limit for the whole trip is now $3,300.",
+ "old_budget": 13900.0,
+ "new_budget": 3300.0,
+ "slots": [
+  "transport_out",
+  "transport_back",
+  "accommodation",
+  "d1_dinner",
+  "d2_breakfast",
+  "d2_lunch",
+  "d2_dinner",
+  "d3_breakfast",
+  "d3_lunch",
+  "d1_attraction",
+  "d2_attraction_1",
+  "d2_attraction_2",
+  "d3_attraction"
+ ],
+ "rows": [
+  {
+   "system": "bc_aug_dagger3",
+   "success": true,
+   "actions": [
+    "REPLAN_LOCAL_ACCOMMODATION",
+    "VERIFY",
+    "REPLAN_LOCAL_TRANSPORT",
+    "VERIFY",
+    "REPLAN_LOCAL_ACCOMMODATION",
+    "VERIFY",
+    "STOP"
+   ],
+   "requests": 4,
+   "minimum": 3,
+   "changed": [
+    "transport_out",
+    "transport_back",
+    "accommodation"
+   ]
+  },
+  {
+   "system": "static_ask_first",
+   "success": true,
+   "actions": [
+    "REPLAN_LOCAL_ACCOMMODATION",
+    "VERIFY",
+    "REPLAN_LOCAL_TRANSPORT",
+    "VERIFY",
+    "REPLAN_LOCAL_MEALS",
+    "VERIFY",
+    "STOP"
+   ],
+   "requests": 4,
+   "minimum": 3,
+   "changed": [
+    "transport_out",
+    "transport_back",
+    "accommodation",
+    "d1_dinner",
+    "d2_breakfast",
+    "d2_lunch",
+    "d2_dinner",
+    "d3_breakfast",
+    "d3_lunch"
+   ]
+  },
+  {
+   "system": "llm_coordinator",
+   "success": true,
+   "actions": [
+    "REPLAN_GLOBAL",
+    "VERIFY",
+    "STOP"
+   ],
+   "requests": 8,
+   "minimum": 3,
+   "changed": [
+    "transport_out",
+    "transport_back",
+    "accommodation",
+    "d1_dinner",
+    "d2_breakfast",
+    "d2_lunch",
+    "d2_dinner",
+    "d3_breakfast",
+    "d3_lunch",
+    "d1_attraction",
+    "d2_attraction_1",
+    "d2_attraction_2",
+    "d3_attraction"
+   ]
+  },
+  {
+   "system": "always_global",
+   "success": true,
+   "actions": [
+    "REPLAN_GLOBAL",
+    "VERIFY",
+    "STOP"
+   ],
+   "requests": 5,
+   "minimum": 3,
+   "changed": [
+    "transport_out",
+    "transport_back",
+    "accommodation",
+    "d1_dinner",
+    "d2_breakfast",
+    "d2_lunch",
+    "d2_dinner",
+    "d3_breakfast",
+    "d3_lunch",
+    "d1_attraction",
+    "d2_attraction_1",
+    "d2_attraction_2",
+    "d3_attraction"
+   ]
+  }
+ ],
+ "model": "glm-5-3-flash",
+ "new_calls": 0
+}

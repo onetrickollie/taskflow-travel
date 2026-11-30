@@ -13,8 +13,10 @@ only in which (state, expert action) pairs end up in the dataset:
 
 from __future__ import annotations
 
+import copy
 import random
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
@@ -23,6 +25,7 @@ from torch import nn
 from taskflow.env.episode import run_episode
 from taskflow.env.state import A, ACTIONS, LOCAL_ACTION, TERMINAL
 from taskflow.learning.encode import action_mask, encode
+from taskflow.llm.client import Usage
 
 
 class MLP(nn.Module):
@@ -61,17 +64,35 @@ class Data:
         return len(self.y)
 
 
-def collect(episodes, Q, policy, expert, beta: float, seed: int, inject_rate: float = 0.0) -> Data:
+def collect(episodes, Q, policy, expert, beta: float, seed: int, inject_rate: float = 0.0,
+            workers: int = 1) -> Data:
     rng = random.Random(seed)
-    data = Data([], [])
-    for i, ep in enumerate(episodes):
+    injects = []
+    for ep in episodes:  # drawn in order, so the dataset does not depend on ``workers``
         inject = None
         if inject_rate and rng.random() < inject_rate:
             t = rng.randrange(len(ep.turns))
             inject = {"turn": t, "step": rng.choice([0, 0, 1, 2]), "action": _random_mistake(rng)}
-        r = run_episode(ep, Q[ep.qid], policy, seed=seed * 100003 + i, expert=expert, beta=beta,
-                        record=True, inject=inject, encoder=encode)
-        data.extend(r.trajectory)
+        injects.append(inject)
+    client = getattr(expert, "client", None)  # an LLM teacher: one client copy per episode
+
+    def one(i):
+        ex = expert
+        if client is not None:
+            ex = copy.copy(expert)
+            ex.client = replace(client, usage=Usage())
+        act = ex if policy is expert else policy
+        ep = episodes[i]
+        r = run_episode(ep, Q[ep.qid], act, seed=seed * 100003 + i, expert=ex, beta=beta,
+                        record=True, inject=injects[i], encoder=encode)
+        return r.trajectory, (ex.client.usage if client is not None else None)
+
+    data = Data([], [])
+    with ThreadPoolExecutor(max(workers, 1)) as pool:
+        for traj, usage in pool.map(one, range(len(episodes))):
+            data.extend(traj)
+            if usage is not None:
+                client.usage.add(usage)
     return data
 
 
@@ -109,14 +130,16 @@ def train(data: Data, seed: int, epochs: int = 40, lr: float = 1e-3, hidden: int
 
 
 def dagger(train_eps, Q, expert, seed: int, iters: int = 3, betas=(0.5, 0.25, 0.0),
-           init: Data | None = None, epochs: int = 40, log=print):
-    data = Data(list(init.X), list(init.y)) if init else collect(train_eps, Q, expert, expert, 0.0, seed)
+           init: Data | None = None, epochs: int = 40, log=print, workers: int = 1):
+    data = (Data(list(init.X), list(init.y)) if init
+            else collect(train_eps, Q, expert, expert, 0.0, seed, workers=workers))
     model, info = train(data, seed, epochs=epochs)
     history = [{"iter": 0, **info}]
     log(f"  dagger iter 0: {info}")
     for i in range(iters):
         pol = LearnedPolicy(model)
-        new = collect(train_eps, Q, pol, expert, betas[min(i, len(betas) - 1)], seed + 17 * (i + 1))
+        new = collect(train_eps, Q, pol, expert, betas[min(i, len(betas) - 1)], seed + 17 * (i + 1),
+                      workers=workers)
         data.X += new.X
         data.y += new.y
         model, info = train(data, seed, epochs=epochs)

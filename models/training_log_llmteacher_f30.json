@@ -1,0 +1,113 @@
+{
+ "manifest": {
+  "git_sha": "c535377",
+  "git_dirty": true,
+  "config": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "epochs": 40,
+   "inject_rate": 0.7,
+   "teacher": {
+    "provider": "openai",
+    "model": "glm-5-3-flash",
+    "endpoint": "https://openai.rc.asu.edu/v1",
+    "temperature": 0.0,
+    "effort": "low"
+   },
+   "limit": null,
+   "fraction": 0.3,
+   "suffix": "_llmteacher_f30",
+   "multi": true,
+   "train_episodes": 387,
+   "final_only": true,
+   "collection_env": "deterministic planners"
+  },
+  "config_hash": "e3c6faa379",
+  "fingerprints": {
+   "source": "4e047229d91b",
+   "prompts": "714f78a3a556",
+   "tasks": "31cf06aeb6b9"
+  }
+ },
+ "runs": {
+  "0": {
+   "bc": {
+    "n": 2378,
+    "train_acc": 0.9268292784690857
+   },
+   "bc_aug": {
+    "n": 5003,
+    "train_acc": 0.933040201663971
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 2378,
+    "n": 12055,
+    "train_acc": 0.9381169676780701
+   },
+   "seconds": 1547.3
+  },
+  "1": {
+   "bc": {
+    "n": 2379,
+    "train_acc": 0.9209752082824707
+   },
+   "bc_aug": {
+    "n": 5025,
+    "train_acc": 0.9275621771812439
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 2264,
+    "n": 11956,
+    "train_acc": 0.9397791624069214
+   },
+   "seconds": 597.9
+  },
+  "2": {
+   "bc": {
+    "n": 2384,
+    "train_acc": 0.9236577153205872
+   },
+   "bc_aug": {
+    "n": 4989,
+    "train_acc": 0.9270395040512085
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 2416,
+    "n": 12064,
+    "train_acc": 0.9408156275749207
+   },
+   "seconds": 390.2
+  }
+ },
+ "teacher_usage": {
+  "requests": 50370,
+  "calls": 7891,
+  "cache_hits": 42479,
+  "input_tokens": 38153378,
+  "output_tokens": 2854189,
+  "billed_input_tokens": 5984168,
+  "billed_output_tokens": 448030,
+  "prompt_cache_read_tokens": 0,
+  "errors": 0,
+  "seconds": 108637.70411300659,
+  "fallbacks": {
+   "coordinator": 2994
+  },
+  "fallback_reasons": {
+   "coordinator: invalid action 'REPLAN_LOCAL_ACCOMMODATION'": 1692,
+   "coordinator: invalid action 'VERIFY'": 140,
+   "coordinator: invalid action 'REPLAN_LOCAL_MEALS'": 1054,
+   "coordinator: invalid action 'SEARCH_ACCOMMODATION'": 18,
+   "coordinator: invalid action 'KEEP_PLAN'": 71,
+   "coordinator: LLMError: no JSON object in reply: '{\"action\": \"REPLAN_LOCAL_MEALS\", \"reason\": \"": 19
+  },
+  "tokens": 41007567,
+  "degraded": true
+ }
+}

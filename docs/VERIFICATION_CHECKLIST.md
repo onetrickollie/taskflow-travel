@@ -60,7 +60,7 @@ These are the parts we are least sure about, ordered by risk. Each item says wha
 17. **Recorded commit.** `results/metrics.json` records the commit that existed before the run, not the run's own commit.
 18. **README numbers.** Cross-check every number quoted in README.md against `results/metrics.json`.
 
-## F. LLM paths (not yet run against a real model)
+## F. LLM paths (run against four real models on Nov 30: docs/LIVE_EXPERIMENT.md)
 
 19. Run `evaluate.py --llm <provider> --limit 30 --seeds 0 --skip-recovery`. Report:
     - the rate of fallbacks from the tracker, agents and coordinator;

@@ -1,0 +1,82 @@
+{
+ "manifest": {
+  "git_sha": "c535377",
+  "git_dirty": true,
+  "config": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "epochs": 40,
+   "inject_rate": 0.7,
+   "teacher": "oracle",
+   "limit": null,
+   "fraction": 0.3,
+   "suffix": "_f30",
+   "multi": true,
+   "train_episodes": 387,
+   "final_only": true,
+   "collection_env": "deterministic planners"
+  },
+  "config_hash": "2fe8a6b53a",
+  "fingerprints": {
+   "source": "43db6598dbd6",
+   "prompts": "714f78a3a556",
+   "tasks": "31cf06aeb6b9"
+  }
+ },
+ "runs": {
+  "0": {
+   "bc": {
+    "n": 1992,
+    "train_acc": 0.9899598360061646
+   },
+   "bc_aug": {
+    "n": 4212,
+    "train_acc": 0.994301974773407
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 1996,
+    "n": 10206,
+    "train_acc": 0.9958847761154175
+   },
+   "seconds": 8.8
+  },
+  "1": {
+   "bc": {
+    "n": 1992,
+    "train_acc": 0.990963876247406
+   },
+   "bc_aug": {
+    "n": 4190,
+    "train_acc": 0.9942720532417297
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 2008,
+    "n": 10194,
+    "train_acc": 0.9964684844017029
+   },
+   "seconds": 8.0
+  },
+  "2": {
+   "bc": {
+    "n": 1992,
+    "train_acc": 0.9939758777618408
+   },
+   "bc_aug": {
+    "n": 4204,
+    "train_acc": 0.9800190329551697
+   },
+   "bc_aug_dagger3": {
+    "iter": 3,
+    "added": 1996,
+    "n": 10202,
+    "train_acc": 0.9926484823226929
+   },
+   "seconds": 8.0
+  }
+ }
+}

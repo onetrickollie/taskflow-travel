@@ -20,6 +20,20 @@ LABEL = {"single_agent": "Single agent (1 LLM request/turn)",
          "bc_aug": "BC + augmentation", "bc_dagger1": "BC + DAgger (1)", "bc_dagger2": "BC + DAgger (2)",
          "bc_dagger3": "BC + DAgger (3)", "bc_aug_dagger3": "BC + aug + DAgger (3)",
          "oracle": "Deterministic scripted expert"}
+
+
+def label(n: str) -> str:
+    """Display name; variants (bc_aug_dagger3_llmteacher_f30) extend their base system's label."""
+    if n in LABEL:
+        return LABEL[n]
+    base = max((b for b in LABEL if n.startswith(b + "_")), key=len, default=None)
+    if base is None:
+        return n
+    parts = ["LLM teacher" if r == "llmteacher" else f"{r[1:]}% of training episodes"
+             if r[:1] == "f" and r[1:].isdigit() else r for r in n[len(base) + 1:].split("_")]
+    return ", ".join([LABEL[base]] + parts)
+
+
 MAIN = [("final_pass_rate", "Final pass"), ("revision_success_rate", "Revision success"),
         ("new_constraint_satisfaction", "New constr. sat."), ("constraint_retention_rate", "Retention"),
         ("unaffected_preserved", "Legacy unaffected preserved"), ("edit_rate", "Slots edited"),
@@ -44,7 +58,7 @@ MEASURED = [("measured_llm_requests_per_turn", "Measured LLM requests/turn"),
 
 def write_report(out: dict, d: Path) -> None:
     S = out["systems"]
-    names = [n for n in ORDER if n in S]
+    names = [n for n in ORDER if n in S] + [n for n in S if n not in ORDER]
     has_measured = any(S[n]["summary"].get("measured_tokens_per_turn") for n in names)
     MAIN_COLS = MAIN + (MEASURED if has_measured else [])
     m = out["manifest"]
@@ -70,7 +84,7 @@ def write_report(out: dict, d: Path) -> None:
              "|---|" + "---|" * len(MAIN_COLS)]
     for n in names:
         sm = S[n]["summary"]
-        lines.append(f"| {LABEL[n]} | " + " | ".join(_fmt(sm.get(k), k) for k, _ in MAIN_COLS) + " |")
+        lines.append(f"| {label(n)} | " + " | ".join(_fmt(sm.get(k), k) for k, _ in MAIN_COLS) + " |")
 
     if any(S[n]['summary'].get('minimum_edits_per_turn') for n in names):
         lines += ['', '## Minimum necessary changes', '',
@@ -83,7 +97,7 @@ def write_report(out: dict, d: Path) -> None:
         for n in names:
             sm = S[n]['summary']
             count = sm.get('edit_scored_turns', {}).get('mean', 0)
-            lines.append(f"| {LABEL[n]} | {count:g} | " +
+            lines.append(f"| {label(n)} | {count:g} | " +
                          ' | '.join(_fmt(sm.get(k), k) for k in
                                     ('minimum_edits_per_turn', 'excess_edits_per_turn', 'edit_optimal_preservation')) + ' |')
     if llm_mode:
@@ -95,7 +109,7 @@ def write_report(out: dict, d: Path) -> None:
               "|---|---|---|---|---|"]
     for n in names:
         sm = S[n]["summary"]
-        lines.append(f"| {LABEL[n]} | {_fmt(sm.get('clarification_recall'), 'r')} | "
+        lines.append(f"| {label(n)} | {_fmt(sm.get('clarification_recall'), 'r')} | "
                      f"{_fmt(sm.get('clarification_precision'), 'p')} | {_fmt(sm.get('timeout_rate'), 't')} | "
                      f"{_fmt(sm.get('budget_exhausted_rate'), 'b')} |")
 
@@ -108,7 +122,7 @@ def write_report(out: dict, d: Path) -> None:
             if not u:
                 continue
             fb = ", ".join(f"{k} {v}" for k, v in u.get("fallbacks", {}).items()) or "0"
-            lines.append(f"| {LABEL[n]} | {u['requests']} | {u['calls']} | {u['cache_hits']} | {u['errors']} | "
+            lines.append(f"| {label(n)} | {u['requests']} | {u['calls']} | {u['cache_hits']} | {u['errors']} | "
                          f"{fb} | {100 * u['fallback_rate']:.1f}% | {'yes' if u['degraded'] else 'no'} |")
 
     if S[names[0]].get("recovery"):
@@ -131,7 +145,7 @@ def write_report(out: dict, d: Path) -> None:
                 hs = val(hs) if hs is not None else None
                 hard = f"{100 * hs:.1f} (n={nr:.0f})" if hs is not None else f"– (n={nr:.0f})"
                 cells.append(f"{100 * ts:.1f} / {hard}, {c:.2f}")
-            lines.append(f"| {LABEL[n]} | " + " | ".join(cells) + " |")
+            lines.append(f"| {label(n)} | " + " | ".join(cells) + " |")
 
     if any(len(S[n].get("by_level", {})) > 1 or "v0" not in S[n].get("by_level", {"v0": 1}) for n in names):
         cats = sorted({c for n in names for c in S[n].get("by_level", {})})
@@ -148,7 +162,7 @@ def write_report(out: dict, d: Path) -> None:
                 ex = v.get("excess_edits_per_turn")
                 row.append(f"{100 * v['revision_success_rate']:.1f} / " + (f"{ex:.2f}" if ex is not None else "–")
                            + f" / {100 * v['global_replan_rate']:.0f}")
-            lines.append(f"| {LABEL[n]} | " + " | ".join(row) + " |")
+            lines.append(f"| {label(n)} | " + " | ".join(row) + " |")
 
     for key, title in (("by_op", "By update type"), ("by_turn", "By turn position (4th turn only exists in test)")):
         cats = sorted({c for n in names for c in S[n][key]})
@@ -163,7 +177,7 @@ def write_report(out: dict, d: Path) -> None:
                     continue
                 p = v["unaffected_preserved"]
                 row.append(f"{100 * v['revision_success_rate']:.1f} / " + (f"{100 * p:.0f}" if p is not None else "–"))
-            lines.append(f"| {LABEL[n]} | " + " | ".join(row) + " |")
+            lines.append(f"| {label(n)} | " + " | ".join(row) + " |")
 
     lines += ["", "## Figures", "", "![pareto](pareto.png)", "", "![error](error_vs_step.png)", "",
               "![recovery](recovery.png)", ""]
@@ -179,7 +193,7 @@ def _figures(out, d, names):
         x, y = sm["llm_calls_per_turn"]["mean"], 100 * sm["revision_success_rate"]["mean"]
         pres = 100 * sm["unaffected_preserved"]["mean"]
         ax.scatter(x, y, s=30 + 2.5 * pres, alpha=0.75)
-        ax.annotate(f"{LABEL[n]}\n(preserved {pres:.0f}%)", (x, y), fontsize=7,
+        ax.annotate(f"{label(n)}\n(preserved {pres:.0f}%)", (x, y), fontsize=7,
                     xytext=(5, -4), textcoords="offset points")
     ax.set_xlabel("LLM calls per turn (lower is cheaper)")
     ax.set_ylabel("Revision success (%)")
@@ -196,7 +210,7 @@ def _figures(out, d, names):
             continue
         for ax, key, xl in ((axes[0], "by_step", "step within turn"), (axes[1], "by_turn", "turn index")):
             ks = sorted(e[key], key=int)
-            ax.plot([int(k) for k in ks], [100 * e[key][k] for k in ks], marker="o", label=LABEL[n])
+            ax.plot([int(k) for k in ks], [100 * e[key][k] for k in ks], marker="o", label=label(n))
             ax.set_xlabel(xl)
             ax.set_ylabel("disagreement with expert (%)")
             ax.grid(alpha=0.3)
@@ -217,7 +231,7 @@ def _figures(out, d, names):
         for mk in mks:
             ts = S[n]["recovery"][mk]["turn_success"]
             vals.append(100 * (ts["mean"] if isinstance(ts, dict) else ts))
-        ax.bar([j + i * w for j in range(len(mks))], vals, width=w, label=LABEL[n])
+        ax.bar([j + i * w for j in range(len(mks))], vals, width=w, label=label(n))
     ax.set_xticks([j + 0.4 - w / 2 for j in range(len(mks))])
     ax.set_xticklabels([m.replace("REPLAN_", "").replace("_", " ").lower() for m in mks], fontsize=8)
     ax.set_ylabel("turn success after forced mistake (%)")

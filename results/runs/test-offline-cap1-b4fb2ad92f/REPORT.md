@@ -1,8 +1,8 @@
 # Results (test split)
 
-Config: `{'seeds': [0, 1, 2], 'split': 'test', 'limit': None, 'skip_recovery': False, 'model_suffix': '', 'call_cap': 1, 'llm': 'offline', 'models': '4ec8bf2206a9'}`
+Config: `{'seeds': [0, 1, 2], 'split': 'test', 'limit': None, 'skip_recovery': False, 'model_suffix': '', 'call_cap': 1, 'systems': 'all', 'llm': 'offline', 'models': '6c7f6279b6bc'}`
 
-git `50777f0` · fingerprints `{'source': '76eebacf7b66', 'prompts': 'f9352f57f9ee', 'tasks': '31cf06aeb6b9'}`
+git `c535377` (uncommitted changes) · fingerprints `{'source': 'da50b6e83e6e', 'prompts': '714f78a3a556', 'tasks': '31cf06aeb6b9'}`
 
 Rates are percentages. Learned systems: mean ± std over training seeds. LLM calls/tool calls/est. tokens come from the simulated cost model (see README).
 
@@ -14,12 +14,13 @@ Matched budget: at most 1 cost-model LLM calls per turn; a turn that would excee
 | Always-Global (deterministic control) | 17.4 | 19.4 | 35.4 | 83.7 | 100.0 | 0.0 | 0.0 | 0.00 | 0.00 | 0 |
 | Static rules | 65.6 | 72.4 | 98.4 | 94.8 | 96.5 | 18.3 | 0.0 | 0.76 | 0.71 | 1,398 |
 | Static rules (cost-aware) | 73.9 | 79.7 | 98.8 | 94.8 | 96.6 | 18.4 | 0.0 | 0.74 | 0.65 | 1,260 |
+| Static rules (cost-aware, ask-first) | 97.8 | 98.5 | 100.0 | 99.0 | 96.3 | 18.5 | 0.0 | 0.70 | 0.69 | 1,105 |
 | BC | 96.7 ± 0.6 | 97.9 ± 0.4 | 99.9 ± 0.1 | 98.9 ± 0.1 | 96.3 | 18.5 ± 0.0 | 0.0 | 0.70 ± 0.00 | 0.63 ± 0.00 | 1,089 |
-| BC + augmentation | 96.7 ± 0.3 | 97.8 ± 0.1 | 99.8 | 98.9 ± 0.1 | 96.3 ± 0.0 | 18.4 ± 0.0 | 0.0 | 0.70 ± 0.00 | 0.63 ± 0.00 | 1,089 |
-| BC + DAgger (1) | 96.7 ± 0.5 | 97.8 ± 0.4 | 99.9 ± 0.1 | 98.9 ± 0.0 | 96.3 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.71 ± 0.00 | 0.64 ± 0.00 | 1,092 |
-| BC + DAgger (2) | 97.0 ± 0.2 | 98.0 ± 0.1 | 100.0 | 99.0 | 96.3 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.70 ± 0.00 | 0.63 ± 0.00 | 1,088 |
-| BC + DAgger (3) | 96.5 ± 0.5 | 97.7 ± 0.3 | 99.8 ± 0.2 | 98.9 ± 0.1 | 96.2 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.71 ± 0.00 | 0.63 ± 0.00 | 1,091 |
-| BC + aug + DAgger (3) | 96.5 ± 0.3 | 97.6 ± 0.3 | 99.7 ± 0.1 | 98.9 ± 0.0 | 96.2 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.71 ± 0.00 | 0.64 ± 0.00 | 1,095 |
+| BC + augmentation | 96.7 ± 0.3 | 97.8 ± 0.1 | 99.8 | 98.9 ± 0.1 | 96.3 ± 0.0 | 18.4 ± 0.0 | 0.0 | 0.70 ± 0.00 | 0.63 ± 0.00 | 1,088 |
+| BC + DAgger (1) | 96.3 ± 1.0 | 97.4 ± 0.8 | 99.7 ± 0.5 | 98.9 ± 0.1 | 96.3 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.71 ± 0.00 | 0.63 ± 0.00 | 1,091 |
+| BC + DAgger (2) | 96.7 | 97.9 ± 0.1 | 100.0 | 99.0 | 96.3 ± 0.0 | 18.5 ± 0.0 | 0.0 | 0.71 | 0.63 ± 0.00 | 1,090 |
+| BC + DAgger (3) | 96.7 ± 0.3 | 97.8 ± 0.2 | 99.8 ± 0.2 | 99.0 ± 0.2 | 96.2 ± 0.1 | 18.5 ± 0.1 | 0.0 | 0.71 ± 0.00 | 0.64 ± 0.00 | 1,090 |
+| BC + aug + DAgger (3) | 96.9 ± 0.3 | 97.9 ± 0.3 | 99.8 ± 0.2 | 99.0 ± 0.1 | 96.3 ± 0.0 | 18.4 ± 0.0 | 0.0 | 0.70 ± 0.00 | 0.63 ± 0.00 | 1,090 |
 | Deterministic scripted expert | 97.8 | 98.5 | 99.6 | 99.1 | 96.4 | 18.3 | 0.0 | 0.70 | 0.63 | 1,082 |
 
 ## Minimum necessary changes
@@ -32,12 +33,13 @@ Exact minimum slot edits over complete feasible plans. Scored only on successful
 | Always-Global (deterministic control) | 134 | 0.00 | 0.00 | 100.0 |
 | Static rules | 499 | 1.23 | 1.17 | 89.6 |
 | Static rules (cost-aware) | 505 | 1.22 | 1.17 | 89.6 |
+| Static rules (cost-aware, ask-first) | 550 | 1.20 | 1.15 | 89.8 |
 | BC | 548.333 | 1.21 ± 0.00 | 1.15 ± 0.00 | 89.7 ± 0.0 |
 | BC + augmentation | 548 | 1.21 ± 0.00 | 1.16 ± 0.01 | 89.7 ± 0.0 |
-| BC + DAgger (1) | 548 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
-| BC + DAgger (2) | 548.667 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
-| BC + DAgger (3) | 546.667 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
-| BC + aug + DAgger (3) | 546.667 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
+| BC + DAgger (1) | 545.667 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
+| BC + DAgger (2) | 548.333 | 1.21 ± 0.00 | 1.16 ± 0.00 | 89.7 ± 0.0 |
+| BC + DAgger (3) | 547.333 | 1.21 ± 0.00 | 1.16 ± 0.01 | 89.7 ± 0.0 |
+| BC + aug + DAgger (3) | 548.333 | 1.21 ± 0.00 | 1.16 ± 0.01 | 89.7 ± 0.1 |
 | Deterministic scripted expert | 550 | 1.20 | 1.15 | 89.8 |
 
 ## Clarification behaviour
@@ -48,12 +50,13 @@ Exact minimum slot edits over complete feasible plans. Scored only on successful
 | Always-Global (deterministic control) | 0.0 | – | 0.0 | 100.0 |
 | Static rules | 0.0 | 0.0 | 0.0 | 29.5 |
 | Static rules (cost-aware) | 34.1 | 71.0 | 0.0 | 17.9 |
+| Static rules (cost-aware, ask-first) | 100.0 | 100.0 | 0.0 | 1.5 |
 | BC | 97.9 ± 1.0 | 99.5 ± 0.4 | 0.0 | 2.0 ± 0.3 |
-| BC + augmentation | 97.4 ± 0.4 | 99.2 ± 0.0 | 0.0 | 2.1 ± 0.1 |
-| BC + DAgger (1) | 97.7 ± 1.1 | 99.2 ± 0.6 | 0.0 | 2.0 ± 0.2 |
-| BC + DAgger (2) | 98.2 ± 0.4 | 99.5 ± 0.4 | 0.0 | 1.8 ± 0.1 |
-| BC + DAgger (3) | 97.9 ± 0.4 | 98.5 ± 1.3 | 0.0 | 1.9 |
-| BC + aug + DAgger (3) | 97.7 ± 1.1 | 99.2 ± 0.6 | 0.0 | 2.0 ± 0.4 |
+| BC + augmentation | 97.7 | 99.2 | 0.0 | 2.0 ± 0.1 |
+| BC + DAgger (1) | 97.4 ± 1.0 | 98.7 ± 0.7 | 0.0 | 2.4 ± 0.7 |
+| BC + DAgger (2) | 97.7 | 99.5 ± 0.7 | 0.0 | 2.0 ± 0.1 |
+| BC + DAgger (3) | 98.2 ± 0.4 | 98.7 ± 0.7 | 0.0 | 1.9 ± 0.1 |
+| BC + aug + DAgger (3) | 97.9 ± 0.4 | 100.0 | 0.0 | 2.1 ± 0.3 |
 | Deterministic scripted expert | 100.0 | 100.0 | 0.0 | 1.5 |
 
 ## Recovery from a forced mistake (164 episodes whose first update needs a repair)
@@ -66,6 +69,7 @@ The listed action is forced as the first step of the turn; the coordinator then 
 | Always-Global (deterministic control) | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
 | Static rules | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
 | Static rules (cost-aware) | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
+| Static rules (cost-aware, ask-first) | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
 | BC | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
 | BC + augmentation | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
 | BC + DAgger (1) | 14.0 / 0.0 (n=141), 1.00 | 0.0 / 0.0 (n=164), 1.00 | 29.3 / 0.0 (n=116), 1.00 | 0.0 / – (n=0), 0.00 |
@@ -76,7 +80,7 @@ The listed action is forced as the first step of the turn; the coordinator then 
 
 ## By update type
 
-Revision success % / unaffected preserved %. Learned systems: training seed 0.
+Revision success % / unaffected preserved %. Learned systems: pooled over training seeds.
 
 | System | add | delete | replace | reprioritize |
 |---|---|---|---|---|
@@ -84,17 +88,18 @@ Revision success % / unaffected preserved %. Learned systems: training seed 0.
 | Always-Global (deterministic control) | 15.0 / 100 | 67.3 / 100 | 7.8 / 100 | 32.9 / 100 |
 | Static rules | 76.7 / 95 | 75.5 / 100 | 58.8 / 100 | 61.4 / 100 |
 | Static rules (cost-aware) | 77.4 / 95 | 83.7 / 100 | 92.2 / 100 | 74.3 / 100 |
-| BC | 97.2 / 95 | 95.9 / 100 | 100.0 / 100 | 100.0 / 100 |
-| BC + augmentation | 97.0 / 95 | 98.0 / 100 | 100.0 / 100 | 100.0 / 100 |
-| BC + DAgger (1) | 97.4 / 95 | 98.0 / 100 | 100.0 / 100 | 100.0 / 100 |
-| BC + DAgger (2) | 97.4 / 95 | 98.0 / 100 | 100.0 / 100 | 100.0 / 100 |
-| BC + DAgger (3) | 97.2 / 95 | 95.9 / 99 | 97.1 / 100 | 100.0 / 100 |
-| BC + aug + DAgger (3) | 97.4 / 95 | 95.9 / 99 | 99.0 / 100 | 100.0 / 100 |
+| Static rules (cost-aware, ask-first) | 97.9 / 95 | 100.0 / 100 | 100.0 / 100 | 100.0 / 100 |
+| BC | 97.4 / 95 | 97.3 / 100 | 99.3 / 100 | 100.0 / 100 |
+| BC + augmentation | 97.2 / 95 | 97.3 / 100 | 99.3 / 100 | 100.0 / 100 |
+| BC + DAgger (1) | 97.0 / 95 | 97.3 / 100 | 97.7 / 100 | 100.0 / 100 |
+| BC + DAgger (2) | 97.3 / 95 | 98.0 / 100 | 99.0 / 100 | 100.0 / 100 |
+| BC + DAgger (3) | 97.3 / 95 | 98.0 / 100 | 98.7 / 100 | 100.0 / 100 |
+| BC + aug + DAgger (3) | 97.4 / 95 | 98.0 / 100 | 99.0 / 100 | 100.0 / 100 |
 | Deterministic scripted expert | 97.9 / 95 | 100.0 / 100 | 100.0 / 100 | 100.0 / 100 |
 
 ## By turn position (4th turn only exists in test)
 
-Revision success % / unaffected preserved %. Learned systems: training seed 0.
+Revision success % / unaffected preserved %. Learned systems: pooled over training seeds.
 
 | System | held-out (4th turn) | turn 1 | turn 2 | turn 3 |
 |---|---|---|---|---|
@@ -102,12 +107,13 @@ Revision success % / unaffected preserved %. Learned systems: training seed 0.
 | Always-Global (deterministic control) | 14.5 / 100 | 23.9 / 100 | 18.1 / 100 | 14.9 / 100 |
 | Static rules | 52.2 / 98 | 83.0 / 96 | 72.4 / 96 | 61.2 / 98 |
 | Static rules (cost-aware) | 66.7 / 98 | 89.1 / 96 | 78.1 / 96 | 69.4 / 98 |
-| BC | 92.8 / 97 | 99.6 / 96 | 96.7 / 96 | 98.5 / 97 |
-| BC + augmentation | 94.2 / 97 | 99.6 / 96 | 97.1 / 96 | 97.0 / 97 |
-| BC + DAgger (1) | 94.2 / 97 | 99.6 / 96 | 96.7 / 96 | 99.3 / 97 |
-| BC + DAgger (2) | 94.2 / 97 | 99.6 / 96 | 96.7 / 96 | 99.3 / 97 |
-| BC + DAgger (3) | 91.3 / 96 | 99.6 / 96 | 96.2 / 96 | 97.8 / 97 |
-| BC + aug + DAgger (3) | 92.8 / 96 | 99.6 / 96 | 96.7 / 96 | 98.5 / 97 |
+| Static rules (cost-aware, ask-first) | 97.1 / 97 | 99.6 / 96 | 97.1 / 96 | 99.3 / 97 |
+| BC | 93.7 / 97 | 99.5 / 96 | 96.7 / 96 | 98.8 / 97 |
+| BC + augmentation | 93.7 / 97 | 99.4 / 96 | 96.8 / 96 | 98.3 / 97 |
+| BC + DAgger (1) | 92.8 / 97 | 99.3 / 96 | 96.0 / 96 | 98.3 / 97 |
+| BC + DAgger (2) | 93.2 / 97 | 99.6 / 96 | 96.5 / 96 | 98.8 / 97 |
+| BC + DAgger (3) | 92.8 / 97 | 99.6 / 96 | 96.8 / 96 | 98.3 / 97 |
+| BC + aug + DAgger (3) | 93.7 / 97 | 99.6 / 96 | 96.7 / 96 | 98.5 / 97 |
 | Deterministic scripted expert | 97.1 / 98 | 99.6 / 96 | 97.1 / 96 | 99.3 / 97 |
 
 ## Figures

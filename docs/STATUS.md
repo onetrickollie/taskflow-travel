@@ -11,7 +11,7 @@ Last updated: 2026-11-30. Task IDs refer to the task board in [ENGINEERING_PLAN.
   - All 3,667 feasibility labels (v0 and multi family) agree with an exact solver.
   - All 3,054 passing expert plans pass the adapted upstream TravelPlanner checks. These are the upstream check functions run on per-query data slices, not the official CLI or full database. A few substring-name cost differences remain and are documented in `LICENSES.md`.
 - **Fixed in response to the latest review:** R1–R5 (app route realism, how asks are scored, input validation, return-leg display, recovery start plan), each with a regression test.
-- **H4 (live LLM run): done** on Nov 30, with four models. Design, results and caveats: [LIVE_EXPERIMENT.md](LIVE_EXPERIMENT.md).
+- **H4 (live LLM run): done** on Nov 30, with four models; then the repair-loop fix, the LLM-teacher experiment and a second setting per model. Design, results and caveats: [LIVE_EXPERIMENT.md](LIVE_EXPERIMENT.md).
 - **For prompt work:** use validation episodes and keep test frozen.
 
 ## TL;DR
@@ -20,9 +20,10 @@ Last updated: 2026-11-30. Task IDs refer to the task board in [ENGINEERING_PLAN.
 - **Every LLM component is implemented behind one switch,** `TASKFLOW_LLM_PROVIDER`. When no key is set, each one falls back to a deterministic version, so nothing breaks offline.
 - **Every system has run live** (real tracker, agents and coordinators, measured requests and tokens), including the new single-agent baseline. See [LIVE_EXPERIMENT.md](LIVE_EXPERIMENT.md).
 - **The most important remaining work:**
-  1. With live agents the learned coordinator can loop on a repair that changes nothing (multi-component cuts, L3). Fix it on train/val (mask a no-op re-plan, or DAgger with live agents) and re-test.
-  2. Train with the LLM teacher and compare against the oracle-taught models.
-  3. Settle the open validity questions in [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md).
+  1. The repair loop is fixed (Nov 30), but on hard cuts the learned coordinator still asks when a live repair does not help (95–98% vs 100% for the rules). Next: DAgger with live agents and the expert's minimal-repair labels, and training scenarios that need a global rebuild (review H2).
+  2. LLM teacher on the full training set (done on 30%: higher success on hard cuts, but its student rebuilds like the teacher, with ~2× the calls).
+  3. Complete the second setting: mimo-v2-6-pro (stopped), and any high-effort runs not finished.
+  4. Settle the open validity questions in [VERIFICATION_CHECKLIST.md](VERIFICATION_CHECKLIST.md).
 
 ## Done
 
@@ -44,12 +45,12 @@ Last updated: 2026-11-30. Task IDs refer to the task board in [ENGINEERING_PLAN.
 
 | Item | Caveat | What to do |
 |---|---|---|
-| LLM tracker, LLM agents, LLM coordinator | Run live with four models. Prompts were tuned on validation, then frozen. Invalid component replies (1–18% per run, depending on the model) fall back to the deterministic choice and are counted. | Report fallback rates next to every live result. The LLM teacher has not been run live. |
+| LLM tracker, LLM agents, LLM coordinator | Run live with four models. Prompts were tuned on validation, then frozen. Invalid component replies (1–18% per run, depending on the model) fall back to the deterministic choice and are counted. | Report fallback rates next to every live result. The LLM teacher ran on 30% of the training data (collection with deterministic agents). |
 | Cost numbers in `results/REPORT.md` | Offline numbers come from the simulated cost model (`ACTION_COST` in `taskflow/env/state.py`). | Measured requests and tokens are in the live runs (`results/runs/test-*`, `test_multi-*`); quote those. |
 | Feasibility labels | "Feasible" means the current plan already works or the greedy planner finds one. All 3,667 labels agree with an exact solver under the all-13-slots completeness rule. | Keep the exact check in the review tooling when the task schema changes. |
 | Local vs. global | The v0 tasks never require a rebuild. In the multi-component family (one-turn budget cuts from an approved expensive itinerary), the expert now searches repairs of up to three components, so no cut needs a global rebuild. Difficulty levels are chosen with the same expert, so results measure imitation of its decision boundary. The cost-aware static baseline is close: the learned coordinator is about 20% better on excess edits with the same success and calls. The 12-case synthetic stress suite has been inspected repeatedly, so it's a regression check, not an untouched holdout. | Add non-budget multi-component updates and multi-turn sequences, developed on train/val, with a frozen new test set. |
 | Scripted expert | Restricted to deterministic planners and refuses to run in LLM mode; not an optimality bound (bounded local search, greedy planners). | — |
-| Action mask | The learned coordinator may not repeat the previous re-plan/search back to back. That's harmless with deterministic planners (the expert never does it), but LLM or sampled re-plans aren't idempotent, so retries could help there. | Live runs show the opposite risk: the learned coordinator repeats the same no-op repair (alternating with VERIFY) until it times out. See LIVE_EXPERIMENT.md. |
+| Action mask | Blocks actions that cannot change anything (a re-plan whose inputs are unchanged since it last ran, a current search, `VERIFY` on a current report, a second rebuild) and ending a turn on an unverified plan. The expert never takes them (0 of 8,724 actions). Added Nov 30; models retrained. | The loop is gone; what remains is a premature clarification request on some hard cuts (LIVE_EXPERIMENT.md). |
 | Held-out phrasing | Template set B and the rule-based tracker were written together, so 100% tracker accuracy proves little. | Paraphrase test updates with an LLM and re-score the tracker (T10). |
 | Always-Global preservation | Offline: sampled regeneration keeps 31% of untouched slots, the deterministic control 93%. Live (glm-5-3-flash): 65%. | Quote the live number. |
 | Test-split constraints | TravelPlanner hides test constraints, so starting budgets and constraints for those queries are sampled. | Fine for our benchmark; state it in the report. |

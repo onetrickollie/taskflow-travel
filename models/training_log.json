@@ -1,6 +1,6 @@
 {
  "manifest": {
-  "git_sha": "cf78ea1",
+  "git_sha": "c535377",
   "git_dirty": true,
   "config": {
    "seeds": [
@@ -19,8 +19,8 @@
   },
   "config_hash": "62927836d6",
   "fingerprints": {
-   "source": "76eebacf7b66",
-   "prompts": "f9352f57f9ee",
+   "source": "5e53daf6a8f3",
+   "prompts": "714f78a3a556",
    "tasks": "31cf06aeb6b9"
   }
  },
@@ -38,27 +38,27 @@
     "iter": 1,
     "added": 6574,
     "n": 13109,
-    "train_acc": 0.9943550229072571
+    "train_acc": 0.9948127269744873
    },
    "bc_dagger2": {
     "iter": 2,
-    "added": 6582,
-    "n": 19691,
-    "train_acc": 0.9946675896644592
+    "added": 6567,
+    "n": 19676,
+    "train_acc": 0.9956291913986206
    },
    "bc_dagger3": {
     "iter": 3,
-    "added": 6565,
-    "n": 26256,
-    "train_acc": 0.9948583245277405
+    "added": 6543,
+    "n": 26219,
+    "train_acc": 0.9963003993034363
    },
    "bc_aug_dagger3": {
     "iter": 3,
-    "added": 6553,
-    "n": 33518,
-    "train_acc": 0.996509313583374
+    "added": 6568,
+    "n": 33523,
+    "train_acc": 0.9962115287780762
    },
-   "seconds": 52.8
+   "seconds": 46.5
   },
   "1": {
    "bc": {
@@ -71,29 +71,29 @@
    },
    "bc_dagger1": {
     "iter": 1,
-    "added": 6549,
-    "n": 13084,
-    "train_acc": 0.9950320720672607
+    "added": 6542,
+    "n": 13077,
+    "train_acc": 0.9809589385986328
    },
    "bc_dagger2": {
     "iter": 2,
-    "added": 6556,
-    "n": 19640,
-    "train_acc": 0.9959775805473328
+    "added": 6601,
+    "n": 19678,
+    "train_acc": 0.9963918924331665
    },
    "bc_dagger3": {
     "iter": 3,
-    "added": 6564,
-    "n": 26204,
-    "train_acc": 0.9963746070861816
+    "added": 6556,
+    "n": 26234,
+    "train_acc": 0.9970648884773254
    },
    "bc_aug_dagger3": {
     "iter": 3,
-    "added": 6557,
-    "n": 33498,
-    "train_acc": 0.9974923729896545
+    "added": 6595,
+    "n": 33526,
+    "train_acc": 0.9964803457260132
    },
-   "seconds": 50.4
+   "seconds": 44.6
   },
   "2": {
    "bc": {
@@ -106,29 +106,29 @@
    },
    "bc_dagger1": {
     "iter": 1,
-    "added": 6564,
-    "n": 13099,
-    "train_acc": 0.9941216707229614
+    "added": 6562,
+    "n": 13097,
+    "train_acc": 0.996105968952179
    },
    "bc_dagger2": {
     "iter": 2,
-    "added": 6579,
-    "n": 19678,
-    "train_acc": 0.9968492984771729
+    "added": 6556,
+    "n": 19653,
+    "train_acc": 0.9958785176277161
    },
    "bc_dagger3": {
     "iter": 3,
-    "added": 6547,
-    "n": 26225,
-    "train_acc": 0.9962630867958069
+    "added": 6567,
+    "n": 26220,
+    "train_acc": 0.9971014261245728
    },
    "bc_aug_dagger3": {
     "iter": 3,
-    "added": 6562,
-    "n": 33468,
-    "train_acc": 0.9976993203163147
+    "added": 6539,
+    "n": 33445,
+    "train_acc": 0.9968007206916809
    },
-   "seconds": 51.2
+   "seconds": 44.6
   }
  }
 }

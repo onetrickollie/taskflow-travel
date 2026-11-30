@@ -154,17 +154,17 @@ The full tables are in `README.md` → Results and `results/REPORT.md`. The head
 
 | Setting | Learned (BC+aug+DAgger3) | Cost-aware static | Original static | Always regenerate |
 |---|---|---|---|---|
-| Main test: revision success | 99.6% | 100% | 100% | 100% |
+| Main test: revision success | 99.9% | 100% | 100% | 100% |
 | Main test: LLM calls / turn | **0.72** | 0.84 | 0.95 | 4.19 |
-| Capped at 1 LLM call / turn | **97.6%** | 79.7% | 72.4% | 19.4% |
-| Multi-component cuts: excess slot edits | **0.82** | 1.03 | 5.94 | 4.71 (deterministic) |
+| Capped at 1 LLM call / turn | **97.9%** | 79.7% | 72.4% | 19.4% |
+| Multi-component cuts: excess slot edits | **0.81** | 1.03 | 5.94 | 4.71 (deterministic) |
 
 **The honest claim:**
 - **Clear win:** under a tight LLM-call budget.
 - **Modest win:** fewer unnecessary changes on multi-component cuts, and fewer calls on the main benchmark.
 - **No win:** without a budget cap against a well-designed rule set.
 
-All of this is **offline**. Agents are deterministic and LLM costs come from a cost model, so these numbers must be confirmed with real LLM agents (task H4 below).
+All of this is **offline**. Agents are deterministic and LLM costs come from a cost model. The live runs with four real models (`docs/LIVE_EXPERIMENT.md`) confirm the main pattern: the learned coordinator transfers, ties well-designed rules on success, and is far cheaper than an LLM coordinator.
 
 ---
 
@@ -224,8 +224,8 @@ Ordered by priority. Each item says who should own it (sub-teams from the engine
 - **Harder alternative, only if hosting is a problem:** a fully static version. Export the MLP to ONNX and run it in the browser, and port the planners and verifier to JavaScript (or run the Python in the browser with Pyodide). That's a large rewrite.
 - **Done when:** the website has a "Try it" link that works on a phone for someone who never cloned the repo, survives 20 concurrent users, and a test covers the host/port options.
 
-**H4. First real-LLM run (agents team)**
-- **Why:** every LLM component has only been tested offline with a stand-in backend. All cost numbers are simulated.
+**H4. First real-LLM run (agents team)** — **done** (Nov 30; four models, see `docs/LIVE_EXPERIMENT.md`). Kept as the recipe for new models.
+- **Why:** every LLM component had only been tested offline with a stand-in backend. All cost numbers were simulated.
 - **Steps:**
   1. Set up `.env` following `docs/LLM_SETUP.md`.
   2. Run `make demo-fake`, then `make demo-llm`.
@@ -235,8 +235,8 @@ Ordered by priority. Each item says who should own it (sub-teams from the engine
 - **Done when:** a non-DEGRADED validation run with fallback rate under 5%, measured tokens per turn reported for every system, and prompts frozen.
 - **Rules:** tune on **validation** only. Run the test split once at the end. Never commit `.env`.
 
-**Single-agent LLM baseline (agents team)**
-- **Why:** the proposal promised three systems: single agent, static multi-agent, and learned. The single agent is missing.
+**Single-agent LLM baseline (agents team)** — **done** (`taskflow/coordinators/single_agent.py`, in every live run).
+- **Why:** the proposal promised three systems: single agent, static multi-agent, and learned.
 - **What:** `taskflow/coordinators/single_agent.py`: one LLM call per turn that sees the conversation and all candidate options and returns the whole plan as JSON. Validate it with the verifier; on failure, report it, don't fall back silently.
 - **Done when:** it appears in `make evaluate-llm` results with measured cost.
 
@@ -260,14 +260,13 @@ Ordered by priority. Each item says who should own it (sub-teams from the engine
   - **Travelers:** add `people` to `DIFF_TYPES`, the tracker, the generator and the static scripts. Costs already scale with people. This changes the encoder's one-hot size, so retrain afterwards.
   - **Dates:** TravelPlanner only has flights for each query's dates, so a date change mostly works for driving routes. Decide the scope with the team first.
 
-**LLM teacher experiment (learning team)**
+**LLM teacher experiment (learning team)** — **done on 30% of the training data** (glm-5-3-flash teacher; results in `docs/LIVE_EXPERIMENT.md`). Open: the full training set.
 - **What:** `scripts/train.py --teacher llm --llm <provider> --limit 100`, then `evaluate.py --model-suffix _llmteacher`.
 - **Note:** collection uses deterministic planners; only the labels come from the LLM.
 - **Done when:** a comparison table, oracle-taught vs. LLM-taught.
 
-**Revisit the action mask under real LLMs (learning team)**
-- The learned policy may not repeat the previous re-plan or search back to back. That's fine with deterministic planners, but LLM re-plans aren't idempotent.
-- After H4, check whether retries would help, and document the decision.
+**Revisit the action mask under real LLMs (learning team)** — **done** (Nov 30).
+- Live agents answer the same request the same way, so retries do not help: the mask now blocks a re-plan whose inputs are unchanged and ending a turn on an unverified plan. Details and the before/after test in `docs/LIVE_EXPERIMENT.md`.
 
 ### P2 — release and engineering
 
@@ -360,17 +359,17 @@ Read these before presenting or extending the results.
   - LLM calls and tokens come from the assumed price table in Section 2.1, not measurements.
   - Live results (real models, measured cost) are in `docs/LIVE_EXPERIMENT.md`.
 - **The learned coordinator's advantage is narrow.**
-  - **Clear win** under a tight call budget: 97.6% vs 79.7% at 1 call per turn.
-  - **Modest wins** on edit efficiency for multi-component cuts (0.82 vs 1.03 excess edits) and on calls without a cap (0.72 vs 0.84).
-  - **No win** on success against the cost-aware rules without a cap (99.6% vs 100%).
+  - **Clear win** under a tight call budget: 97.9% vs 79.7% at 1 call per turn (but the ask-first rules reach 98.5%, see docs/LIVE_EXPERIMENT.md).
+  - **Modest wins** on edit efficiency for multi-component cuts (0.81 vs 1.03 excess edits) and on calls without a cap (0.72 vs 0.84).
+  - **No win** on success against the cost-aware rules without a cap (99.9% vs 100%).
 - **Always-regenerate's instability is simulated.** Global rebuilds sample among near-best options. Its stability numbers depend on that choice: 30% vs 87% edit-optimal preservation, sampled vs deterministic.
 - **The expert labels its own benchmark.** Difficulty levels in the multi-component family are chosen with the same scripted expert that provides training labels, so results measure imitation of its decision boundary. The expert searches repairs of up to three components and isn't an optimality bound: its local search is bounded and its planners are greedy.
 - **Weak held-out checks:**
   - The 12-case synthetic stress suite has been inspected repeatedly; treat it as a regression check, not an untouched holdout.
   - "Unseen phrasing" (template set B) was written alongside the rule-based tracker, so it shows template compatibility, not robustness to real paraphrases.
 - **Narrow multi-component family:** one-turn budget cuts only, all starting from an expensive approved itinerary. Non-budget combinations and multi-turn sequences are untested.
-- **Recovery is mixed:** forced-mistake recovery varies by mistake type for DAgger alone (83–100%). Augmentation is the reliable mitigation.
-- **Missing pieces:** the single-agent LLM baseline promised in the proposal isn't built, and neither are "add a traveler" or date changes.
+- **Recovery depends on the action mask:** with the current mask (no repeat of a repair whose inputs are unchanged, no ending on an unverified plan) every learned variant recovers 97–100% of forced mistakes; before it, DAgger alone varied from 83% to 100%.
+- **Missing pieces:** "add a traveler" and date changes are not built.
 
 **About the data**
 - **Scope:** 3-day, single-city trips; dates in March 2022.
@@ -390,7 +389,7 @@ Read these before presenting or extending the results.
 - **Scoring check:** when a coordinator asks for clarification, the app's "was it possible?" badge comes from a separate scoring-only check that the coordinators never see.
 
 **About the learned policy**
-- **Action mask:** the policy may not repeat its previous re-plan or search back to back. That's harmless with deterministic planners, but should be revisited with LLM agents, whose retries aren't deterministic.
+- **Action mask:** the policy may not take an action that cannot change anything (e.g. a re-plan whose inputs are unchanged since it last ran) or end a turn before the verifier passed the plan; added Nov 30 after live agents exposed a repair loop.
 - **Clipped inputs:** cost-ratio features are clipped at 10× the budget, so a budget far outside the training range looks like "far too expensive".
 - **LLM-teacher training** (`--teacher llm`) collects states in the deterministic environment; only the labels come from the LLM.
 

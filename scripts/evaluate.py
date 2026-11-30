@@ -4,7 +4,8 @@
     python scripts/evaluate.py --llm openai --split val --limit 30 --seeds 0 --skip-recovery
     python scripts/evaluate.py --call-cap 1 --seeds 0 1 2     # matched LLM-call budget per turn
 
-Output goes to results/runs/<run_id>/ (metrics.json, REPORT.md, figures).
+Output goes to results/runs/<run_id>/ (metrics.json, REPORT.md, figures, and turns.json with
+per-turn outcomes for paired statistics, see scripts/compare.py).
 Only --canonical writes results/ itself, and it is refused for anything but
 the full offline test evaluation. run_id encodes split, backend, model
 suffix, cap and a config hash, so different runs never overwrite each other.
@@ -62,6 +63,16 @@ def run_many(eps, Q, pol, workers: int = 1):
         for _, llm in out:
             LLM.usage.add(llm.usage)
     return [r for r, _ in out]
+
+
+def per_turn(res) -> dict:
+    """Per-turn outcomes in episode order (ids in turns.json), for paired comparisons."""
+    ts = [t for r in res for t in r.turns]
+    return {"success": "".join("1" if t.success else "0" for t in ts),
+            "feasible": "".join("1" if t.feasible else "0" for t in ts),
+            "excess_edits": [t.excess_edits for t in ts],
+            "requests": [t.measured_llm_calls if t.measured_llm_calls is not None else t.llm_calls for t in ts],
+            "tokens": [t.measured_tokens if t.measured_tokens is not None else t.tokens for t in ts]}
 
 
 def mean_std(dicts: list[dict]) -> dict:
@@ -199,7 +210,9 @@ def main():
         sys.exit("--require-llm: no LLM backend configured (set TASKFLOW_LLM_PROVIDER or pass --llm)")
     from taskflow.common import MODELS_DIR, fingerprint
 
-    learned = [n for n in LEARNED if not want or n in want]
+    # Variants trained otherwise (e.g. bc_aug_dagger3_llmteacher, bc_aug_dagger3_f30) run only when named.
+    variants = sorted(n for n in want if n not in LEARNED and any(n.startswith(b + "_") for b in LEARNED))
+    learned = [n for n in LEARNED if not want or n in want] + variants
     model_files = [MODELS_DIR / f"{n}{a.model_suffix}_s{sd}.pt" for n in learned for sd in a.seeds]
     config = dict(seeds=a.seeds, split=a.split, limit=a.limit, skip_recovery=a.skip_recovery,
                   model_suffix=a.model_suffix, call_cap=a.call_cap, systems=sorted(want) or "all",
@@ -223,12 +236,14 @@ def main():
     rec_eps = [] if a.skip_recovery else [e for e in eps if needs_repair_first_turn(e, Q)]
     needs = {(e.episode_id, mk): mistake_needs_recovery(e, Q, mk) for e in rec_eps for mk in MISTAKES}
     out = {"manifest": man, "systems": {}, "recovery_episodes": len(rec_eps)}
+    turns: dict = {}  # per-turn outcomes for paired statistics (turns.json)
 
     for name, pol in baseline_policies(LLM).items():
         if want and name not in want:
             continue
         u0 = _snapshot()
         res = run_many(eps, Q, pol, a.workers)
+        turns[name] = {"0": per_turn(res)}
         usage = _usage_delta(u0)
         out["systems"][name] = {
             "summary": {k: {"mean": v, "std": 0.0} for k, v in summarize(res).items()
@@ -242,10 +257,13 @@ def main():
 
     for name in learned:
         sums, recs, errs, pooled, usages = [], [], [], [], []
-        for s in a.seeds:
+        # A variant may have fewer training seeds (e.g. an LLM-teacher model trained once).
+        seeds = [s for s in a.seeds if (MODELS_DIR / f"{name}{a.model_suffix}_s{s}.pt").exists()] or a.seeds
+        for s in seeds:
             pol = learned_policy(name + a.model_suffix, s)
             u0 = _snapshot()
             res = run_many(eps, Q, pol, a.workers)
+            turns.setdefault(name, {})[str(s)] = per_turn(res)
             usages.append(_usage_delta(u0))
             sums.append(summarize(res))
             recs.append(recovery(pol, rec_eps, Q, needs))
@@ -264,7 +282,7 @@ def main():
             "by_type": breakdown(pooled, "target_type"), "by_turn": breakdown(pooled, "turn_index"),
             "by_chain": by_chain_length(pooled), "by_level": breakdown(pooled, "level"),
             "recovery": rec, "error_vs_step": err,
-            "llm_usage": usages[0],
+            "llm_usage": usages[0], "seeds": seeds,
         }
         print(name, json.dumps({k: round(v["mean"], 4) for k, v in mean_std(sums).items()}))
 
@@ -272,6 +290,8 @@ def main():
         out["llm_usage_total"] = LLM.usage.as_dict()
         out["degraded"] = LLM.usage.degraded
     (out_dir / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
+    (out_dir / "turns.json").write_text(json.dumps({"ids": [f"{e.episode_id}/{i}" for e in eps for i in range(len(e.turns))],
+                                                   "systems": turns}, separators=(",", ":")))
     from taskflow.eval.report import write_report
 
     write_report(out, out_dir)

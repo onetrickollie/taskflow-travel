@@ -11,7 +11,8 @@ from __future__ import annotations
 import numpy as np
 
 from taskflow.agents.planners import effective_budget, plan_meals
-from taskflow.env.state import (ACTIONS, CACHES, DIFF_OPS, DIFF_TYPES, GROUPS, SLOT_GROUP)
+from taskflow.env.state import (A, ACTIONS, CACHES, DIFF_OPS, DIFF_TYPES, GROUPS, LOCAL_ACTION,
+                                SEARCH_ACTION, SLOT_GROUP)
 from taskflow.env.tools import _conflict_free_min, acc_cost
 from taskflow.env.verifier import plan_cost
 
@@ -107,11 +108,26 @@ def encode(env) -> np.ndarray:
 
 
 def action_mask(env) -> np.ndarray:
-    """Structurally pointless actions: KEEP_PLAN after a change, and repeating the
-    previous re-plan/search back to back (nothing new has been learned since)."""
+    """Ending the turn with the plan (KEEP_PLAN, STOP) before the verifier has passed it, and
+    actions that cannot change anything: KEEP_PLAN after a change, VERIFY while the report
+    is current, a search whose results are already current, a second global rebuild, and a
+    component re-plan whose inputs (the other components and its search results) are what they
+    were when it last ran: the agent would get the same request and return the same component.
+    The privileged expert never takes any of these actions."""
     m = np.ones(len(ACTIONS), dtype=bool)
-    if env.changed:
-        m[ACTIONS.index("KEEP_PLAN")] = False
-    if env.history and (env.history[-1].startswith("REPLAN_") or env.history[-1].startswith("SEARCH_")):
-        m[ACTIONS.index(env.history[-1])] = False
+    passed = env.report is not None and env.report.passed
+    if env.changed or not passed:
+        m[A["KEEP_PLAN"]] = False
+    if not passed:
+        m[A["STOP"]] = False
+    if env.report is not None:
+        m[A["VERIFY"]] = False
+    for cache, action in SEARCH_ACTION.items():
+        if env.cache.fresh(cache, env.c):
+            m[A[action]] = False
+    if env.global_done:
+        m[A["REPLAN_GLOBAL"]] = False
+    for g, action in LOCAL_ACTION.items():
+        if g in env.replanned_with and env.replanned_with[g] == env.replan_inputs(g):
+            m[A[action]] = False
     return m

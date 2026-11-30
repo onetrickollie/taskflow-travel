@@ -35,15 +35,22 @@ def main():
     ap.add_argument("--teacher", choices=["oracle", "llm"], default="oracle")
     ap.add_argument("--llm", default=None, help="backend for --teacher llm: fake | openai | anthropic")
     ap.add_argument("--limit", type=int, default=None, help="use only the first N training episodes")
+    ap.add_argument("--fraction", type=float, default=None,
+                    help="use the first FRACTION of each training family (v0 and multi); models get an _fNN suffix")
+    ap.add_argument("--workers", type=int, default=1, help="episodes collected in parallel (use >1 with an LLM teacher)")
+    ap.add_argument("--final-only", action="store_true",
+                    help="train only bc, bc_aug and bc_aug_dagger3 (skip the BC+DAgger chain)")
     ap.add_argument("--no-multi", action="store_true",
                     help="train on v0 only (skip the multi-component family train_multi.jsonl)")
     a = ap.parse_args()
     MODELS_DIR.mkdir(exist_ok=True)
     Q = query_index()
-    tr = load(TASKS_DIR, "train")
+    families = [load(TASKS_DIR, "train")]
     if not a.no_multi and (TASKS_DIR / "train_multi.jsonl").exists():
-        tr += load(TASKS_DIR, "train_multi")
-    tr = tr[: a.limit]
+        families.append(load(TASKS_DIR, "train_multi"))
+    if a.fraction is not None:
+        families = [f[: round(len(f) * a.fraction)] for f in families]
+    tr = [e for f in families for e in f][: a.limit]
     expert = Oracle()
     suffix = ""
     if a.teacher == "llm":
@@ -54,29 +61,34 @@ def main():
         if client is None:
             sys.exit("--teacher llm needs an LLM backend (--llm or TASKFLOW_LLM_PROVIDER)")
         expert, suffix = LLMCoordinator(client), "_llmteacher"
+    if a.fraction is not None:
+        suffix += f"_f{round(100 * a.fraction)}"
     teacher_id = expert.client.identity() if a.teacher == "llm" else "oracle"
     log = {"manifest": manifest(seeds=a.seeds, epochs=a.epochs, inject_rate=a.inject_rate,
-                                teacher=teacher_id, limit=a.limit, suffix=suffix,
-                                multi=not a.no_multi, train_episodes=len(tr),
+                                teacher=teacher_id, limit=a.limit, fraction=a.fraction, suffix=suffix,
+                                multi=not a.no_multi, train_episodes=len(tr), final_only=a.final_only,
                                 collection_env="deterministic planners"), "runs": {}}
     for seed in a.seeds:
         t0 = time.time()
         runs = {}
-        bc = collect(tr, Q, expert, expert, 0.0, seed)
+        bc = collect(tr, Q, expert, expert, 0.0, seed, workers=a.workers)
         m, info = train(bc, seed, epochs=a.epochs)
         save_model(m, MODELS_DIR / f"bc{suffix}_s{seed}.pt")
         runs["bc"] = info
 
-        aug = collect(tr, Q, expert, expert, 0.0, seed + 1000, inject_rate=a.inject_rate)
+        aug = collect(tr, Q, expert, expert, 0.0, seed + 1000, inject_rate=a.inject_rate, workers=a.workers)
         bc_aug = Data(bc.X + aug.X, bc.y + aug.y)
         m, info = train(bc_aug, seed, epochs=a.epochs)
         save_model(m, MODELS_DIR / f"bc_aug{suffix}_s{seed}.pt")
         runs["bc_aug"] = info
 
-        for it, m, hist in dagger(tr, Q, expert, seed, init=bc, epochs=a.epochs, log=lambda *_: None):
+        for it, m, hist in ([] if a.final_only else
+                            dagger(tr, Q, expert, seed, init=bc, epochs=a.epochs, log=lambda *_: None,
+                                   workers=a.workers)):
             save_model(m, MODELS_DIR / f"bc_dagger{it}{suffix}_s{seed}.pt")
             runs[f"bc_dagger{it}"] = hist[-1]
-        for it, m, hist in dagger(tr, Q, expert, seed, init=bc_aug, epochs=a.epochs, log=lambda *_: None):
+        for it, m, hist in dagger(tr, Q, expert, seed, init=bc_aug, epochs=a.epochs, log=lambda *_: None,
+                                  workers=a.workers):
             if it == 3:
                 save_model(m, MODELS_DIR / f"bc_aug_dagger3{suffix}_s{seed}.pt")
                 runs["bc_aug_dagger3"] = hist[-1]

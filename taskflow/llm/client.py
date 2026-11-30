@@ -11,6 +11,7 @@ see ``.env.example``):
     TASKFLOW_LLM_TEMPERATURE  default 0 (openai only; current Claude models reject it)
     TASKFLOW_LLM_EFFORT       reasoning depth. anthropic: low (default) | medium | high | xhigh | max;
                               openai-compatible: sent as reasoning_effort only when set
+    TASKFLOW_LLM_TIMEOUT      seconds per request (default 120; high reasoning effort needs several minutes)
     TASKFLOW_LLM_FALLBACKS    anthropic only: "default" (server-side refusal fallback,
                               default) or empty to disable. A served-by-fallback reply is
                               counted as a "model" fallback, so the run is marked DEGRADED.
@@ -33,6 +34,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -177,8 +179,12 @@ class LLMClient:
         self.usage.billed_output_tokens += tout
         if self.use_cache:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps({"text": text, "input_tokens": tin, "output_tokens": tout,
-                                        "model": self.label, "endpoint": self.endpoint}))
+            # Write-then-rename: parallel runs may answer the same request at once, and two
+            # plain writes to one file can interleave into invalid JSON.
+            tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+            tmp.write_text(json.dumps({"text": text, "input_tokens": tin, "output_tokens": tout,
+                                       "model": self.label, "endpoint": self.endpoint}))
+            os.replace(tmp, path)
         return text
 
     def complete_json(self, system: str, user: str, max_tokens: int = 600) -> dict:
@@ -195,7 +201,7 @@ class LLMClient:
             url = (self.base_url or DEFAULT_ENDPOINT["openai"]).rstrip("/") + "/chat/completions"
             # Headroom for reasoning models, which spend completion tokens thinking before the
             # JSON answer (only generated tokens are billed).
-            body = {"model": self.model, "temperature": self.temperature, "max_tokens": max(max_tokens, 8192),
+            body = {"model": self.model, "temperature": self.temperature, "max_tokens": max(max_tokens, 32768),
                     "messages": [{"role": "system", "content": system},
                                  {"role": "user", "content": user}]}
             if self.effort:  # opt-in: servers without reasoning models may reject the field
@@ -318,6 +324,6 @@ def get_client(provider: str | None = None) -> LLMClient | None:
     if not key and not os.environ.get("TASKFLOW_LLM_BASE_URL") and provider != "anthropic":
         raise LLMFatalError(f"set {key_var} (or TASKFLOW_LLM_BASE_URL for a local server)")
     return LLMClient(provider, model, api_key=key, base_url=os.environ.get("TASKFLOW_LLM_BASE_URL", ""),
-                     temperature=temp,
+                     temperature=temp, timeout=float(os.environ.get("TASKFLOW_LLM_TIMEOUT", "120")),
                      effort=os.environ.get("TASKFLOW_LLM_EFFORT", "low" if provider == "anthropic" else ""),
                      fallbacks=os.environ.get("TASKFLOW_LLM_FALLBACKS", "default"))
