@@ -88,8 +88,9 @@ def meals(client, cands: dict, c: Constraints, default: dict, budget_left: float
              for r in ordered[:25]]
     try:
         names = _call(client, "meals", c, budget_left if budget_left is not None else -1.0, short,
-                      '{"restaurants": ["<6 distinct names: day1 dinner, day2 breakfast, day2 lunch, '
-                      'day2 dinner, day3 breakfast, day3 lunch>"]}')["restaurants"]
+                      '{"restaurants": ["<6 DIFFERENT names, each restaurant at most once (repeats are '
+                      'invalid): day1 dinner, day2 breakfast, day2 lunch, day2 dinner, day3 breakfast, '
+                      'day3 lunch>"]}')["restaurants"]
         valid = {x["name"] for x in short}
         if len(names) != 6 or len(set(names)) != 6 or not set(names) <= valid:
             raise Rejected("need 6 distinct shortlisted restaurants")
@@ -115,7 +116,7 @@ def attractions(client, cands: dict, c: Constraints, default: dict) -> dict:
     short = [{"name": n} for n in dict.fromkeys(names)][:20]
     try:
         picks = _call(client, "attractions", c, 0.0, short,
-                      '{"attractions": ["<4 distinct names>"]}')["attractions"]
+                      '{"attractions": ["<4 DIFFERENT names, each at most once>"]}')["attractions"]
         valid = {x["name"] for x in short}
         if len(picks) != 4 or len(set(picks)) != 4 or not set(picks) <= valid:
             raise Rejected("need 4 distinct shortlisted attractions")

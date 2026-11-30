@@ -122,3 +122,23 @@ def test_episode_with_fake_llm_records_measured_usage(Q, fake):
 
 def test_fake_client_is_an_llmclient(fake):
     assert isinstance(fake, LLMClient) and fake.label == "fake:fake"
+
+
+def test_single_agent_one_request_per_turn_and_garbage_is_a_fallback(Q, fake):
+    from taskflow.coordinators.single_agent import SingleAgent
+
+    ep = load(TASKS_DIR, "val")[0]
+    r = run_episode(ep, Q[ep.qid], SingleAgent(fake), llm=fake)
+    # Fake keeps the plan: one request per turn, no tracker request.
+    assert fake.usage.requests == len(ep.turns)
+    assert all(t.actions == ["STOP"] and t.tracker_ok is None for t in r.turns)
+    g = Garbage()
+    g.complete_json = lambda *a, **k: {"neither": True}
+    run_episode(ep, Q[ep.qid], SingleAgent(g), llm=g)
+    assert g.usage.fallbacks.get("single_agent") == len(ep.turns)
+
+
+def test_usage_add_merges_counts_and_dicts():
+    a, b = client_mod.Usage(requests=2, fallbacks={"x": 1}), client_mod.Usage(requests=3, fallbacks={"x": 2, "y": 1})
+    a.add(b)
+    assert a.requests == 5 and a.fallbacks == {"x": 3, "y": 1}

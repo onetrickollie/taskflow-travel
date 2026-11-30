@@ -9,10 +9,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ORDER = ["always_global", "always_global_det", "static_rules", "static_cost_aware", "llm_coordinator", "bc", "bc_aug", "bc_dagger1", "bc_dagger2", "bc_dagger3",
+ORDER = ["single_agent", "always_global", "always_global_det", "static_rules", "static_cost_aware",
+         "static_ask_first", "llm_coordinator", "bc", "bc_aug", "bc_dagger1", "bc_dagger2", "bc_dagger3",
          "bc_aug_dagger3", "oracle"]
-LABEL = {"always_global": "Always-Global", "always_global_det": "Always-Global (deterministic control)",
+LABEL = {"single_agent": "Single agent (1 LLM request/turn)",
+         "always_global": "Always-Global", "always_global_det": "Always-Global (deterministic control)",
          "static_rules": "Static rules", "static_cost_aware": "Static rules (cost-aware)",
+         "static_ask_first": "Static rules (cost-aware, ask-first)",
          "llm_coordinator": "LLM coordinator", "bc": "BC",
          "bc_aug": "BC + augmentation", "bc_dagger1": "BC + DAgger (1)", "bc_dagger2": "BC + DAgger (2)",
          "bc_dagger3": "BC + DAgger (3)", "bc_aug_dagger3": "BC + aug + DAgger (3)",
@@ -133,7 +136,7 @@ def write_report(out: dict, d: Path) -> None:
     if any(len(S[n].get("by_level", {})) > 1 or "v0" not in S[n].get("by_level", {"v0": 1}) for n in names):
         cats = sorted({c for n in names for c in S[n].get("by_level", {})})
         lines += ["", "## By difficulty level (multi-component family)", "",
-                  "Revision success % / excess edits per turn / global rebuild %. Learned systems: training seed 0.", "",
+                  "Revision success % / excess edits per turn / global rebuild %. Learned systems: pooled over training seeds.", "",
                   "| System | " + " | ".join(cats) + " |", "|---|" + "---|" * len(cats)]
         for n in names:
             row = []
@@ -149,7 +152,7 @@ def write_report(out: dict, d: Path) -> None:
 
     for key, title in (("by_op", "By update type"), ("by_turn", "By turn position (4th turn only exists in test)")):
         cats = sorted({c for n in names for c in S[n][key]})
-        lines += ["", f"## {title}", "", "Revision success % / unaffected preserved %. Learned systems: training seed 0.", "",
+        lines += ["", f"## {title}", "", "Revision success % / unaffected preserved %. Learned systems: pooled over training seeds.", "",
                   "| System | " + " | ".join(cats) + " |", "|---|" + "---|" * len(cats)]
         for n in names:
             row = []

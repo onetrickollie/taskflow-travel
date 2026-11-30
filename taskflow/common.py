@@ -71,17 +71,20 @@ def query_index():
 
 def baseline_policies(llm=None) -> dict:
     from taskflow.coordinators.baselines import (AlwaysGlobal, AlwaysGlobalDeterministic, StaticRules,
-                                                 StaticRulesCostAware)
+                                                 StaticRulesAskFirst, StaticRulesCostAware)
     from taskflow.coordinators.oracle import Oracle
 
     out = {"always_global": AlwaysGlobal(), "always_global_det": AlwaysGlobalDeterministic(),
-           "static_rules": StaticRules(), "static_cost_aware": StaticRulesCostAware()}
+           "static_rules": StaticRules(), "static_cost_aware": StaticRulesCostAware(),
+           "static_ask_first": StaticRulesAskFirst()}
     if llm is None:
         out["oracle"] = Oracle()
     if llm is not None:
         from taskflow.coordinators.llm_coordinator import LLMCoordinator
+        from taskflow.coordinators.single_agent import SingleAgent
 
         out["llm_coordinator"] = LLMCoordinator(llm)
+        out["single_agent"] = SingleAgent(llm)
     return out
 
 

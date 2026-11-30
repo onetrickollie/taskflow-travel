@@ -79,10 +79,45 @@ Goal: end each turn with a valid plan while changing as little of the plan as po
 using as few re-planning calls as possible. Replanning with stale search results may reuse
 options that violate new constraints, so search first when the relevant cache is stale.
 After any re-plan the checker result is stale until you VERIFY.
+Choose only from allowed_actions in the state.
 Actions:
 {actions}
 Reply with ONE JSON object and nothing else: {{"action": "<one action name>", "reason": "<short>"}}"""
     return system, _user("Current state:", state)
+
+
+def single_agent_prompt(database: dict, conversation: list[dict], itinerary: dict) -> tuple[str, str]:
+    """One request per turn does everything. The trip database sits in the system
+    prompt so it stays a cacheable prefix across the turns of an episode."""
+    system = f"""ROLE: single_agent
+You are a travel-planning assistant. The user is revising a 3-day trip over several messages.
+After each message, reply with the complete updated itinerary, or ask for clarification when the
+request cannot be met together with the user's other requirements.
+Itinerary slots (use keys and names exactly as they appear in DATABASE):
+- transport_out, transport_back: a transport key from transport_out / transport_back
+- accommodation: one accommodation name (the stay is 2 nights)
+- d1_dinner, d2_breakfast, d2_lunch, d2_dinner, d3_breakfast, d3_lunch: six DIFFERENT restaurants
+- d1_attraction, d2_attraction_1, d2_attraction_2, d3_attraction: four DIFFERENT attractions
+Every itinerary must satisfy all requirements currently in force:
+- budget (USD, whole group): transport cost + accommodation total_cost + sum over the six meals of
+  cost_per_person x travelers <= budget
+- self-driving cannot be combined with flight or taxi; accommodation min_nights must be <= 2
+- room_type: "entire room" = "Entire home/apt", "private room" = "Private room",
+  "shared room" = "Shared room", "not shared room" = anything except "Shared room"
+- house_rules: the accommodation must allow each one (its house_rules must not contain "No <rule>")
+- cuisines: each requested cuisine is served by at least one chosen restaurant
+- transport "no flight" / "no self-driving" forbids that mode
+- min_rating: every chosen restaurant has rating >= min_rating
+- priority "cost": total cost <= 85% of budget; priority "quality": accommodation rating >= 4.0
+Requirements stay in force until the user changes or removes them. Change as little of the
+current itinerary as needed and keep the parts the update does not affect.
+Reply with ONE JSON object and nothing else, either
+{{"plan": {{"<slot>": "<value>", ... all 13 slots}}}} or {{"ask": "<question to the user>"}}.
+
+DATABASE:
+{json.dumps(database, ensure_ascii=False)}"""
+    return system, _user("Conversation so far and the current itinerary:",
+                         {"conversation": conversation, "current_itinerary": itinerary})
 
 
 def split(system: str, user: str) -> tuple[str, dict]:

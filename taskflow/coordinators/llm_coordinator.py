@@ -42,6 +42,8 @@ def state_summary(env) -> dict:
         "cache_fresh": {c: env.cache.fresh(c, env.c) for c in CACHES},
         "changed_components": sorted(env.changed),
         "actions_this_turn": list(env.history),
+        # The same structural mask the learned policy gets.
+        "allowed_actions": [a for a, ok in zip(ACTIONS, action_mask(env)) if ok],
         "cost": {"total": round(sum(cost.values()), 2), "effective_budget": round(effective_budget(env.c), 2),
                  **{k: round(v, 2) for k, v in cost.items()}},
         "steps_left": 10 - len(env.history),
@@ -71,8 +73,9 @@ class LLMCoordinator:
 
     def act(self, env) -> str:
         system, user = coordinator_prompt(state_summary(env))
+        client = env.llm or self.client  # the episode's own client in live runs (per-turn usage)
         try:
-            a = self.client.complete_json(system, user, max_tokens=150).get("action")
+            a = client.complete_json(system, user, max_tokens=150).get("action")
             mask = action_mask(env)
             if a in ACTIONS and mask[ACTIONS.index(a)]:
                 return a
@@ -82,5 +85,5 @@ class LLMCoordinator:
         except Exception as e:
             reason = f"{type(e).__name__}: {e}"
         self.fallbacks += 1
-        note_fallback(self.client, "coordinator", reason)
+        note_fallback(client, "coordinator", reason)
         return self.fallback.act(env)

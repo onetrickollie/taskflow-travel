@@ -139,3 +139,26 @@ class StaticRulesCostAware(StaticRules):
         if "REPLAN_GLOBAL" not in h:
             return "REPLAN_GLOBAL"
         return "ASK_CLARIFICATION"
+
+
+class StaticRulesAskFirst(StaticRulesCostAware):
+    """Cost-aware rules that check feasibility before paying for a repair.
+
+    When the plan fails verification, it first refreshes stale searches (no LLM
+    call) and asks at once if the fresh candidates show the update cannot be
+    met; otherwise it behaves like StaticRulesCostAware. Added after the
+    midterm: the earlier rules spent one repair call before every non-budget
+    clarification, which accounted for most of their gap to the learned policy.
+    """
+
+    name = "static_ask_first"
+
+    def act(self, env) -> str:
+        rep = env.report
+        if rep is not None and not rep.passed:
+            for name, action in SEARCH_ACTION.items():
+                if not env.cache.fresh(name, env.c):
+                    return action
+            if infeasibility_evident(env):
+                return "ASK_CLARIFICATION"
+        return super().act(env)

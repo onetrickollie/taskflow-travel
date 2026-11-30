@@ -36,6 +36,8 @@ def respond(system: str, user: str) -> str:
             return json.dumps({"attractions": [c["name"] for c in cands[:4]]})
     if role == "coordinator":
         return json.dumps({"action": _coordinate(inp), "reason": "fake backend rule"})
+    if role == "single_agent":
+        return json.dumps({"plan": inp["current_itinerary"]})
     return json.dumps({})
 
 

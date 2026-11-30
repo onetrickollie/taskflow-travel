@@ -26,17 +26,19 @@ MAX_STEPS = 10
 class TurnEnv:
     def __init__(self, q: Query, before: Constraints, plan: Plan, cache: Cache, nl: str,
                  rng: random.Random, llm=None, sample_global: bool = True,
-                 call_cap: int | None = None):
+                 call_cap: int | None = None, track: bool = True, dialogue: list | None = None):
         self.q, self.before, self.start_plan = q, before, dict(plan)
         self.plan, self.cache, self.rng, self.llm = dict(plan), cache, rng, llm
         self.sample_global, self.call_cap = sample_global, call_cap
+        self.dialogue = list(dialogue or [])  # raw conversation, for policies without a tracker
         self.tracker_source = None
         self.diff: ConstraintDiff | None = None
         self.c = before.copy()
-        try:
-            self.diff, self.tracker_source = tracker.parse_any(nl, before, llm)
-        except ValueError:
-            self.tracker_source = "unparsed"
+        if track:
+            try:
+                self.diff, self.tracker_source = tracker.parse_any(nl, before, llm)
+            except ValueError:
+                self.tracker_source = "unparsed"
         if self.diff is not None:
             self.c = self.diff.apply(before)
         self.report: Report | None = verify(q, self.c, self.plan)
@@ -109,7 +111,7 @@ class TurnResult:
     llm_calls: int
     tool_calls: int
     tokens: int
-    tracker_ok: bool
+    tracker_ok: bool | None
     measured_llm_calls: int | None = None  # real calls when an LLM backend is active
     measured_tokens: int | None = None
     minimum_edits: int | None = None
@@ -158,14 +160,18 @@ def run_episode(ep: Episode, q: Query, policy, seed: int = 0, expert=None, beta:
         plan = dict(ep.initial_plan)
     res = EpisodeResult(episode_id=ep.episode_id)
     truth_before, belief = base, base
+    dialogue = [{"role": "user", "initial_requirements": base.to_dict()}]
     for ti, turn in enumerate(ep.turns):
         truth_diff = ConstraintDiff.from_dict(turn.diff)
         truth_after = Constraints.from_dict(turn.constraints_after)
         truth_applied = truth_diff.apply(truth_before)
         u0 = llm.usage.snapshot() if llm is not None else None
+        dialogue.append({"role": "user", "message": truth_diff.nl})
         env = TurnEnv(q, belief, plan, cache, truth_diff.nl, rng, llm,
-                      sample_global=getattr(policy, "sample_global", True), call_cap=call_cap)
-        tracker_ok = env.diff is not None and env.c.to_dict() == truth_diff.apply(belief).to_dict()
+                      sample_global=getattr(policy, "sample_global", True), call_cap=call_cap,
+                      track=getattr(policy, "uses_tracker", True), dialogue=dialogue)
+        tracker_ok = (None if env.tracker_source is None  # policy without a tracker
+                      else env.diff is not None and env.c.to_dict() == truth_diff.apply(belief).to_dict())
         start_report = verify(q, truth_applied, plan)
         needed_slots = start_report.slots()
         local_possible = _local_fix_exists(env) if turn.feasible and llm is None else False
@@ -227,6 +233,10 @@ def run_episode(ep: Episode, q: Query, policy, seed: int = 0, expert=None, beta:
             belief = env.before
         else:
             belief = env.c
+        if env.terminal == "ASK_CLARIFICATION":  # the simulated user's answer, as above
+            dialogue += [{"role": "assistant", "message": "(asks for clarification)"},
+                         {"role": "user", "message": "Do it anyway, please." if turn.feasible
+                          else "Never mind, forget that last request."}]
         truth_before = truth_after
     res.final_pass = verify(q, truth_before, plan).passed and res.turns[-1].success
     return res

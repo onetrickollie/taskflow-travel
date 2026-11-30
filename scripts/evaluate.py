@@ -42,6 +42,28 @@ MISTAKES = ["REPLAN_LOCAL_ACCOMMODATION", "REPLAN_LOCAL_TRANSPORT", "REPLAN_LOCA
             "REPLAN_GLOBAL"]
 
 
+def run_many(eps, Q, pol, workers: int = 1):
+    """run_episode over ``eps`` (order kept). With an LLM each episode gets its own
+    client copy so per-turn measured usage stays exact under threads; the copies'
+    usage is merged back into ``LLM.usage``."""
+    from concurrent.futures import ThreadPoolExecutor
+    from dataclasses import replace
+
+    from taskflow.llm.client import Usage
+
+    def one(item):
+        i, e = item
+        llm = replace(LLM, usage=Usage()) if LLM is not None else None
+        return run_episode(e, Q[e.qid], pol, seed=i, llm=llm, call_cap=CALL_CAP, score_edits=True), llm
+
+    with ThreadPoolExecutor(max(workers, 1)) as ex:
+        out = list(ex.map(one, enumerate(eps)))
+    if LLM is not None:
+        for _, llm in out:
+            LLM.usage.add(llm.usage)
+    return [r for r, _ in out]
+
+
 def mean_std(dicts: list[dict]) -> dict:
     out = {}
     for k in dicts[0]:
@@ -165,7 +187,10 @@ def main():
     ap.add_argument("--call-cap", type=int, default=None, help="max cost-model LLM calls per turn")
     ap.add_argument("--canonical", action="store_true", help="write results/ (full offline test run only)")
     ap.add_argument("--out", type=Path, default=None, help="explicit output directory")
+    ap.add_argument("--systems", default="", help="comma-separated subset, e.g. single_agent,bc_aug_dagger3")
+    ap.add_argument("--workers", type=int, default=1, help="episodes run in parallel (use >1 with an LLM)")
     a = ap.parse_args()
+    want = set(filter(None, a.systems.split(",")))
     from taskflow.llm.client import get_client
 
     LLM = get_client(a.llm)
@@ -174,13 +199,15 @@ def main():
         sys.exit("--require-llm: no LLM backend configured (set TASKFLOW_LLM_PROVIDER or pass --llm)")
     from taskflow.common import MODELS_DIR, fingerprint
 
-    model_files = [MODELS_DIR / f"{n}{a.model_suffix}_s{sd}.pt" for n in LEARNED for sd in a.seeds]
+    learned = [n for n in LEARNED if not want or n in want]
+    model_files = [MODELS_DIR / f"{n}{a.model_suffix}_s{sd}.pt" for n in learned for sd in a.seeds]
     config = dict(seeds=a.seeds, split=a.split, limit=a.limit, skip_recovery=a.skip_recovery,
-                  model_suffix=a.model_suffix, call_cap=a.call_cap,
+                  model_suffix=a.model_suffix, call_cap=a.call_cap, systems=sorted(want) or "all",
                   llm=LLM.identity() if LLM else "offline", models=fingerprint(model_files))
     man = manifest(**config)
     if a.canonical:
-        if LLM is not None or a.split != "test" or a.limit or a.model_suffix or a.call_cap or a.skip_recovery:
+        if (LLM is not None or a.split != "test" or a.limit or a.model_suffix or a.call_cap or a.skip_recovery
+                or want):
             sys.exit("--canonical is only for the full offline test evaluation")
         out_dir = RESULTS_DIR
     elif a.out:
@@ -198,9 +225,10 @@ def main():
     out = {"manifest": man, "systems": {}, "recovery_episodes": len(rec_eps)}
 
     for name, pol in baseline_policies(LLM).items():
+        if want and name not in want:
+            continue
         u0 = _snapshot()
-        res = [run_episode(e, Q[e.qid], pol, seed=i, llm=LLM, call_cap=CALL_CAP, score_edits=True)
-               for i, e in enumerate(eps)]
+        res = run_many(eps, Q, pol, a.workers)
         usage = _usage_delta(u0)
         out["systems"][name] = {
             "summary": {k: {"mean": v, "std": 0.0} for k, v in summarize(res).items()
@@ -212,18 +240,17 @@ def main():
         }
         print(name, json.dumps(summarize(res)))
 
-    for name in LEARNED:
-        sums, recs, errs, first, usages = [], [], [], None, []
+    for name in learned:
+        sums, recs, errs, pooled, usages = [], [], [], [], []
         for s in a.seeds:
             pol = learned_policy(name + a.model_suffix, s)
             u0 = _snapshot()
-            res = [run_episode(e, Q[e.qid], pol, seed=i, llm=LLM, call_cap=CALL_CAP, score_edits=True)
-                   for i, e in enumerate(eps)]
+            res = run_many(eps, Q, pol, a.workers)
             usages.append(_usage_delta(u0))
             sums.append(summarize(res))
             recs.append(recovery(pol, rec_eps, Q, needs))
             errs.append(error_by_step(pol, eps, Q))
-            first = first or res
+            pooled += res  # breakdowns pool every training seed
         rec = {}
         if recs and recs[0]:
             for mk in MISTAKES:
@@ -233,9 +260,9 @@ def main():
                "by_turn": {k: float(np.mean([e["by_turn"].get(k, np.nan) for e in errs]))
                            for k in errs[0]["by_turn"]}}
         out["systems"][name] = {
-            "summary": mean_std(sums), "by_op": breakdown(first, "op"),
-            "by_type": breakdown(first, "target_type"), "by_turn": breakdown(first, "turn_index"),
-            "by_chain": by_chain_length(first), "by_level": breakdown(first, "level"),
+            "summary": mean_std(sums), "by_op": breakdown(pooled, "op"),
+            "by_type": breakdown(pooled, "target_type"), "by_turn": breakdown(pooled, "turn_index"),
+            "by_chain": by_chain_length(pooled), "by_level": breakdown(pooled, "level"),
             "recovery": rec, "error_vs_step": err,
             "llm_usage": usages[0],
         }
