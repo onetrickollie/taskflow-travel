@@ -103,9 +103,12 @@ S=single_agent,always_global,static_cost_aware,static_ask_first,llm_coordinator,
 .venv/bin/python scripts/evaluate.py --llm openai --systems $S --split val --limit 1 --seeds 0 --skip-recovery --workers 4
 .venv/bin/python scripts/evaluate.py --llm openai --systems $S --split val --limit 30 --seeds 0 --skip-recovery --workers 8
 .venv/bin/python scripts/evaluate.py --llm openai --systems $S --split test --seeds 0 1 2 --skip-recovery --workers 12
+.venv/bin/python scripts/evaluate.py --llm openai --systems $S --split test_multi --seeds 0 1 2 --skip-recovery --workers 10
 ```
 
-Outputs go to `results/runs/<split>-<provider>-<model>-<hash>/` (metrics.json, REPORT.md).
+Outputs go to `results/runs/<split>-<provider>-<model>-<hash>/` (metrics.json, REPORT.md); the
+runs in this document were written with `--out results/runs/<split>-<model>`. For a model
+without reasoning (`llama4-maverick-17b`) leave `TASKFLOW_LLM_EFFORT` empty.
 
 ## Results: test split, `glm-5-3-flash` (Nov 30)
 
@@ -142,8 +145,131 @@ What the live run says:
 
 Caveats: every run is DEGRADED by the strict definition (component fallbacks 4–11%): an
 invalid LLM choice is replaced by the deterministic one, so part of each multi-agent plan
-comes from the fallback; the single agent has no fallback by design. One model, one effort
-level, one run per non-learned system.
+comes from the fallback; the single agent has no fallback by design. One effort level and one
+run per non-learned system; the four-model runs below test the dependence on the model.
+
+## Cross-model runs: model screening (Nov 30)
+
+Goal: check that the conclusions hold across model strength, model family and reasoning.
+Screen: 17 chat models on the same endpoint, one tracker and one meals request each
+(latency, valid JSON, meal rules). Every reply that arrived was valid. The large models were
+queued (`glm-5-3` 407 s for one request, `kimi-k3-1-pro` 70–100 s, `deepseek-v4-1-flash`
+30–60 s, the two large Qwen3.5 models timed out), which rules out ~9,000-request runs.
+Chosen:
+
+| Model | Family | Size (active) | Reasoning | $ per 1M in / out | Role |
+|---|---|---|---|---|---|
+| `glm-5-3-flash` | Z.ai | 320B MoE (18B) | low | 0.76 / 2.38 | main model (above) |
+| `mimo-v2-6-pro` | Xiaomi | 1T MoE (42B) | low | 0.76 / 2.38 | strongest model that is fast enough |
+| `gpt-oss-120b` | OpenAI open weights | 117B MoE (5.1B) | low | 0.04 / 0.17 | small, cheap reasoning model |
+| `llama4-maverick-17b` | Meta | ~400B MoE (17B) | none | 0.20 / 0.80 | no reasoning |
+
+Each new model passed a 2-episode validation smoke run (every system, zero client errors).
+No prompt changed.
+
+**Harness fix found in these runs.** `extract_json` matched from the first `{` to the last
+`}`. `llama4-maverick-17b` writes prose that quotes state JSON before its answer, so those
+replies failed to parse. It now returns the last top-level JSON object. Checked over every
+cached reply: the fix changes the parse of 56 `llama4-maverick-17b` replies and of no reply
+from the other three models, so their runs are unaffected; the llama runs were redone.
+
+## Results: multi-component budget cuts (`test_multi`, 4 models)
+
+138 one-turn episodes: a budget cut on an approved expensive itinerary that needs 0 (L0,
+must ask), 1, 2 or 3+ (L3) components to change. Cells: revision success % / excess edits
+per turn / measured requests per turn / share of component replies that fell back.
+
+| System | glm-5-3-flash | mimo-v2-6-pro | gpt-oss-120b | llama4-maverick-17b |
+|---|---|---|---|---|
+| Single agent | 91.3 / 2.57 / 1.00 / 0% | 97.1 / 0.38 / 1.00 / 1% | 78.3 / 3.91 / 1.00 / 0% | 47.8 / 3.51 / 1.00 / 0% |
+| Always-Global | 100.0 / 7.83 / 5.00 / 1% | 100.0 / 7.94 / 5.00 / 1% | 100.0 / 6.63 / 5.00 / 4% | 100.0 / 7.02 / 5.00 / 2% |
+| Rules (cost-aware) | 100.0 / 1.41 / 3.31 / 2% | 100.0 / 1.37 / 3.28 / 2% | 100.0 / 1.20 / 3.12 / 6% | 100.0 / 1.51 / 3.31 / 2% |
+| Rules (ask-first) | 100.0 / 1.41 / 3.31 / 2% | 100.0 / 1.38 / 3.28 / 2% | 100.0 / 1.21 / 3.12 / 6% | 100.0 / 1.51 / 3.31 / 2% |
+| LLM coordinator | 100.0 / 7.46 / 8.96 / 5% | 100.0 / 6.22 / 7.12 / 1% | 99.3 / 5.56 / 7.27 / 3% | 97.1 / 6.51 / 11.58 / 3% |
+| Learned (3 seeds) | 92.5 / 1.08 / 3.14 / 1% | 94.0 / 1.02 / 3.09 / 1% | 96.9 / 0.97 / 3.01 / 6% | 96.9 / 1.01 / 3.06 / 1% |
+
+Offline (`results/runs/test-multi-askfirst`) both rule baselines and the learned policy score
+100% at every level, and the learned policy has 0.82 excess edits vs 1.03 for the rules.
+
+Learned success on L3: 78 / 81 / 90 / 90 (same model order); L0–L2 at least 98 for every
+model. Rules: 100 at every level for every model.
+
+What it says:
+1. **The learned policy keeps its edit efficiency live but loses success on L3.** It makes
+   fewer excess edits than the rules with every model (0.97–1.08 vs 1.21–1.51) but succeeds
+   3–7.5 points less. The offline edge does not survive live agents as it stands.
+2. **Why** (failures replayed from the reply cache, no new calls): the learned policy repeats
+   `REPLAN_LOCAL_ACCOMMODATION` → `VERIFY` until the 10-step limit. The live accommodation
+   agent may keep a pricier place that fits the share of budget it was given, so the trip
+   stays over budget, and the same prompt gets the same reply, so the repeat changes
+   nothing. Offline the deterministic agent always takes the cheapest option, so the policy
+   never saw a repair that does not help. The rules move on to the next component and finally
+   rebuild. Two more failures are clarification requests on feasible cuts. Possible fixes (mask
+   a re-plan that left the plan unchanged, or DAgger with live agents) must be developed on
+   train/val, not on this test set.
+3. **The single agent depends on model strength:** 97.1 (mimo) → 91.3 → 78.3 → 47.8 (llama).
+   Its L3 success ranges from 95 to 35.
+4. **The LLM coordinator** reaches 97–100% but spends 7–12 requests per turn and makes 5.6–7.5
+   excess edits; it often rebuilds. Always-Global: 100%, 5 requests, 6.6–7.9 excess edits.
+
+Billed: 1,628–2,066 calls and about 1.7M input tokens per model, zero client errors.
+
+## Results: main test split across four models (`test`, 276 episodes / 689 turns)
+
+Same cells as above: revision success % / excess edits per turn / measured requests per turn /
+share of component replies that fell back. The `glm-5-3-flash` column is the run above.
+
+| System | glm-5-3-flash | mimo-v2-6-pro | gpt-oss-120b | llama4-maverick-17b |
+|---|---|---|---|---|
+| Single agent | 86.2 / 0.42* / 1.00 / 0% | 98.3 / 0.06* / 1.00 / 1% | 79.8 / 0.21* / 1.00 / 0% | 42.1 / 0.69* / 1.00 / 0% |
+| Always-Global | 100.0 / 4.18 / 4.97 / 4% | 100.0 / 5.40 / 4.97 / 4% | 100.0 / 3.82 / 4.97 / 13% | 99.9 / 4.14 / 4.97 / 6% |
+| Rules (cost-aware) | 100.0 / 1.18 / 1.62 / 6% | 100.0 / 1.20 / 1.63 / 4% | 100.0 / 1.21 / 1.63 / 18% | 99.9 / 1.11 / 1.63 / 9% |
+| Rules (ask-first) | 100.0 / 1.18 / 1.52 / 4% | 100.0 / 1.20 / 1.53 / 3% | 100.0 / 1.21 / 1.53 / 15% | 99.9 / 1.12 / 1.53 / 8% |
+| LLM coordinator | 98.5 / 1.68 / 6.93 / 11% | 99.6 / 1.38 / 4.94 / 3% | 93.6 / 1.48 / 7.55 / 14% | 76.1 / 1.74 / 15.02 / 14% |
+| Learned (3 seeds) | 99.5 / 1.19 / 1.53 / 4% | 99.2 / 1.21 / 1.55 / 3% | 99.5 / 1.23 / 1.54 / 15% | 99.5 / 1.12 / 1.55 / 8% |
+
+\* scored on successful feasible turns only (see above).
+
+| Per model | glm-5-3-flash | mimo-v2-6-pro | gpt-oss-120b | llama4-maverick-17b |
+|---|---|---|---|---|
+| Tokens / turn: single agent, learned, LLM coordinator | 4,160 / 908 / 5,544 | 4,714 / 1,126 / 4,550 | 4,424 / 1,124 / 6,602 | 4,131 / 893 / 12,725 |
+| Held-out 4th turn: single agent, learned, ask-first rules | 72.5 / 98.6 / 100 | 100 / 97.6 / 100 | 65.2 / 98.1 / 100 | 37.7 / 98.6 / 98.6 |
+| Single-agent ask precision / recall | 70 / 96 | 97 / 97 | 56 / 98 | 30 / 79 |
+| Always-Global keeps unaffected slots (local repair: 96%) | 65% | 56% | 69% | 65% |
+| LLM coordinator picks a masked action | 357 | 10 | 302 | 996 |
+
+Client errors: one in all four runs (a `mimo-v2-6-pro` meals request), handled as a fallback.
+Four `mimo-v2-6-pro` single-agent replies are invalid JSON (`\'` inside a string) and count
+against it.
+
+What the four models say:
+1. **The learned dispatcher transfers across agent models on this split.** It was trained only
+   against deterministic agents, yet it scores 99.2–99.5% with each model at 1.53–1.55 requests
+   per turn. It still only matches the ask-first rules (99.9–100%, 1.52–1.53).
+2. **An LLM dispatcher is only as good as its model.** Success 99.6% at 4.9 requests per turn
+   (mimo) down to 76.1% at 15 (llama). The learned dispatcher needs 3.2–9.7x fewer requests and
+   4–14x fewer tokens with every model.
+3. **The single agent's gap is mostly a model-strength gap.** With the strongest model it
+   reaches 98.3% (100% on the held-out 4th turn, ask precision 97%), close to the modular
+   systems, and stays at 1 request per turn, but uses 4.2x the tokens of the learned system.
+   With weaker models it drops to 86, 80 and 42%. Modular systems hold 99–100% with every model,
+   partly because validators replace invalid component replies (3–18% of them) with the
+   deterministic choice; the single agent has no such safety net.
+4. **Rebuilding everything** keeps 56–69% of the slots the user did not touch, with every model,
+   at 5 requests and 3.3–3.5x the tokens of the learned system.
+
+## Cost of all live runs
+
+Billed at the endpoint's list price, every run in this document (validation and smoke runs
+excluded, superseded runs included):
+
+| Model | Calls | Input tokens | Output tokens | Cost |
+|---|---|---|---|---|
+| glm-5-3-flash | 9,184 | 9.11M | 0.68M | $8.53 |
+| mimo-v2-6-pro | 8,043 | 8.42M | 2.02M | $11.22 |
+| gpt-oss-120b | 9,238 | 9.47M | 1.46M | $0.63 |
+| llama4-maverick-17b | 11,609 | 11.01M | 1.79M | $3.64 |
+| **Total** | **38,074** | **38.0M** | **5.95M** | **$24.02** |
 
 ## Validity notes
 

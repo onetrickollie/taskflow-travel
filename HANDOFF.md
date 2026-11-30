@@ -102,7 +102,7 @@ OPENAI_API_KEY=<key>                # or ANTHROPIC_API_KEY
   - Replies are cached in `cache/llm/` (git-ignored), so re-runs cost nothing.
 - **Cost warning:** the LLM coordinator makes about 6 requests per user message, and a full evaluation runs hundreds of messages across about 10 systems. Start with one episode (H4, step 3).
 
-**Making it work well takes work:** nothing has been run against a real model yet, and the prompts in `taskflow/llm/prompts.py` are first drafts. Full guide: `docs/LLM_SETUP.md`.
+**Live runs:** done on Nov 30 with four models; prompts were tuned on validation and frozen. Results and commands: `docs/LIVE_EXPERIMENT.md`. Setup guide: `docs/LLM_SETUP.md`.
 
 ---
 
@@ -355,10 +355,10 @@ results/       canonical REPORT.md, metrics.json, figures; runs/ for every other
 Read these before presenting or extending the results.
 
 **About the results**
-- **All results are offline.**
+- **The results in this section are offline.**
   - The component agents are deterministic searches, and the tracker is rule-based.
   - LLM calls and tokens come from the assumed price table in Section 2.1, not measurements.
-  - The LLM paths (tracker, agents, coordinator, teacher) have only been tested with the fake backend and adversarial stubs, never a real model.
+  - Live results (real models, measured cost) are in `docs/LIVE_EXPERIMENT.md`.
 - **The learned coordinator's advantage is narrow.**
   - **Clear win** under a tight call budget: 97.6% vs 79.7% at 1 call per turn.
   - **Modest wins** on edit efficiency for multi-component cuts (0.82 vs 1.03 excess edits) and on calls without a cap (0.72 vs 0.84).

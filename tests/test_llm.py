@@ -55,6 +55,11 @@ def test_real_provider_requires_model_and_key(monkeypatch):
 
 def test_extract_json_tolerates_fences():
     assert extract_json('Sure!\n```json\n{"action": "VERIFY"}\n```') == {"action": "VERIFY"}
+    # Prose quoting state JSON before the answer: the answer is the last top-level object.
+    assert extract_json('Cache is {"transport": true}, so\n{"action": "STOP", "r": {"x": 1}}') == \
+        {"action": "STOP", "r": {"x": 1}}
+    with pytest.raises(Exception):
+        extract_json("no json {here")
 
 
 def test_cache_and_usage(fake):

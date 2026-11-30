@@ -179,8 +179,7 @@ All three have 100% success at every level (`results/runs/test-multi/REPORT.md`)
   - The sub-agents are deterministic searches, the tracker is rule-based, and update phrasings come from templates.
   - The expert is the privileged scripted oracle.
   - Per-action LLM calls and tokens come from a fixed **cost model** (`ACTION_COST` in `taskflow/env/state.py`).
-  - The LLM tracker, LLM agents, LLM coordinator and LLM teacher are implemented and tested with the offline `fake` backend and adversarial stubs, but **not yet run against a real model**.
-  - The single-LLM-agent baseline isn't built yet.
+  - **Live runs** (real tracker, agents and coordinators, measured cost, a single-agent baseline, four models) are in [docs/LIVE_EXPERIMENT.md](docs/LIVE_EXPERIMENT.md). The LLM teacher has not been run live.
 - **Scope:** 3-day, single-city TravelPlanner queries only, and FlexTravelBench is not used yet.
   - Train and validation queries keep their original constraints.
   - Test-file queries have hidden constraints, so their starting budget and constraints are sampled: budget is 1.2–1.7× the cheapest plan.
@@ -188,14 +187,13 @@ All three have 100% success at every level (`results/runs/test-multi/REPORT.md`)
 - **Simulated instability in global regeneration.** Global regeneration samples among near-best options, to mimic the instability of an LLM rebuilding a plan from scratch. The deterministic control (`always_global_det`) shows how much the preservation number depends on that choice: 31% vs. 93%.
 - **No TravelPlanner leaderboard comparison.** Splits are re-drawn, so numbers aren't comparable with the official leaderboard. Upstream compatibility is checked by running the upstream check functions on per-query data slices (`docs/review/upstream_adapter.py`). All 3,054 passing expert plans pass. This is not the official CLI or full database, and a few cost differences come from upstream's substring name matching (`LICENSES.md`).
 - **The expert searches up to three component repairs.** It used to stop at two and rebuild globally. A review showed three local repairs also solve those cases, so the search was extended, and the multi family no longer needs global rebuilds. Difficulty levels are still chosen with the same expert, so the results measure imitation of its decision boundary.
-- **Action mask.** The learned coordinator may not repeat the previous re-plan or search back to back. That's safe with deterministic planners, but should be revisited with real LLM agents, whose retries aren't idempotent.
+- **Action mask.** The learned coordinator may not repeat the previous re-plan or search back to back. That's safe with deterministic planners. With live agents the learned coordinator can still loop on a repair that changes nothing (see docs/LIVE_EXPERIMENT.md).
 - **Tooling:** dataclasses instead of pydantic, and pip + `requirements.txt` instead of uv. There's no CI.
 
 ## Next steps
 
 See [docs/STATUS.md](docs/STATUS.md) for the full list with suggested owners. In short:
-1. Run with a real model and replace the simulated cost with measured cost.
-2. Build the single-agent LLM baseline.
-3. Settle the validity questions in the checklist.
-4. Extend to LLM paraphrases, FlexTravelBench and multi-city trips.
+1. Fix the learned coordinator's no-op repair loop under live agents (on train/val), then re-test.
+2. Settle the validity questions in the checklist.
+3. Extend to LLM paraphrases, FlexTravelBench and multi-city trips.
 5. Package the dataset and the verifier for release.

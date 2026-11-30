@@ -281,11 +281,22 @@ def _post(url: str, body: dict, headers: dict, timeout: float, retries: int = 3)
 
 
 def extract_json(text: str) -> dict:
-    """Parse the first JSON object in a model reply (tolerates code fences and prose)."""
-    m = re.search(r"\{.*\}", text, re.S)
-    if not m:
+    """Parse the answer: the last top-level JSON object in a model reply. Tolerates code
+    fences and prose, including prose that quotes JSON before the answer (models that think
+    aloud). A reply that is a single JSON object parses exactly as before."""
+    dec, found, i = json.JSONDecoder(), [], text.find("{")
+    while i != -1:
+        try:
+            obj, end = dec.raw_decode(text, i)
+        except ValueError:
+            i = text.find("{", i + 1)
+            continue
+        if isinstance(obj, dict):
+            found.append(obj)
+        i = text.find("{", end)
+    if not found:
         raise LLMError(f"no JSON object in reply: {text[:200]!r}")
-    return json.loads(m.group(0))
+    return found[-1]
 
 
 def get_client(provider: str | None = None) -> LLMClient | None:
