@@ -246,7 +246,7 @@ def build(final: bool) -> str:
     mrows = "".join(f'<tr><th><span class="key"><i style="background:{c}"></i>{esc(l)}</span></th>'
                     f'<td>{rng(multi[k].values(), pct)}%</td><td>{rng(exc[k].values(), lambda x: f"{x:.1f}")}</td></tr>'
                     for k, l, c in SYSTEMS)
-    table_multi = ("<table class='multi'><tr><th></th><th>Success</th><th>Unneeded slot changes / cut</th></tr>"
+    table_multi = ("<table class='multi'><tr><th></th><th>Success</th><th>Unneeded slot changes</th></tr>"
                    + mrows + "</table>")
 
     fix_groups = []
@@ -298,7 +298,7 @@ def build(final: bool) -> str:
                  + cell(rng(live, lambda x: f"{x:.1f}") if len(live) == 3 else None, lambda x: x, final))
         trows.append(f"<tr><th>{lab}</th>{cells}</tr>")
     table3 = ("<table><tr><th>Teacher</th><th>success<div class='sub'>main</div></th><th>LLM calls<div class='sub'>per turn</div></th>"
-              "<th>unneeded<div class='sub'>changes / cut</div></th><th>live success<div class='sub'>main, 3 LLMs</div></th></tr>"
+              "<th>unneeded<div class='sub'>changes</div></th><th>live success<div class='sub'>main, 3 LLMs</div></th></tr>"
               + "".join(trows) + "</table>"
               "<p class='sig'>The student copies its teacher: the LLM teacher often rebuilds, so its student does. Live, it solves 99.5–100% "
               "of the cuts (expert-taught: 95–98%) at ~1.3 more requests and ~5 more unneeded changes per cut.</p>")
