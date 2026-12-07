@@ -1,0 +1,2617 @@
+{
+ "live": {
+  "test|glm-5-3-flash|single_agent": {
+   "success": 86.066763425254,
+   "final_pass": 83.69565217391305,
+   "excess": 0.4093816631130064,
+   "preserved": 96.50110653235653,
+   "retention": 97.30303030303031,
+   "ask_recall": 96.12403100775194,
+   "ask_precision": 70.05649717514125,
+   "req": 1.0,
+   "tok": 4161.462989840348,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 72.46376811594203,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 4.169642857142857,
+   "preserved": 65.30473395651967,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.970972423802612,
+   "tok": 3147.3076923076924,
+   "fallback_rate": 3.795620437956204,
+   "fallbacks": {
+    "meals": 24,
+    "accommodation": 103,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.1767857142857143,
+   "preserved": 95.91609333127191,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.518142235123367,
+   "tok": 904.3512336719884,
+   "fallback_rate": 4.397705544933078,
+   "fallbacks": {
+    "meals": 22,
+    "accommodation": 21,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|llm_coordinator": {
+   "success": 98.98403483309144,
+   "final_pass": 98.18840579710145,
+   "excess": 1.7269439421338155,
+   "preserved": 91.71266481534339,
+   "retention": 99.90909090909092,
+   "ask_recall": 100.0,
+   "ask_precision": 94.85294117647058,
+   "req": 5.910014513788099,
+   "tok": 4580.576197387518,
+   "fallback_rate": 8.37426326129666,
+   "fallbacks": {
+    "meals": 102,
+    "accommodation": 37,
+    "tracker": 3,
+    "coordinator": 199
+   },
+   "L3": null,
+   "heldout": 97.10144927536231,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3": {
+   "success": 99.90324141267538,
+   "final_pass": 100.0,
+   "excess": 1.189535330261137,
+   "preserved": 95.85615327133186,
+   "retention": 99.97979797979797,
+   "ask_recall": 100.0,
+   "ask_precision": 99.4910941475827,
+   "req": 1.525399129172714,
+   "tok": 908.1814223512337,
+   "fallback_rate": 4.376784015223597,
+   "fallbacks": {
+    "meals": 22,
+    "accommodation": 21,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3_f30": {
+   "success": 97.677793904209,
+   "final_pass": 96.85990338164251,
+   "excess": 1.1814465942082186,
+   "preserved": 95.93413084930943,
+   "retention": 99.75252525252527,
+   "ask_recall": 98.70801033591731,
+   "ask_precision": 90.11383092107876,
+   "req": 1.5341074020319303,
+   "tok": 918.0653120464441,
+   "fallback_rate": 4.162724692526018,
+   "fallbacks": {
+    "meals": 22,
+    "accommodation": 19,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 96.61835748792271,
+   "timeout": 0.3386550556361877,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3_llmteacher_f30": {
+   "success": 99.2743105950653,
+   "final_pass": 98.55072463768116,
+   "excess": 1.57466543498541,
+   "preserved": 92.50009150902008,
+   "retention": 99.81818181818181,
+   "ask_recall": 100.0,
+   "ask_precision": 96.272231158327,
+   "req": 2.108853410740203,
+   "tok": 1454.4397677793904,
+   "fallback_rate": 10.048176187198898,
+   "fallbacks": {
+    "meals": 102,
+    "accommodation": 41,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 96.1352657004831,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash"
+  },
+  "test|mimo-v2-6-pro|single_agent": {
+   "success": 98.25834542815674,
+   "final_pass": 98.18840579710145,
+   "excess": 0.05615942028985507,
+   "preserved": 99.32513914656772,
+   "retention": 99.93939393939392,
+   "ask_recall": 96.89922480620154,
+   "ask_precision": 96.89922480620154,
+   "req": 1.0,
+   "tok": 4714.158200290276,
+   "fallback_rate": 0.5805515239477503,
+   "fallbacks": {
+    "single_agent": 4
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "before-fix/test-mimo-v2-6-pro"
+  },
+  "test|mimo-v2-6-pro|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 5.396428571428571,
+   "preserved": 55.571744723530436,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.970972423802612,
+   "tok": 3729.0493468795357,
+   "fallback_rate": 4.0583941605839415,
+   "fallbacks": {
+    "meals": 30,
+    "accommodation": 109
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "before-fix/test-mimo-v2-6-pro"
+  },
+  "test|mimo-v2-6-pro|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2017857142857142,
+   "preserved": 95.74266259534116,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.5268505079825834,
+   "tok": 1111.7068214804065,
+   "fallback_rate": 2.8517110266159698,
+   "fallbacks": {
+    "meals": 9,
+    "accommodation": 21
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "before-fix/test-mimo-v2-6-pro"
+  },
+  "test|mimo-v2-6-pro|llm_coordinator": null,
+  "test|mimo-v2-6-pro|bc_aug_dagger3": {
+   "success": 99.75810353168843,
+   "final_pass": 99.63768115942028,
+   "excess": 1.2083773601873056,
+   "preserved": 95.69354504622362,
+   "retention": 99.9191919191919,
+   "ask_recall": 100.0,
+   "ask_precision": 98.72960372960374,
+   "req": 1.5399129172714079,
+   "tok": 1119.5936139332366,
+   "fallback_rate": 2.827521206409048,
+   "fallbacks": {
+    "accommodation": 21,
+    "meals": 9
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-mimo-v2-6-pro-learned"
+  },
+  "test|mimo-v2-6-pro|bc_aug_dagger3_f30": null,
+  "test|mimo-v2-6-pro|bc_aug_dagger3_llmteacher_f30": null,
+  "test|gpt-oss-120b|single_agent": {
+   "success": 79.82583454281567,
+   "final_pass": 76.81159420289855,
+   "excess": 0.20803782505910165,
+   "preserved": 98.38079876472733,
+   "retention": 96.5556277056277,
+   "ask_recall": 98.44961240310077,
+   "ask_precision": 55.70175438596491,
+   "req": 1.0,
+   "tok": 4423.500725689405,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 65.21739130434783,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 3.817857142857143,
+   "preserved": 69.13149400202971,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.970972423802612,
+   "tok": 3747.5602322206096,
+   "fallback_rate": 13.489051094890511,
+   "fallbacks": {
+    "meals": 160,
+    "accommodation": 288,
+    "tracker": 9,
+    "transport": 2,
+    "attractions": 3
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2142857142857142,
+   "preserved": 95.96948438466298,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.5341074020319303,
+   "tok": 1116.677793904209,
+   "fallback_rate": 15.421002838221382,
+   "fallbacks": {
+    "meals": 98,
+    "accommodation": 56,
+    "tracker": 9
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|llm_coordinator": {
+   "success": 87.95355587808417,
+   "final_pass": 90.57971014492753,
+   "excess": 1.631027253668763,
+   "preserved": 90.25802025355597,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 60.84905660377359,
+   "req": 6.939042089985486,
+   "tok": 5826.7300435413645,
+   "fallback_rate": 8.722024681029074,
+   "fallbacks": {
+    "meals": 172,
+    "accommodation": 207,
+    "tracker": 9,
+    "transport": 5,
+    "coordinator": 24
+   },
+   "L3": null,
+   "heldout": 86.95652173913044,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3": {
+   "success": 99.90324141267538,
+   "final_pass": 100.0,
+   "excess": 1.2246927803379417,
+   "preserved": 95.91495558013415,
+   "retention": 99.97979797979797,
+   "ask_recall": 100.0,
+   "ask_precision": 99.4910941475827,
+   "req": 1.537010159651669,
+   "tok": 1121.4804063860668,
+   "fallback_rate": 15.29745042492918,
+   "fallbacks": {
+    "meals": 98,
+    "accommodation": 55,
+    "tracker": 9
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3_f30": {
+   "success": 98.16158684083213,
+   "final_pass": 97.70531400966183,
+   "excess": 1.2214458213255026,
+   "preserved": 96.06598510616368,
+   "retention": 99.86363636363636,
+   "ask_recall": 99.48320413436691,
+   "ask_precision": 91.46752528047492,
+   "req": 1.5413642960812772,
+   "tok": 1130.5921625544267,
+   "fallback_rate": 14.971751412429379,
+   "fallbacks": {
+    "meals": 100,
+    "accommodation": 50,
+    "tracker": 9
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.14513788098693758,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3_llmteacher_f30": {
+   "success": 99.17755200774069,
+   "final_pass": 98.18840579710145,
+   "excess": 1.463005604882861,
+   "preserved": 93.78428185571042,
+   "retention": 99.87878787878786,
+   "ask_recall": 100.0,
+   "ask_precision": 95.79325594250967,
+   "req": 2.100145137880987,
+   "tok": 1754.267053701016,
+   "fallback_rate": 21.769177608845887,
+   "fallbacks": {
+    "meals": 201,
+    "accommodation": 105,
+    "tracker": 9
+   },
+   "L3": null,
+   "heldout": 96.1352657004831,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b"
+  },
+  "test|llama4-maverick-17b|single_agent": {
+   "success": 41.944847605224965,
+   "final_pass": 33.33333333333333,
+   "excess": 0.6612903225806451,
+   "preserved": 97.04041048237477,
+   "retention": 83.67857142857143,
+   "ask_recall": 79.84496124031007,
+   "ask_precision": 29.941860465116278,
+   "req": 1.0,
+   "tok": 4134.365747460087,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 37.68115942028986,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|always_global": {
+   "success": 99.85486211901306,
+   "final_pass": 99.63768115942028,
+   "excess": 4.1449016100178895,
+   "preserved": 65.1238553113553,
+   "retention": 99.90909090909092,
+   "ask_recall": 100.0,
+   "ask_precision": 99.23076923076923,
+   "req": 4.970972423802612,
+   "tok": 3030.66908563135,
+   "fallback_rate": 5.81021897810219,
+   "fallbacks": {
+    "meals": 117,
+    "accommodation": 68,
+    "transport": 2,
+    "tracker": 8,
+    "attractions": 4
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|static_ask_first": {
+   "success": 99.85486211901306,
+   "final_pass": 99.63768115942028,
+   "excess": 1.1162790697674418,
+   "preserved": 95.85167164185022,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 99.23076923076923,
+   "req": 1.528301886792453,
+   "tok": 884.4528301886793,
+   "fallback_rate": 8.262108262108262,
+   "fallbacks": {
+    "meals": 64,
+    "accommodation": 15,
+    "tracker": 8
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|llm_coordinator": {
+   "success": 91.14658925979681,
+   "final_pass": 87.31884057971014,
+   "excess": 1.79182156133829,
+   "preserved": 87.96578768453767,
+   "retention": 97.5909090909091,
+   "ask_recall": 69.76744186046511,
+   "ask_precision": 88.23529411764706,
+   "req": 8.584905660377359,
+   "tok": 7111.89114658926,
+   "fallback_rate": 19.96618765849535,
+   "fallbacks": {
+    "meals": 184,
+    "accommodation": 33,
+    "transport": 4,
+    "tracker": 9,
+    "attractions": 8,
+    "coordinator": 943
+   },
+   "L3": null,
+   "heldout": 82.6086956521739,
+   "timeout": 8.417997097242381,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3": {
+   "success": 99.75810353168843,
+   "final_pass": 99.63768115942028,
+   "excess": 1.1199979482049998,
+   "preserved": 95.78871376639235,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 98.97827363476219,
+   "req": 1.5355587808417996,
+   "tok": 889.6487663280116,
+   "fallback_rate": 8.31758034026465,
+   "fallbacks": {
+    "meals": 65,
+    "accommodation": 15,
+    "tracker": 8
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.09675858732462506,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3_f30": {
+   "success": 97.82293178519593,
+   "final_pass": 97.34299516908213,
+   "excess": 1.132497718814271,
+   "preserved": 95.92532484050341,
+   "retention": 99.84343434343435,
+   "ask_recall": 99.2248062015504,
+   "ask_precision": 90.36586738714398,
+   "req": 1.5428156748911466,
+   "tok": 900.9840348330914,
+   "fallback_rate": 8.372530573847602,
+   "fallbacks": {
+    "meals": 68,
+    "accommodation": 13,
+    "tracker": 8
+   },
+   "L3": null,
+   "heldout": 96.61835748792271,
+   "timeout": 0.2418964683115626,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3_llmteacher_f30": {
+   "success": 99.225931301403,
+   "final_pass": 98.42995169082126,
+   "excess": 1.4582582582582582,
+   "preserved": 92.97495791245792,
+   "retention": 99.87878787878786,
+   "ask_recall": 99.74160206718346,
+   "ask_precision": 96.25930497886507,
+   "req": 2.1248185776487665,
+   "tok": 1398.756168359942,
+   "fallback_rate": 14.275956284153004,
+   "fallbacks": {
+    "meals": 177,
+    "accommodation": 24,
+    "tracker": 8
+   },
+   "L3": null,
+   "heldout": 95.65217391304348,
+   "timeout": 0.04837929366231253,
+   "run": "test-llama4-maverick-17b"
+  },
+  "test_multi|glm-5-3-flash|single_agent": {
+   "success": 92.02898550724638,
+   "final_pass": 92.02898550724638,
+   "excess": 2.5517241379310347,
+   "preserved": 100.0,
+   "retention": 97.65625,
+   "ask_recall": 100.0,
+   "ask_precision": 64.70588235294117,
+   "req": 1.0,
+   "tok": 4161.115942028986,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 79.06976744186046,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.826771653543307,
+   "preserved": 21.25984251968504,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 3452.3695652173915,
+   "fallback_rate": 0.8695652173913043,
+   "fallbacks": {
+    "accommodation": 6
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.4094488188976377,
+   "preserved": 95.2755905511811,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.3115942028985508,
+   "tok": 2251.427536231884,
+   "fallback_rate": 1.9693654266958425,
+   "fallbacks": {
+    "accommodation": 7,
+    "meals": 2
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|llm_coordinator": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 6.0,
+   "preserved": 39.173228346456696,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 7.2101449275362315,
+   "tok": 5343.68115942029,
+   "fallback_rate": 0.8040201005025126,
+   "fallbacks": {
+    "accommodation": 7,
+    "coordinator": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3": {
+   "success": 95.16908212560388,
+   "final_pass": 95.16908212560388,
+   "excess": 1.0885709655763132,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 62.43550051599588,
+   "req": 2.9855072463768115,
+   "tok": 1936.659420289855,
+   "fallback_rate": 1.6990291262135921,
+   "fallbacks": {
+    "accommodation": 7
+   },
+   "L3": 84.49612403100775,
+   "heldout": null,
+   "timeout": 1.932367149758454,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3_f30": {
+   "success": 95.41062801932367,
+   "final_pass": 95.41062801932367,
+   "excess": 1.152157943067034,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 64.70588235294117,
+   "req": 2.9855072463768115,
+   "tok": 1953.0,
+   "fallback_rate": 1.4563106796116505,
+   "fallbacks": {
+    "accommodation": 6
+   },
+   "L3": 85.27131782945736,
+   "heldout": null,
+   "timeout": 1.2077294685990339,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3_llmteacher_f30": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 6.2204724409448815,
+   "preserved": 36.023622047244096,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.2898550724637685,
+   "tok": 2914.8695652173915,
+   "fallback_rate": 1.3513513513513513,
+   "fallbacks": {
+    "accommodation": 8
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash"
+  },
+  "test_multi|mimo-v2-6-pro|single_agent": {
+   "success": 97.10144927536231,
+   "final_pass": 97.10144927536231,
+   "excess": 0.384,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 81.81818181818183,
+   "ask_precision": 81.81818181818183,
+   "req": 1.0,
+   "tok": 5161.246376811594,
+   "fallback_rate": 1.4492753623188406,
+   "fallbacks": {
+    "single_agent": 2
+   },
+   "L3": 95.34883720930233,
+   "heldout": null,
+   "timeout": 0,
+   "run": "before-fix/test_multi-mimo-v2-6-pro"
+  },
+  "test_multi|mimo-v2-6-pro|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.94488188976378,
+   "preserved": 19.488188976377952,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 4107.260869565217,
+   "fallback_rate": 1.3043478260869565,
+   "fallbacks": {
+    "accommodation": 8,
+    "meals": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "before-fix/test_multi-mimo-v2-6-pro"
+  },
+  "test_multi|mimo-v2-6-pro|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.3779527559055118,
+   "preserved": 94.48818897637796,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.2753623188405796,
+   "tok": 2697.253623188406,
+   "fallback_rate": 1.991150442477876,
+   "fallbacks": {
+    "accommodation": 9
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "before-fix/test_multi-mimo-v2-6-pro"
+  },
+  "test_multi|mimo-v2-6-pro|llm_coordinator": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 5.480314960629921,
+   "preserved": 43.7007874015748,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 7.050724637681159,
+   "tok": 6501.731884057971,
+   "fallback_rate": 1.2332990750256936,
+   "fallbacks": {
+    "coordinator": 1,
+    "accommodation": 10,
+    "meals": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-mimo-v2-6-pro-coord-learned"
+  },
+  "test_multi|mimo-v2-6-pro|bc_aug_dagger3": {
+   "success": 95.41062801932367,
+   "final_pass": 95.41062801932367,
+   "excess": 0.9916896235078054,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 63.50762527233116,
+   "req": 2.927536231884058,
+   "tok": 2172.3260869565215,
+   "fallback_rate": 1.7326732673267329,
+   "fallbacks": {
+    "accommodation": 7
+   },
+   "L3": 85.27131782945736,
+   "heldout": null,
+   "timeout": 0.7246376811594203,
+   "run": "test_multi-mimo-v2-6-pro-coord-learned"
+  },
+  "test_multi|mimo-v2-6-pro|bc_aug_dagger3_f30": null,
+  "test_multi|mimo-v2-6-pro|bc_aug_dagger3_llmteacher_f30": null,
+  "test_multi|gpt-oss-120b|single_agent": {
+   "success": 78.98550724637681,
+   "final_pass": 78.98550724637681,
+   "excess": 3.8877551020408165,
+   "preserved": 99.80314960629921,
+   "retention": 99.21875,
+   "ask_recall": 100.0,
+   "ask_precision": 32.35294117647059,
+   "req": 1.0,
+   "tok": 4310.485507246377,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 53.48837209302325,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 6.6299212598425195,
+   "preserved": 52.95275590551181,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 3995.949275362319,
+   "fallback_rate": 4.492753623188406,
+   "fallbacks": {
+    "accommodation": 29,
+    "attractions": 2
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2125984251968505,
+   "preserved": 97.83464566929135,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.1231884057971016,
+   "tok": 2453.427536231884,
+   "fallback_rate": 5.800464037122969,
+   "fallbacks": {
+    "accommodation": 21,
+    "meals": 3,
+    "transport": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|llm_coordinator": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 5.291338582677166,
+   "preserved": 63.188976377952756,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 7.297101449275362,
+   "tok": 6116.782608695652,
+   "fallback_rate": 2.780536246276067,
+   "fallbacks": {
+    "accommodation": 27,
+    "attractions": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3": {
+   "success": 97.34299516908213,
+   "final_pass": 97.34299516908213,
+   "excess": 0.9703426872978408,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 84.95115995115995,
+   "req": 2.9782608695652173,
+   "tok": 2239.9202898550725,
+   "fallback_rate": 6.569343065693431,
+   "fallbacks": {
+    "accommodation": 22,
+    "meals": 4,
+    "transport": 1
+   },
+   "L3": 91.47286821705426,
+   "heldout": null,
+   "timeout": 1.6908212560386473,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3_f30": {
+   "success": 97.82608695652173,
+   "final_pass": 97.82608695652173,
+   "excess": 1.0268817204301077,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 84.61538461538461,
+   "req": 2.9855072463768115,
+   "tok": 2260.0942028985505,
+   "fallback_rate": 6.310679611650485,
+   "fallbacks": {
+    "accommodation": 21,
+    "meals": 4,
+    "transport": 1
+   },
+   "L3": 93.02325581395348,
+   "heldout": null,
+   "timeout": 0.966183574879227,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3_llmteacher_f30": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 5.217847769028872,
+   "preserved": 62.07349081364829,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.297101449275362,
+   "tok": 3392.5289855072465,
+   "fallback_rate": 5.059021922428331,
+   "fallbacks": {
+    "accommodation": 27,
+    "attractions": 2,
+    "meals": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b"
+  },
+  "test_multi|llama4-maverick-17b|single_agent": {
+   "success": 47.82608695652174,
+   "final_pass": 47.82608695652174,
+   "excess": 3.5090909090909093,
+   "preserved": 99.21259842519686,
+   "retention": 95.05208333333334,
+   "ask_recall": 100.0,
+   "ask_precision": 18.64406779661017,
+   "req": 1.0,
+   "tok": 4333.224637681159,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 34.883720930232556,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.015748031496063,
+   "preserved": 43.30708661417323,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 3335.391304347826,
+   "fallback_rate": 2.318840579710145,
+   "fallbacks": {
+    "meals": 15,
+    "accommodation": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.5118110236220472,
+   "preserved": 97.04724409448819,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.3115942028985508,
+   "tok": 2172.876811594203,
+   "fallback_rate": 2.4070021881838075,
+   "fallbacks": {
+    "meals": 10,
+    "accommodation": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|llm_coordinator": {
+   "success": 97.82608695652173,
+   "final_pass": 97.82608695652173,
+   "excess": 5.540322580645161,
+   "preserved": 54.7244094488189,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 78.57142857142857,
+   "req": 8.746376811594203,
+   "tok": 7463.253623188406,
+   "fallback_rate": 5.302402651201326,
+   "fallbacks": {
+    "meals": 16,
+    "accommodation": 1,
+    "coordinator": 47
+   },
+   "L3": 95.34883720930233,
+   "heldout": null,
+   "timeout": 0.7246376811594203,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3": {
+   "success": 97.58454106280193,
+   "final_pass": 97.58454106280193,
+   "excess": 0.9866684150712475,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 82.60073260073261,
+   "req": 3.0217391304347827,
+   "tok": 1880.2898550724638,
+   "fallback_rate": 1.4388489208633095,
+   "fallbacks": {
+    "meals": 5,
+    "accommodation": 1
+   },
+   "L3": 92.24806201550388,
+   "heldout": null,
+   "timeout": 0.966183574879227,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3_f30": {
+   "success": 97.82608695652173,
+   "final_pass": 97.82608695652173,
+   "excess": 1.1021505376344087,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 84.61538461538461,
+   "req": 3.036231884057971,
+   "tok": 1909.7971014492753,
+   "fallback_rate": 1.6706443914081146,
+   "fallbacks": {
+    "meals": 6,
+    "accommodation": 1
+   },
+   "L3": 93.02325581395348,
+   "heldout": null,
+   "timeout": 1.4492753623188406,
+   "run": "test_multi-llama4-maverick-17b"
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3_llmteacher_f30": {
+   "success": 99.51690821256038,
+   "final_pass": 99.51690821256038,
+   "excess": 5.572324292796734,
+   "preserved": 53.93700787401574,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 94.44444444444443,
+   "req": 4.318840579710145,
+   "tok": 2834.1666666666665,
+   "fallback_rate": 2.013422818791946,
+   "fallbacks": {
+    "meals": 11,
+    "accommodation": 1
+   },
+   "L3": 98.44961240310077,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b"
+  }
+ },
+ "second": {
+  "test|glm-5-3-flash|single_agent": {
+   "success": 98.54862119013063,
+   "final_pass": 98.18840579710145,
+   "excess": 0.02727272727272727,
+   "preserved": 99.5928922268208,
+   "retention": 99.84848484848486,
+   "ask_recall": 100.0,
+   "ask_precision": 95.55555555555556,
+   "req": 1.0,
+   "tok": 5282.537010159652,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash-high"
+  },
+  "test|glm-5-3-flash|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 4.9714285714285715,
+   "preserved": 59.31529829297687,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.970972423802612,
+   "tok": 4728.087082728593,
+   "fallback_rate": 3.5036496350364965,
+   "fallbacks": {
+    "meals": 18,
+    "accommodation": 102
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash-high"
+  },
+  "test|glm-5-3-flash|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2,
+   "preserved": 95.29952587095445,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.544267053701016,
+   "tok": 1668.2293178519594,
+   "fallback_rate": 2.443609022556391,
+   "fallbacks": {
+    "meals": 6,
+    "accommodation": 20
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash-high"
+  },
+  "test|glm-5-3-flash|llm_coordinator": {
+   "success": 99.41944847605225,
+   "final_pass": 99.63768115942028,
+   "excess": 1.3327338129496402,
+   "preserved": 94.23973149866006,
+   "retention": 99.90909090909092,
+   "ask_recall": 100.0,
+   "ask_precision": 96.99248120300751,
+   "req": 4.402031930333817,
+   "tok": 5737.865021770682,
+   "fallback_rate": 1.4177382129904386,
+   "fallbacks": {
+    "meals": 21,
+    "accommodation": 22
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash-high"
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3": {
+   "success": 99.51620706337687,
+   "final_pass": 99.27536231884058,
+   "excess": 1.190442917588603,
+   "preserved": 95.59776929419787,
+   "retention": 99.86868686868685,
+   "ask_recall": 100.0,
+   "ask_precision": 97.50070681368392,
+   "req": 1.5413642960812772,
+   "tok": 1676.2801161103048,
+   "fallback_rate": 2.5423728813559325,
+   "fallbacks": {
+    "meals": 6,
+    "accommodation": 21
+   },
+   "L3": null,
+   "heldout": 99.51690821256038,
+   "timeout": 0,
+   "run": "test-glm-5-3-flash-high"
+  },
+  "test|gpt-oss-120b|single_agent": {
+   "success": 95.50072568940493,
+   "final_pass": 95.28985507246377,
+   "excess": 0.08128544423440454,
+   "preserved": 99.22485847485846,
+   "retention": 99.59090909090908,
+   "ask_recall": 100.0,
+   "ask_precision": 80.625,
+   "req": 1.0,
+   "tok": 7445.300435413643,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 91.30434782608695,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b-high"
+  },
+  "test|gpt-oss-120b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 4.192857142857143,
+   "preserved": 65.33775549846978,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 4.970972423802612,
+   "tok": 9500.764876632802,
+   "fallback_rate": 11.503649635036496,
+   "fallbacks": {
+    "meals": 170,
+    "accommodation": 221,
+    "attractions": 3
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b-high"
+  },
+  "test|gpt-oss-120b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2053571428571428,
+   "preserved": 96.04253633271492,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.5297532656023223,
+   "tok": 2799.1915820029026,
+   "fallback_rate": 13.092979127134724,
+   "fallbacks": {
+    "meals": 92,
+    "accommodation": 46
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b-high"
+  },
+  "test|gpt-oss-120b|llm_coordinator": {
+   "success": 98.25834542815674,
+   "final_pass": 97.82608695652173,
+   "excess": 1.3923357664233578,
+   "preserved": 93.98909523016665,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 91.48936170212765,
+   "req": 4.76632801161103,
+   "tok": 8601.882438316401,
+   "fallback_rate": 5.876979293544458,
+   "fallbacks": {
+    "meals": 126,
+    "accommodation": 66,
+    "coordinator": 1
+   },
+   "L3": null,
+   "heldout": 97.10144927536231,
+   "timeout": 0.14513788098693758,
+   "run": "test-gpt-oss-120b-high"
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2095238095238094,
+   "preserved": 96.0242213143999,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.532656023222061,
+   "tok": 2799.7924528301887,
+   "fallback_rate": 13.162878787878787,
+   "fallbacks": {
+    "meals": 93,
+    "accommodation": 46
+   },
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0,
+   "run": "test-gpt-oss-120b-high"
+  },
+  "test|llama4-maverick-17b|single_agent": {
+   "success": 40.9288824383164,
+   "final_pass": 34.42028985507246,
+   "excess": 0.708994708994709,
+   "preserved": 96.54217558235416,
+   "retention": 83.30411255411255,
+   "ask_recall": 72.09302325581395,
+   "ask_precision": 28.703703703703702,
+   "req": 1.0,
+   "tok": 4087.88824383164,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 27.536231884057973,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b-t07"
+  },
+  "test|llama4-maverick-17b|always_global": {
+   "success": 99.85486211901306,
+   "final_pass": 99.63768115942028,
+   "excess": 4.241502683363149,
+   "preserved": 64.15817763585619,
+   "retention": 99.90909090909092,
+   "ask_recall": 100.0,
+   "ask_precision": 99.23076923076923,
+   "req": 4.970972423802612,
+   "tok": 3030.355587808418,
+   "fallback_rate": 5.751824817518248,
+   "fallbacks": {
+    "meals": 118,
+    "accommodation": 63,
+    "tracker": 10,
+    "attractions": 5,
+    "transport": 1
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b-t07"
+  },
+  "test|llama4-maverick-17b|static_ask_first": {
+   "success": 99.85486211901306,
+   "final_pass": 99.63768115942028,
+   "excess": 1.141323792486583,
+   "preserved": 95.84815432583291,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 99.23076923076923,
+   "req": 1.528301886792453,
+   "tok": 885.4179970972424,
+   "fallback_rate": 8.641975308641975,
+   "fallbacks": {
+    "meals": 66,
+    "accommodation": 15,
+    "tracker": 10
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0,
+   "run": "test-llama4-maverick-17b-t07"
+  },
+  "test|llama4-maverick-17b|llm_coordinator": {
+   "success": 93.03338171262699,
+   "final_pass": 90.21739130434783,
+   "excess": 1.8037037037037038,
+   "preserved": 88.68602429316715,
+   "retention": 97.56060606060608,
+   "ask_recall": 78.29457364341084,
+   "ask_precision": 91.81818181818183,
+   "req": 8.25689404934688,
+   "tok": 6894.029027576197,
+   "fallback_rate": 18.737915275092284,
+   "fallbacks": {
+    "meals": 172,
+    "accommodation": 31,
+    "tracker": 10,
+    "attractions": 5,
+    "transport": 1,
+    "coordinator": 847
+   },
+   "L3": null,
+   "heldout": 84.05797101449275,
+   "timeout": 6.966618287373004,
+   "run": "test-llama4-maverick-17b-t07"
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3": {
+   "success": 99.75810353168843,
+   "final_pass": 99.63768115942028,
+   "excess": 1.1474620791950123,
+   "preserved": 95.78519645037503,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 98.97827363476219,
+   "req": 1.5355587808417996,
+   "tok": 890.6139332365748,
+   "fallback_rate": 8.695652173913043,
+   "fallbacks": {
+    "meals": 67,
+    "accommodation": 15,
+    "tracker": 10
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.09675858732462506,
+   "run": "test-llama4-maverick-17b-t07"
+  },
+  "test_multi|glm-5-3-flash|single_agent": {
+   "success": 99.27536231884058,
+   "final_pass": 99.27536231884058,
+   "excess": 0.1111111111111111,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 1.0,
+   "tok": 6041.173913043478,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash-high"
+  },
+  "test_multi|glm-5-3-flash|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.811023622047244,
+   "preserved": 22.244094488188974,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 4850.760869565217,
+   "fallback_rate": 1.1594202898550725,
+   "fallbacks": {
+    "accommodation": 8
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash-high"
+  },
+  "test_multi|glm-5-3-flash|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.3622047244094488,
+   "preserved": 94.88188976377953,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.2753623188405796,
+   "tok": 3239.072463768116,
+   "fallback_rate": 2.2123893805309733,
+   "fallbacks": {
+    "accommodation": 9,
+    "meals": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash-high"
+  },
+  "test_multi|glm-5-3-flash|llm_coordinator": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 5.677165354330708,
+   "preserved": 39.960629921259844,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 6.9855072463768115,
+   "tok": 7981.398550724638,
+   "fallback_rate": 0.9336099585062241,
+   "fallbacks": {
+    "accommodation": 9
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-glm-5-3-flash-high"
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3": {
+   "success": 94.68599033816426,
+   "final_pass": 94.68599033816426,
+   "excess": 0.9832633053221289,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 63.50762527233116,
+   "req": 2.9347826086956523,
+   "tok": 2613.253623188406,
+   "fallback_rate": 1.4814814814814816,
+   "fallbacks": {
+    "accommodation": 6
+   },
+   "L3": 82.94573643410853,
+   "heldout": null,
+   "timeout": 1.4492753623188406,
+   "run": "test_multi-glm-5-3-flash-high"
+  },
+  "test_multi|gpt-oss-120b|single_agent": {
+   "success": 97.10144927536231,
+   "final_pass": 97.10144927536231,
+   "excess": 2.3089430894308944,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 73.33333333333333,
+   "req": 1.0,
+   "tok": 7388.652173913043,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 90.69767441860465,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b-high"
+  },
+  "test_multi|gpt-oss-120b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.590551181102362,
+   "preserved": 28.74015748031496,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 8200.115942028986,
+   "fallback_rate": 3.0434782608695654,
+   "fallbacks": {
+    "accommodation": 19,
+    "meals": 2
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b-high"
+  },
+  "test_multi|gpt-oss-120b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.3700787401574803,
+   "preserved": 95.07874015748031,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.2753623188405796,
+   "tok": 5377.0,
+   "fallback_rate": 2.8761061946902653,
+   "fallbacks": {
+    "accommodation": 11,
+    "meals": 2
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b-high"
+  },
+  "test_multi|gpt-oss-120b|llm_coordinator": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 4.669291338582677,
+   "preserved": 53.74015748031496,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 6.833333333333333,
+   "tok": 11234.471014492754,
+   "fallback_rate": 1.5906680805938493,
+   "fallbacks": {
+    "accommodation": 13,
+    "meals": 2
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-gpt-oss-120b-high"
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3": {
+   "success": 94.68599033816426,
+   "final_pass": 94.68599033816426,
+   "excess": 0.9999766573295985,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 66.38344226579521,
+   "req": 2.9420289855072466,
+   "tok": 4678.514492753623,
+   "fallback_rate": 2.4630541871921183,
+   "fallbacks": {
+    "accommodation": 9,
+    "meals": 1
+   },
+   "L3": 82.94573643410853,
+   "heldout": null,
+   "timeout": 1.932367149758454,
+   "run": "test_multi-gpt-oss-120b-high"
+  },
+  "test_multi|llama4-maverick-17b|single_agent": {
+   "success": 44.927536231884055,
+   "final_pass": 44.927536231884055,
+   "excess": 3.4150943396226414,
+   "preserved": 100.0,
+   "retention": 89.32291666666667,
+   "ask_recall": 81.81818181818183,
+   "ask_precision": 15.517241379310345,
+   "req": 1.0,
+   "tok": 4356.057971014493,
+   "fallback_rate": 0.0,
+   "fallbacks": {},
+   "L3": 25.581395348837212,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b-t07"
+  },
+  "test_multi|llama4-maverick-17b|always_global": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 7.078740157480315,
+   "preserved": 41.338582677165356,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 5.0,
+   "tok": 3336.7608695652175,
+   "fallback_rate": 2.0289855072463765,
+   "fallbacks": {
+    "meals": 12,
+    "transport": 1,
+    "accommodation": 1
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b-t07"
+  },
+  "test_multi|llama4-maverick-17b|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.4960629921259843,
+   "preserved": 97.44094488188976,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": 3.282608695652174,
+   "tok": 2151.0942028985505,
+   "fallback_rate": 2.4282560706401766,
+   "fallbacks": {
+    "meals": 11
+   },
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b-t07"
+  },
+  "test_multi|llama4-maverick-17b|llm_coordinator": {
+   "success": 97.82608695652173,
+   "final_pass": 97.82608695652173,
+   "excess": 6.467741935483871,
+   "preserved": 47.44094488188976,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 78.57142857142857,
+   "req": 9.123188405797102,
+   "tok": 7702.101449275362,
+   "fallback_rate": 5.242255758538523,
+   "fallbacks": {
+    "meals": 13,
+    "transport": 1,
+    "accommodation": 2,
+    "coordinator": 50
+   },
+   "L3": 93.02325581395348,
+   "heldout": null,
+   "timeout": 0,
+   "run": "test_multi-llama4-maverick-17b-t07"
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3": {
+   "success": 98.30917874396135,
+   "final_pass": 98.30917874396135,
+   "excess": 0.978752688172043,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 82.60073260073261,
+   "req": 3.028985507246377,
+   "tok": 1883.7536231884058,
+   "fallback_rate": 1.1961722488038278,
+   "fallbacks": {
+    "meals": 4,
+    "accommodation": 1
+   },
+   "L3": 94.57364341085271,
+   "heldout": null,
+   "timeout": 1.6908212560386475,
+   "run": "test_multi-llama4-maverick-17b-t07"
+  }
+ },
+ "before_fix": {
+  "test|glm-5-3-flash": {
+   "success": 99.51620706337687,
+   "final_pass": 99.51690821256038,
+   "excess": 1.1916140337281342,
+   "preserved": 95.80162446680303,
+   "retention": 99.84848484848484,
+   "ask_recall": 100.0,
+   "ask_precision": 99.48717948717949,
+   "req": 1.5268505079825834,
+   "tok": 907.5413642960813,
+   "fallback_rate": 4.3726235741444865,
+   "fallbacks": {
+    "meals": 22,
+    "accommodation": 21,
+    "tracker": 3
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.09675858732462506
+  },
+  "test|mimo-v2-6-pro": {
+   "success": 99.22593130140301,
+   "final_pass": 98.91304347826087,
+   "excess": 1.2091172397109926,
+   "preserved": 95.74273197041055,
+   "retention": 99.72727272727272,
+   "ask_recall": 100.0,
+   "ask_precision": 99.48717948717949,
+   "req": 1.5544267053701015,
+   "tok": 1125.7402031930335,
+   "fallback_rate": 2.801120448179272,
+   "fallbacks": {
+    "meals": 9,
+    "accommodation": 21
+   },
+   "L3": null,
+   "heldout": 97.58454106280193,
+   "timeout": 0.3870343492985002
+  },
+  "test|gpt-oss-120b": {
+   "success": 99.46782776971456,
+   "final_pass": 99.51690821256038,
+   "excess": 1.2323167610768238,
+   "preserved": 95.83337049854906,
+   "retention": 99.88686868686868,
+   "ask_recall": 99.74160206718346,
+   "ask_precision": 99.23076923076923,
+   "req": 1.5413642960812772,
+   "tok": 1123.502177068215,
+   "fallback_rate": 15.254237288135593,
+   "fallbacks": {
+    "meals": 98,
+    "accommodation": 55,
+    "tracker": 9
+   },
+   "L3": null,
+   "heldout": 98.06763285024155,
+   "timeout": 0.14513788098693758
+  },
+  "test|llama4-maverick-17b": {
+   "success": 99.46782776971457,
+   "final_pass": 99.27536231884058,
+   "excess": 1.1234209958391903,
+   "preserved": 95.82947161965019,
+   "retention": 99.86868686868688,
+   "ask_recall": 100.0,
+   "ask_precision": 99.23076923076923,
+   "req": 1.5457184325108853,
+   "tok": 893.2699564586356,
+   "fallback_rate": 7.981220657276995,
+   "fallbacks": {
+    "meals": 62,
+    "accommodation": 15,
+    "tracker": 8
+   },
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.43541364296081275
+  },
+  "test_multi|glm-5-3-flash": {
+   "success": 92.512077294686,
+   "final_pass": 92.512077294686,
+   "excess": 1.0773426845899086,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 94.87179487179488,
+   "req": 3.1449275362318843,
+   "tok": 2019.2898550724638,
+   "fallback_rate": 1.1520737327188941,
+   "fallbacks": {
+    "accommodation": 5
+   },
+   "L3": 78.29457364341084,
+   "heldout": null,
+   "timeout": 8.454106280193237
+  },
+  "test_multi|mimo-v2-6-pro": {
+   "success": 93.96135265700484,
+   "final_pass": 93.96135265700484,
+   "excess": 1.0169491525423728,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 94.87179487179488,
+   "req": 3.0869565217391304,
+   "tok": 2290.3260869565215,
+   "fallback_rate": 1.4084507042253522,
+   "fallbacks": {
+    "accommodation": 5,
+    "meals": 1
+   },
+   "L3": 80.62015503875969,
+   "heldout": null,
+   "timeout": 6.280193236714976
+  },
+  "test_multi|gpt-oss-120b": {
+   "success": 96.85990338164251,
+   "final_pass": 96.85990338164251,
+   "excess": 0.9673241814385358,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 94.87179487179488,
+   "req": 3.0144927536231885,
+   "tok": 2271.036231884058,
+   "fallback_rate": 6.009615384615385,
+   "fallbacks": {
+    "accommodation": 21,
+    "meals": 3,
+    "transport": 1
+   },
+   "L3": 89.92248062015504,
+   "heldout": null,
+   "timeout": 3.381642512077295
+  },
+  "test_multi|llama4-maverick-17b": {
+   "success": 96.85990338164251,
+   "final_pass": 96.85990338164251,
+   "excess": 1.0082407897056231,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 94.87179487179488,
+   "req": 3.0579710144927534,
+   "tok": 1900.0144927536232,
+   "fallback_rate": 1.1848341232227488,
+   "fallbacks": {
+    "meals": 5
+   },
+   "L3": 89.92248062015504,
+   "heldout": null,
+   "timeout": 3.381642512077295
+  }
+ },
+ "paired": {
+  "test|glm-5-3-flash|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.0009675858732462507,
+    "lo": -0.0030075187969924814,
+    "hi": 0.0,
+    "p": 0.729,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.01015965166908563,
+    "lo": 0.0038204393505253103,
+    "hi": 0.01803223585809881,
+    "p": 0.0004,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.011350059737156512,
+    "lo": 0.0,
+    "hi": 0.02629972041690927,
+    "p": 0.0948,
+    "n": 558
+   }
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": 0.00919206579583938,
+    "lo": 0.0014814814814814814,
+    "hi": 0.01846459596897722,
+    "p": 0.0174,
+    "n": 689
+   },
+   "requests": {
+    "mean": -4.381712626995646,
+    "lo": -4.561278378825832,
+    "hi": -4.203058435817056,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": -0.5366001209921354,
+    "lo": -0.682376179921275,
+    "hi": -0.40227766984273544,
+    "p": 0.0,
+    "n": 551
+   }
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.13836477987421383,
+    "lo": 0.10531339494923196,
+    "hi": 0.17229859739733655,
+    "p": 0.0,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.5283018867924528,
+    "lo": 0.4908473935446,
+    "hi": 0.5669479835473515,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.7780157030692363,
+    "lo": 0.5989986019936786,
+    "hi": 0.9650595516007069,
+    "p": 0.0,
+    "n": 467
+   }
+  },
+  "test|glm-5-3-flash|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.015965166908563137,
+    "lo": 0.004411602746825604,
+    "hi": 0.02925724427778421,
+    "p": 0.0034,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.7063376874697629,
+    "lo": 0.6273945331813091,
+    "hi": 0.7888892979872362,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.3847583643122677,
+    "lo": 0.2819513684451798,
+    "hi": 0.4932853125417945,
+    "p": 0.0,
+    "n": 538
+   }
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.0009675858732462507,
+    "lo": -0.0030075187969924814,
+    "hi": 0.0,
+    "p": 0.729,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.004837929366231252,
+    "lo": -0.005150357495655111,
+    "hi": 0.013429256594724218,
+    "p": 0.287,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.008960573476702509,
+    "lo": 0.0,
+    "hi": 0.021164021164021163,
+    "p": 0.0956,
+    "n": 558
+   }
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": 0.11949685534591194,
+    "lo": 0.09728616942595437,
+    "hi": 0.14285714285714285,
+    "p": 0.0,
+    "n": 689
+   },
+   "requests": {
+    "mean": -5.400096758587325,
+    "lo": -5.657510129239638,
+    "hi": -5.147985189280294,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": -0.29411764705882354,
+    "lo": -0.40619050230313664,
+    "hi": -0.19123359503163817,
+    "p": 0.0,
+    "n": 476
+   }
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.20077406869859699,
+    "lo": 0.16446386129727789,
+    "hi": 0.23851110878496842,
+    "p": 0.0,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.5389453313981616,
+    "lo": 0.5014577259475219,
+    "hi": 0.5772477753824126,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.9739952718676123,
+    "lo": 0.7801370753784529,
+    "hi": 1.1782221752325985,
+    "p": 0.0,
+    "n": 423
+   }
+  },
+  "test|gpt-oss-120b|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.010159651669085633,
+    "lo": 0.00047755491881566465,
+    "hi": 0.02108433734939759,
+    "p": 0.037,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.6758587324625059,
+    "lo": 0.597347441328586,
+    "hi": 0.7577157951861073,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.23500309214594933,
+    "lo": 0.15563620982504311,
+    "hi": 0.3227893058485577,
+    "p": 0.0,
+    "n": 539
+   }
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.0009675858732462507,
+    "lo": -0.0029895366218236174,
+    "hi": 0.0,
+    "p": 0.7296,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.008708272859216255,
+    "lo": 0.0029717682020802376,
+    "hi": 0.015663667417593063,
+    "p": 0.0004,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.007168458781362007,
+    "lo": 0.0,
+    "hi": 0.019536019536019536,
+    "p": 0.2598,
+    "n": 558
+   }
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": 0.0861151427189163,
+    "lo": 0.05714250230643673,
+    "hi": 0.11748047857564686,
+    "p": 0.0,
+    "n": 689
+   },
+   "requests": {
+    "mean": -7.04789550072569,
+    "lo": -7.5268578167115905,
+    "hi": -6.582601277347523,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": -0.6778398510242085,
+    "lo": -0.8155792516542739,
+    "hi": -0.5415123456790123,
+    "p": 0.0,
+    "n": 537
+   }
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.5781325592646347,
+    "lo": 0.5361869143995079,
+    "hi": 0.6205725376031053,
+    "p": 0.0,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.5370101596516691,
+    "lo": 0.49757716521601164,
+    "hi": 0.5788974811073985,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.4372759856630825,
+    "lo": 0.12861642095618855,
+    "hi": 0.7441451917033312,
+    "p": 0.0062,
+    "n": 186
+   }
+  },
+  "test|llama4-maverick-17b|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.014029995162070635,
+    "lo": 0.004405286343612335,
+    "hi": 0.025304136253041367,
+    "p": 0.0018,
+    "n": 689
+   },
+   "requests": {
+    "mean": 0.710691823899371,
+    "lo": 0.6350771852439278,
+    "hi": 0.7917888925630382,
+    "p": 0.0,
+    "n": 689
+   },
+   "excess_edits": {
+    "mean": 0.32345679012345685,
+    "lo": 0.23177557924454828,
+    "hi": 0.42347679162553,
+    "p": 0.0,
+    "n": 540
+   }
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.04830917874396136,
+    "lo": -0.08695652173913043,
+    "hi": -0.016908212560386476,
+    "p": 0.0004,
+    "n": 138
+   },
+   "requests": {
+    "mean": -0.32367149758454106,
+    "lo": -0.5603864734299517,
+    "hi": -0.11111111111111112,
+    "p": 0.0008,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -0.29411764705882354,
+    "lo": -0.515406162464986,
+    "hi": -0.0812324929971989,
+    "p": 0.0082,
+    "n": 119
+   }
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": -0.04830917874396136,
+    "lo": -0.08695652173913043,
+    "hi": -0.016908212560386476,
+    "p": 0.0004,
+    "n": 138
+   },
+   "requests": {
+    "mean": -4.222222222222222,
+    "lo": -4.451690821256038,
+    "hi": -3.9927536231884058,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -5.193277310924371,
+    "lo": -5.9411764705882355,
+    "hi": -4.4593837535014,
+    "p": 0.0,
+    "n": 119
+   }
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.03140096618357488,
+    "lo": -0.016908212560386476,
+    "hi": 0.08212560386473429,
+    "p": 0.229,
+    "n": 138
+   },
+   "requests": {
+    "mean": 1.9879227053140096,
+    "lo": 1.8115942028985508,
+    "hi": 2.169082125603865,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -1.6126126126126128,
+    "lo": -2.120195195195195,
+    "hi": -1.129129129129129,
+    "p": 0.0,
+    "n": 111
+   }
+  },
+  "test_multi|glm-5-3-flash|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.04589371980676329,
+    "lo": 0.014492753623188406,
+    "hi": 0.0821256038647343,
+    "p": 0.0018,
+    "n": 138
+   },
+   "requests": {
+    "mean": 1.2584541062801933,
+    "lo": 1.0917874396135268,
+    "hi": 1.42512077294686,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": 5.322222222222223,
+    "lo": 4.583194444444445,
+    "hi": 6.083402777777777,
+    "p": 0.0,
+    "n": 120
+   }
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.026570048309178747,
+    "lo": -0.053140096618357495,
+    "hi": -0.004830917874396136,
+    "p": 0.012,
+    "n": 138
+   },
+   "requests": {
+    "mean": -0.13526570048309178,
+    "lo": -0.26570048309178745,
+    "hi": -0.026570048309178747,
+    "p": 0.0116,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -0.2786885245901639,
+    "lo": -0.46174863387978143,
+    "hi": -0.12568306010928962,
+    "p": 0.0,
+    "n": 122
+   }
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": -0.026570048309178747,
+    "lo": -0.053140096618357495,
+    "hi": -0.004830917874396136,
+    "p": 0.012,
+    "n": 138
+   },
+   "requests": {
+    "mean": -4.309178743961353,
+    "lo": -4.509722222222222,
+    "hi": -4.103864734299516,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -4.5,
+    "lo": -5.224043715846994,
+    "hi": -3.8004781420765035,
+    "p": 0.0,
+    "n": 122
+   }
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.18357487922705312,
+    "lo": 0.11594202898550723,
+    "hi": 0.2584541062801932,
+    "p": 0.0,
+    "n": 138
+   },
+   "requests": {
+    "mean": 1.9879227053140096,
+    "lo": 1.823671497584541,
+    "hi": 2.152173913043478,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -3.0631578947368423,
+    "lo": -3.6807017543859653,
+    "hi": -2.43859649122807,
+    "p": 0.0,
+    "n": 95
+   }
+  },
+  "test_multi|gpt-oss-120b|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.021739130434782608,
+    "lo": 0.0,
+    "hi": 0.050724637681159424,
+    "p": 0.0918,
+    "n": 138
+   },
+   "requests": {
+    "mean": 1.2681159420289856,
+    "lo": 1.1183574879227052,
+    "hi": 1.4202898550724639,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": 4.317204301075269,
+    "lo": 3.6397849462365595,
+    "hi": 5.002688172043011,
+    "p": 0.0,
+    "n": 124
+   }
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3-static_ask_first": {
+   "success": {
+    "mean": -0.024154589371980676,
+    "lo": -0.05078502415458932,
+    "hi": -0.002415458937198068,
+    "p": 0.0336,
+    "n": 138
+   },
+   "requests": {
+    "mean": -0.2874396135265701,
+    "lo": -0.463768115942029,
+    "hi": -0.13043478260869565,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -0.5691056910569106,
+    "lo": -0.8428184281842819,
+    "hi": -0.3305555555555565,
+    "p": 0.0,
+    "n": 123
+   }
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3-llm_coordinator": {
+   "success": {
+    "mean": -0.002415458937198069,
+    "lo": -0.036231884057971016,
+    "hi": 0.028985507246376812,
+    "p": 0.9368,
+    "n": 138
+   },
+   "requests": {
+    "mean": -5.722222222222223,
+    "lo": -6.159480676328502,
+    "hi": -5.316425120772948,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -4.652892561983471,
+    "lo": -5.369146005509642,
+    "hi": -3.9641184573002763,
+    "p": 0.0,
+    "n": 121
+   }
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3-single_agent": {
+   "success": {
+    "mean": 0.49758454106280187,
+    "lo": 0.41304347826086957,
+    "hi": 0.5845410628019323,
+    "p": 0.0,
+    "n": 138
+   },
+   "requests": {
+    "mean": 2.0241545893719803,
+    "lo": 1.8526570048309179,
+    "hi": 2.2004830917874396,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": -2.8050314465408803,
+    "lo": -3.7234276729559745,
+    "hi": -1.9371069182389937,
+    "p": 0.0,
+    "n": 53
+   }
+  },
+  "test_multi|llama4-maverick-17b|bc_aug_dagger3_llmteacher_f30-bc_aug_dagger3_f30": {
+   "success": {
+    "mean": 0.016908212560386472,
+    "lo": -0.007246376811594203,
+    "hi": 0.04589371980676328,
+    "p": 0.2102,
+    "n": 138
+   },
+   "requests": {
+    "mean": 1.2246376811594204,
+    "lo": 1.067632850241546,
+    "hi": 1.3816425120772948,
+    "p": 0.0,
+    "n": 138
+   },
+   "excess_edits": {
+    "mean": 4.612466124661247,
+    "lo": 3.902371273712737,
+    "hi": 5.298102981029811,
+    "p": 0.0,
+    "n": 123
+   }
+  }
+ },
+ "teacher": {
+  "teacher-offline-test|bc_aug_dagger3": {
+   "success": 99.90324141267538,
+   "final_pass": 100.0,
+   "excess": 1.1662869090288446,
+   "preserved": 96.09325991468847,
+   "retention": 99.97979797979797,
+   "ask_recall": 100.0,
+   "ask_precision": 99.4910941475827,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "teacher-offline-test|bc_aug_dagger3_f30": {
+   "success": 98.54862119013063,
+   "final_pass": 98.18840579710145,
+   "excess": 1.1628392621870882,
+   "preserved": 96.22521129663987,
+   "retention": 99.93939393939394,
+   "ask_recall": 99.48320413436691,
+   "ask_precision": 93.22567521430426,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 98.55072463768117,
+   "timeout": 0.14513788098693758
+  },
+  "teacher-offline-test|bc_aug_dagger3_llmteacher_f30": {
+   "success": 99.2743105950653,
+   "final_pass": 98.55072463768116,
+   "excess": 1.5907777631928994,
+   "preserved": 92.42528437171295,
+   "retention": 99.81818181818181,
+   "ask_recall": 100.0,
+   "ask_precision": 96.272231158327,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 96.1352657004831,
+   "timeout": 0
+  },
+  "teacher-offline-test_multi|bc_aug_dagger3": {
+   "success": 99.7584541062802,
+   "final_pass": 99.7584541062802,
+   "excess": 0.8079615048118985,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 97.22222222222221,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 99.2248062015504,
+   "heldout": null,
+   "timeout": 0
+  },
+  "teacher-offline-test_multi|bc_aug_dagger3_f30": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 0.8608923884514436,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0
+  },
+  "teacher-offline-test_multi|bc_aug_dagger3_llmteacher_f30": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 6.272965879265091,
+   "preserved": 34.71128608923884,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0
+  }
+ },
+ "offline": {
+  "test|static_rules": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.2053571428571428,
+   "preserved": 95.42556947021231,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|static_cost_aware": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.1589285714285715,
+   "preserved": 96.13863121005977,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.1589285714285715,
+   "preserved": 96.13863121005977,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|oracle": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.1589285714285715,
+   "preserved": 96.13863121005977,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|bc": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.1589285714285715,
+   "preserved": 96.13863121005976,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|bc_aug": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.161309523809524,
+   "preserved": 96.12031619174476,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test|bc_aug_dagger3": {
+   "success": 99.90324141267538,
+   "final_pass": 100.0,
+   "excess": 1.1662869090288446,
+   "preserved": 96.09325991468847,
+   "retention": 99.97979797979797,
+   "ask_recall": 100.0,
+   "ask_precision": 99.4910941475827,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": null,
+   "heldout": 100.0,
+   "timeout": 0
+  },
+  "test_multi|static_cost_aware": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.031496062992126,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0
+  },
+  "test_multi|static_ask_first": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 1.031496062992126,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0
+  },
+  "test_multi|oracle": {
+   "success": 100.0,
+   "final_pass": 100.0,
+   "excess": 0.7795275590551181,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 100.0,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 100.0,
+   "heldout": null,
+   "timeout": 0
+  },
+  "test_multi|bc_aug_dagger3": {
+   "success": 99.7584541062802,
+   "final_pass": 99.7584541062802,
+   "excess": 0.8079615048118985,
+   "preserved": 100.0,
+   "retention": 100.0,
+   "ask_recall": 100.0,
+   "ask_precision": 97.22222222222221,
+   "req": null,
+   "tok": null,
+   "fallback_rate": null,
+   "fallbacks": {},
+   "L3": 99.2248062015504,
+   "heldout": null,
+   "timeout": 0
+  }
+ }
+}

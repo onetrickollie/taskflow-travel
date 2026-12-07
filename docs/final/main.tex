@@ -1,0 +1,941 @@
+\documentclass{article}
+
+% CSCI 566 final report. ICML 2026 two-column format, as in the pre-proposal
+% and midterm. Course instructions override conference defaults: author
+% names must be visible -> preprint option. Numeric citations.
+% Compile on Overleaf with pdfLaTeX (main.tex + the .sty/.bst/.bib files +
+% figures/ + contribution.tex).
+\PassOptionsToPackage{numbers,compress}{natbib}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2026}
+
+% Restore numeric citations [1], [2] (the stock style forces author-year).
+\setcitestyle{numbers,square,citesep={,}}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{array}
+\usepackage{placeins}
+
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.85}
+
+\newcommand{\act}[1]{\textsc{#1}}
+\newcommand{\ns}{\textsuperscript{n.s.}}
+
+\icmltitlerunning{TaskFlow-Travel: Final Report}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{TaskFlow-Travel: Imitation-Learned Coordination for Multi-Agent
+    Travel Replanning under Evolving User Constraints\\
+    \large Final Report}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Chenhao Liang}{usc}
+    \icmlauthor{Chenshuhao Qin}{usc}
+    \icmlauthor{Kaixiang Liu}{usc}
+    \icmlauthor{Yusong Liu}{usc}
+    \icmlauthor{Zhuyu Lu}{usc}
+    \icmlauthor{Guangyu Hou}{usc}
+    \icmlauthor{Chengfeng Tang}{usc}
+  \end{icmlauthorlist}
+  \icmlaffiliation{usc}{University of Southern California}
+
+  \icmlkeywords{multi-agent systems, imitation learning, language agents, replanning}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+When a user revises a travel plan (``my limit is now \$3,300''), a planner
+must decide what to change, what to keep, and when the request cannot be
+met. We study this decision on TaskFlow-Travel, a benchmark derived from
+TravelPlanner with multi-turn constraint revisions, a rule-based verifier,
+and exact minimum-edit labels. We ask two questions. (Q1) Does a multi-agent
+system, with an LLM tracker, four LLM component agents and a coordinator,
+revise plans better than a single LLM that sees the same data? (Q2) Inside
+that system, which coordinator works best: hand-written rules, an LLM, or a
+small network learned by imitation (behavior cloning, trajectory augmentation
+and DAgger from a scripted expert)? We run every system with four live LLMs
+from four families on 689 held-out revision turns and 138 multi-component
+budget cuts (about 87,800 billed requests, \$63). With rule-based or learned
+coordination, the multi-agent system solves 99.8--100\% of turns, against
+41.9--98.3\% for the single agent, at about a quarter of its tokens. The
+learned coordinator matches the best hand-written rules on the main split
+(difference $-0.1$ points, not significant). Against an LLM coordinator it
+needs 4.4--7.0 fewer LLM requests per turn and solves 0.9--11.9 points more
+turns. On multi-component cuts it makes the fewest unneeded changes and keeps
+every untouched slot, but solves 2.4--4.8 points fewer cuts than the rules. We
+trace a failure that appeared only with live agents to the training data and
+fix it with two action-mask rules. Code, data, trained models and run logs
+are public.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Travel planning is rarely a one-shot request. After seeing an itinerary, a
+user may lower the budget, require a hotel that allows pets, drop a cuisine,
+or decide that convenience matters more than price. A good revision changes
+what the update requires, keeps everything else, and asks the user when the
+update cannot be met. Current LLM agents respond fluently but often break
+constraints, forget earlier ones as new ones arrive, or regenerate parts of
+the plan the user had accepted
+\citep{xie2024travelplanner,oh2025flextravelplanner}.
+
+There are two natural designs. A \emph{single agent} gives one LLM the
+conversation, the current plan and the trip's database, and asks for a
+revised plan. A \emph{multi-agent} system splits the work: a tracker turns
+the message into a structured change, component agents each own one part of
+the plan, and a \emph{coordinator} decides which agent acts, when to check
+the plan, and when to stop or ask. Multi-agent frameworks usually fix this
+coordination by hand
+\citep{wu2023autogen,hong2024metagpt,choi2025atlas,bui2026himaptravel}. We ask:
+
+\begin{itemize}
+\item[\textbf{Q1}] Does a multi-agent system revise plans better than a
+  single agent built on the same LLM?
+\item[\textbf{Q2}] Inside the multi-agent system, which coordinator works
+  best: always rebuild everything, hand-written rules, an LLM coordinator, or
+  a coordinator learned by imitation?
+\end{itemize}
+
+We answer both on TaskFlow-Travel (Section~\ref{sec:task}), a benchmark of
+add, delete, replace and reprioritize updates over seven constraint types,
+built from TravelPlanner \citep{xie2024travelplanner}, with infeasible updates
+mixed in and an exact solver that gives the minimum number of slot changes
+any valid revision needs. Our learned coordinator is a small MLP over 91
+observable features. It is trained only against deterministic stand-in
+agents, at no API cost (Section~\ref{sec:learned}), and then deployed
+unchanged with live LLM agents. We evaluate five systems with four LLMs from
+four model families (Section~\ref{sec:setup}). Our findings:
+
+\begin{enumerate}
+\item \textbf{Q1.} With rule-based or learned coordination, the multi-agent
+  system solves 99.8--100\% of held-out turns with every model; the single
+  agent solves 41.9--98.3\%, depending strongly on the model, while using
+  about four times the tokens. High reasoning effort closes most of the
+  single agent's gap, at two to three times the learned system's tokens.
+\item \textbf{Q2, main split.} The learned coordinator and the best
+  hand-written rules are statistically tied. Both beat an LLM coordinator,
+  which costs 4.4--7.0 more requests per turn and solves 0.9--11.9 points
+  fewer turns. Rebuilding everything also solves almost every turn, but
+  changes 3.8--5.4 slots per turn that did not need to change.
+\item \textbf{Q2, multi-component cuts.} The learned coordinator makes the
+  fewest unneeded changes (0.97--1.09 per turn) and the fewest requests, but
+  solves 2.4--4.8 points fewer cuts than the rules: its expert never needed a
+  second round of repairs, so the policy never saw one.
+\item \textbf{Transfer.} A failure appeared only with live agents (a repeated
+  repair that cannot help). We explain it, fix it with two action-mask rules
+  developed on validation data, and measure the fix on test. Using an LLM as
+  the DAgger teacher raises success but copies the LLM's habit of rebuilding.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\textbf{Benchmarks for tool-using travel agents.}
+TravelPlanner~\citep{xie2024travelplanner} provides databases, tools and
+annotated plans for one-shot itinerary generation under commonsense and hard
+constraints, and shows that strong LLM agents often fail budget and
+constraint checks. Flex-TravelPlanner~\citep{oh2025flextravelplanner} makes
+the setting multi-turn: constraints are revealed over several queries, and
+models frequently satisfy a new preference while silently breaking an
+earlier global constraint such as budget. Our benchmark goes beyond
+constraint \emph{addition}: we generate add, delete, replace and reprioritize
+updates over seven targets, with infeasible updates mixed in, so the correct
+response includes asking and keeping the plan, not only repairing. Both
+works score final plans; we also score the \emph{process}: how many slots were
+changed beyond the exact minimum.
+
+\textbf{Multi-agent LLM systems.} General frameworks such as
+AutoGen~\citep{wu2023autogen} and MetaGPT~\citep{hong2024metagpt} organize
+LLMs into conversational or role-specialized teams, and
+ReAct~\citep{yao2023react} interleaves reasoning with tool calls for a single
+agent. For travel, ATLAS~\citep{choi2025atlas} decomposes planning into
+constraint-aware collaborating agents, and
+HiMAP-Travel~\citep{bui2026himaptravel} uses hierarchical multi-agent planning
+for long constrained itineraries. These systems fix the \emph{workflow} by
+hand: which agent acts, in what order, and when to redo work. We compare a
+modular team with a single agent on equal terms, and ask whether the dispatch
+decision itself can be learned.
+
+\textbf{Imitation learning.} Behavior cloning from expert demonstrations is
+the classic approach~\citep{pomerleau1991alvinn}, but errors compound: a
+policy that strays from the expert's state distribution has no supervision for
+recovery~\citep{ross2010efficient}. DAgger fixes this by aggregating expert
+labels on states the learner visits~\citep{ross2011dagger}. Recent work uses
+an agent's own early interactions as supervision for LLM
+agents~\citep{zhang2026earlyexperience}. We train with behavior cloning,
+trajectory augmentation and DAgger, and also try an LLM as the DAgger
+teacher.
+
+\textbf{Plan repair versus replanning.} Classical planning distinguishes
+repairing a plan from recomputing it, and treats minimal change to a
+validated plan as a goal in its own right~\citep{fox2006planstability}. Our
+excess-edit metric measures this in conversational replanning.
+
+\section{Task and benchmark}
+\label{sec:task}
+
+\textbf{Plans.} A plan for a three-day, single-city trip has 13 slots: two
+transport legs, one accommodation, six meals and four attractions. All
+candidates come from TravelPlanner's per-query database slices (flights,
+ground transport, hotels, restaurants, attractions).
+
+\textbf{Updates.} Each episode starts from a valid plan, followed by 1--4
+user messages. Each message makes one update of four kinds (add, delete,
+replace, reprioritize) to one of seven targets: budget, room type, house
+rule, cuisine, transport rule, minimum restaurant rating, and a cost-versus-
+quality priority. Messages are generated from templates. Some updates cannot
+be met with the trip's database; then the correct response is to ask the user
+(\act{AskClarification}) and keep the plan.
+
+\textbf{Splits.} We split TravelPlanner's 355 usable three-day queries
+(215/71/69 for train/validation/test) \emph{before} generating updates, so no
+trip appears in two splits. The main family has 860/284/276 episodes with
+1,710/558/689 turns. The test split is held out three ways: unseen trips, a
+second set of phrasing templates, and four-turn chains (training uses at most
+three). 129 of the 689 test turns (19\%) are infeasible, and 63\% of feasible
+test updates break the current plan.
+
+\textbf{Multi-component budget cuts.} A second family (430/142/138 episodes,
+one turn each) cuts the budget so that 0--3 components must change (levels
+L0--L3; test has 11/30/54/43 episodes per level). This family tests whether a
+coordinator can repair several components without rebuilding the plan.
+
+\textbf{Verifier and labels.} A rule-based verifier implements
+TravelPlanner-style commonsense and hard constraints, plus our rating floor
+and priority. Each violation names the slots that cause it. All 3,054 expert
+plans pass the adapted upstream checks. An independent exact solver gives,
+for every feasible turn, the minimum number of slots any valid revision must
+change; the generator's 3,667 feasibility labels all agree with it.
+
+\textbf{Metrics.} Per turn:
+\emph{revision success} (on a feasible turn, the final plan passes the
+verifier under the true updated constraints and the system did not ask; on an
+infeasible turn, the system asked);
+\emph{excess edits} (slots changed minus the exact minimum, on solved feasible
+turns);
+\emph{preservation} (share of slots the update does not require changing that
+keep their value);
+clarification recall and precision;
+and measured LLM \emph{requests} and \emph{tokens} (input plus output) per
+turn. We also report success on held-out fourth turns and on L3 cuts.
+
+\section{Systems}
+\label{sec:systems}
+
+Figure~\ref{fig:system} shows the two designs. Every LLM call in a run uses
+the same model and settings, so the systems differ only in how the work is
+organized.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/system.png}
+\caption{The two designs. \textbf{Single agent:} one LLM request per turn
+returns the whole plan (or a question). \textbf{Multi-agent:} an LLM tracker
+parses the message, a coordinator repeatedly picks one of 12 actions, the
+rule-based verifier checks the plan, and four LLM component agents each
+re-plan one part of the trip from a filtered shortlist. We compare four
+coordinators: Always-Global, ask-first rules, an LLM coordinator, and our
+learned MLP.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Single agent}
+One request per turn. The prompt holds the whole conversation, the current
+plan, the plan rules, and the trip's full, unfiltered database (every
+transport option, hotel, restaurant and attraction, cheapest first). The
+model returns all 13 slots or a clarification question. The reply is scored
+by the same verifier as every other system. An unusable reply leaves the plan
+unchanged. The single agent has no tracker and no coordinator.
+
+\subsection{Multi-agent pipeline}
+\textbf{Tracker.} An LLM turns the message into a structured change
+(operation, target, old and new value), validated against a schema.
+
+\textbf{Coordinator actions.} At each step the coordinator picks one of 12
+actions: \act{KeepPlan}, \act{AskClarification}, three \act{Search} actions
+(transport, accommodation, dining; tool calls, no LLM), four
+\act{ReplanLocal} actions (one per component), \act{ReplanGlobal} (rebuild
+every component), \act{Verify} and \act{Stop}. The loop runs until
+\act{KeepPlan}, \act{AskClarification} or \act{Stop}, or until a limit of 10
+steps (a \emph{timeout}). Search results are cached and go stale when a
+relevant constraint changes.
+
+\textbf{Component agents.} Four LLM agents (transport, accommodation, meals,
+attractions) each re-plan one component while the others stay fixed. An
+agent sees the constraints, the budget left for its component, and a
+\emph{shortlist}: search results filtered by the hard constraints, with the
+deterministic planner's choice first and then sorted by cost (up to 15
+transport combinations or hotels, 25 restaurants, 20 attractions).
+
+\textbf{Validation and fallbacks.} Every reply is validated before use. If a
+reply is invalid, the system uses a deterministic substitute and counts a
+\emph{fallback}: the rule-based parser for the tracker; the deterministic
+planner's choice for a component agent (for example, when the agent picks a
+hotel over its budget while an affordable one is on the shortlist, repeats a
+restaurant, or misses a required cuisine); and the static rules' action for
+the LLM coordinator (when its reply is unparseable or names an action the
+mask forbids).
+Section~\ref{sec:fallbacks} reports how often this happens.
+
+\subsection{Coordinators}
+\textbf{Always-Global} rebuilds every component on every update, then
+verifies: the ``regenerate everything'' reference.
+
+\textbf{Ask-first rules} are our strongest hand-written baseline. They
+verify the plan first. If it fails, they refresh stale searches (no LLM call)
+and ask at once if the fresh candidates show the update cannot be met.
+Otherwise, for a budget violation they repair components in order of how
+much each could save, verifying after each; for other violations they follow
+a fixed script per update type (for example, search hotels and re-plan the
+hotel after a new house rule). If that fails, they try one global rebuild,
+then ask. We added the ask-first check after the midterm: the earlier rules
+spent one repair request before every non-budget clarification.
+
+\textbf{LLM coordinator.} An LLM picks every action from a structured summary
+of the state: the change, the verifier report, cache freshness, the actions
+taken so far, cost against budget, the same candidate evidence the learned
+policy sees, and the list of allowed actions.
+
+\textbf{Learned coordinator (ours)}, described next.
+
+\section{Learned coordinator}
+\label{sec:learned}
+
+\textbf{Observation.} A 91-dimensional vector of what a deployed coordinator
+can see (details in Appendix~\ref{app:features}): the parsed change (13), the
+latest verifier report (20: whether it is current, whether it passed, 14
+violation kinds, 4 violated components), progress within the turn (44: cache
+freshness, which components changed, whether a rebuild happened, step count,
+last action, action counts, failed checks), and the cost picture (14: costs
+and savings relative to the budget, a cost lower bound, and four
+infeasibility flags from the cached candidates).
+
+\textbf{Action mask.} The policy never takes an action that cannot change
+anything: \act{Verify} while the report is current, a search whose results are
+current, a second global rebuild, or a component re-plan whose inputs (the
+other components and its search results) are unchanged since it last ran. It
+never ends a turn (\act{Stop}, \act{KeepPlan}) before the verifier passes the
+plan, and never keeps the plan after changing it. The LLM coordinator sees
+the same mask as its list of allowed actions.
+
+\textbf{Model.} An MLP with two hidden layers of 256 ReLU units and 12
+outputs; masked logits are set to $-10^9$ before the argmax.
+
+\textbf{Expert.} A privileged scripted expert labels every state. It
+verifies when the report is stale; stops (or keeps the plan) when the plan
+passes; asks when the update is infeasible, after refreshing searches so the
+evidence is observable; otherwise it finds the repair that changes the fewest
+slots using up to three components, by simulating repairs on a copy of the
+environment, and takes its first step; it rebuilds only when no local repair
+works. The expert never takes a masked action (0 of its 8,724 actions on
+train and validation).
+
+\textbf{Training.} We collect states with deterministic stand-in agents (the
+same planners that serve as fallbacks), so training makes no API calls.
+\emph{Behavior cloning (BC)} uses states the expert visits (about 6.5k).
+\emph{Augmentation} injects one random mistake (a wrong repair, rebuild or
+search) into 70\% of expert rollouts and records the expert's recovery
+(about 13.8k states). \emph{DAgger} then runs three rounds in which the
+current policy acts (mixed with the expert with probability
+$\beta = 0.5, 0.25, 0$) and the expert labels every visited state (about 33.5k
+states in total). We train with class-weighted cross-entropy (Adam, learning
+rate $10^{-3}$, 40 epochs, batch 256) on the main and multi-component training
+families, for three seeds; one seed takes about 46\,s on a laptop CPU. The
+reported learned system is BC + augmentation + DAgger (3 rounds), averaged
+over the three seeds.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\textbf{Models.} All runs use one university OpenAI-compatible endpoint. After
+screening 17 models for latency and valid JSON, we chose four from four
+families (Table~\ref{tab:models}). Reasoning models run at
+\texttt{reasoning\_effort=low}; Llama runs at temperature~0.
+
+\begin{table}[t]
+\centering
+\caption{Models (endpoint ids). Price in US\$ per million input / output
+tokens.}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Family & Size (active) & Price \\
+\midrule
+\texttt{glm-5-3-flash} & Z.ai & 320B MoE (18B) & 0.76 / 2.38 \\
+\texttt{mimo-v2-6-pro} & Xiaomi & 1T MoE (42B) & 0.76 / 2.38 \\
+\texttt{gpt-oss-120b} & OpenAI (open) & 117B MoE (5.1B) & 0.04 / 0.17 \\
+\texttt{llama4-maverick-17b} & Meta & $\sim$400B MoE (17B) & 0.20 / 0.80 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Protocol.} We developed on validation only. On 30 validation
+episodes we made two prompt changes, then froze all prompts: the LLM
+coordinator now receives the list of allowed actions (it had been choosing
+masked actions), and the meals and attractions agents are told that each
+place may appear once (51 rejected replies dropped to 0). We then ran every
+system once on the full test split and the test cuts. Every reply is cached by
+prompt, so systems that reach the same state share one reply: the comparison
+is paired, and re-running a finished run costs nothing. The learned
+coordinator is run with all three training seeds.
+
+\textbf{Statistics.} Pairwise differences use a cluster bootstrap over
+episodes (10,000 resamples; turns of one episode are not independent), with
+95\% percentile intervals and two-sided p-values. A learned system's seeds are
+averaged per turn. Excess edits are compared on turns both systems solved.
+
+\textbf{Second setting.} To check robustness, we re-ran every system with
+\texttt{glm-5-3-flash} and \texttt{gpt-oss-120b} at
+\texttt{reasoning\_effort=high}, and with \texttt{llama4-maverick-17b} (no
+reasoning setting) at temperature~0.7.
+
+\textbf{Coverage.} \texttt{mimo-v2-6-pro} is partial: we stopped its reruns
+to free the shared endpoint, so its LLM coordinator on the main split was not
+re-run after the fix (Section~\ref{sec:fix}) and it has no second setting.
+Paired tests therefore use the other three models.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:main} gives the main results and Figure~\ref{fig:tradeoff}
+plots success against tokens.
+
+\begin{table*}[t]
+\centering
+\caption{Live results with four models. Succ.: revision success (\%).
+Exc.: excess edits per solved turn (slots changed beyond the exact minimum).
+Req.: measured LLM requests per turn. Learned: mean of three training seeds.
+--: not run after the fix.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l rrr rrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{GLM-5.3-Flash} & \multicolumn{3}{c}{MiMo-V2.6-Pro}
+& \multicolumn{3}{c}{gpt-oss-120b} & \multicolumn{3}{c}{Llama-4-Maverick} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+System & Succ. & Exc. & Req. & Succ. & Exc. & Req. & Succ. & Exc. & Req. & Succ. & Exc. & Req. \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Main test split (276 episodes, 689 turns)}} \\
+Single agent & 86.1 & 0.41 & 1.00 & 98.3 & 0.06 & 1.00 & 79.8 & 0.21 & 1.00 & 41.9 & 0.66 & 1.00 \\
+Always-Global & 100.0 & 4.17 & 4.97 & 100.0 & 5.40 & 4.97 & 100.0 & 3.82 & 4.97 & 99.9 & 4.14 & 4.97 \\
+Ask-first rules & 100.0 & 1.18 & 1.52 & 100.0 & 1.20 & 1.53 & 100.0 & 1.21 & 1.53 & 99.9 & 1.12 & 1.53 \\
+LLM coordinator & 99.0 & 1.73 & 5.91 & -- & -- & -- & 88.0 & 1.63 & 6.94 & 91.1 & 1.79 & 8.58 \\
+Learned (ours) & 99.9 & 1.19 & 1.53 & 99.8 & 1.21 & 1.54 & 99.9 & 1.22 & 1.54 & 99.8 & 1.12 & 1.54 \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{Multi-component budget cuts (138 episodes, one turn each)}} \\
+Single agent & 92.0 & 2.55 & 1.00 & 97.1 & 0.38 & 1.00 & 79.0 & 3.89 & 1.00 & 47.8 & 3.51 & 1.00 \\
+Always-Global & 100.0 & 7.83 & 5.00 & 100.0 & 7.94 & 5.00 & 100.0 & 6.63 & 5.00 & 100.0 & 7.02 & 5.00 \\
+Ask-first rules & 100.0 & 1.41 & 3.31 & 100.0 & 1.38 & 3.28 & 100.0 & 1.21 & 3.12 & 100.0 & 1.51 & 3.31 \\
+LLM coordinator & 100.0 & 6.00 & 7.21 & 100.0 & 5.48 & 7.05 & 100.0 & 5.29 & 7.30 & 97.8 & 5.54 & 8.75 \\
+Learned (ours) & 95.2 & 1.09 & 2.99 & 95.4 & 0.99 & 2.93 & 97.3 & 0.97 & 2.98 & 97.6 & 0.99 & 3.02 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/tradeoff.png}
+\caption{Revision success against measured tokens per turn, one marker per
+model. Up and to the left is better. On the main split the learned
+coordinator (filled blue) sits on top of the ask-first rules (open gray). The
+single agent's success depends strongly on the model; the LLM coordinator
+spends the most tokens.}
+\label{fig:tradeoff}
+\end{figure*}
+
+\subsection{Q1: multi-agent versus single agent}
+\label{sec:q1}
+
+\textbf{Success.} On the main split, the single agent solves 86.1\%
+(GLM), 98.3\% (MiMo), 79.8\% (gpt-oss) and 41.9\% (Llama) of turns. The
+multi-agent system with ask-first rules or the learned coordinator solves
+99.8--100\% with every model. Paired against the learned coordinator, the
+single agent is 13.8, 20.1 and 57.8 points worse on GLM, gpt-oss and Llama
+(all $p<0.001$). The gap is largest on the held-out fourth turns (single
+agent 37.7--100\%, learned 98.6--100\%) and is partly over-asking: the single
+agent's clarification precision is 30--70\% on GLM, gpt-oss and Llama (it asks
+on feasible turns), against 99\% for the learned coordinator. On the cuts the
+single agent solves 47.8--97.1\% and only 35--95\% of L3 cuts.
+
+\textbf{Cost.} The single agent always makes one request, but that request
+carries the whole database: 4.1--4.7k tokens per turn on the main split,
+against 0.9--1.1k for the learned coordinator (about 4$\times$), and
+4.2--5.2k against 1.9--2.2k on the cuts.
+
+\textbf{Edits.} When the single agent does solve a turn, it changes fewer
+slots than the modular systems on the main split (0.06--0.66 excess edits
+against 1.12--1.22). A component agent re-plans a whole component (for
+example all six meals) even when one slot would do, while the single agent
+can change one slot. On the cuts the order reverses: the single agent makes
+0.38--3.89 excess edits, the learned coordinator 0.97--1.09.
+
+\textbf{More reasoning.} The strongest model (MiMo) nearly closes the gap,
+and so does high reasoning effort (Table~\ref{tab:second}): the single agent
+reaches 98.5\% (GLM) and 95.5\% (gpt-oss) on the main split, and 97--99\% on
+the cuts, using 5.3--7.4k tokens per turn, two to three times the learned
+system at the same effort. Sampling at temperature 0.7 does not help Llama
+(40.9\%).
+
+\textbf{Answer to Q1.} Splitting the work helps most with weaker or
+non-reasoning models, and it is always cheaper in tokens. With a strong model
+or high reasoning effort, a single agent comes within a few points, at two to
+four times the tokens.
+
+\subsection{Q2: coordinators on the main split}
+\label{sec:q2main}
+
+\textbf{Learned versus rules.} The learned coordinator and the ask-first rules
+are tied: success differs by $-0.1$ points ($p=0.73$ on all three models),
+requests by at most $+0.01$ per turn, and excess edits by $+0.01$
+(not significant). Both keep 96\% of untouched slots.
+
+\textbf{Learned versus LLM coordinator.} The learned coordinator solves 0.9
+($p=0.02$), 11.9 and 8.6 ($p<0.001$) points more turns on GLM, gpt-oss and
+Llama, with 4.4, 5.4 and 7.0 fewer requests per turn and 0.29--0.68 fewer
+excess edits (all $p<0.001$). The LLM coordinator costs 4.6--7.1k tokens per
+turn. Its failures are wasted steps and wrong clarification calls: on Llama,
+8.4\% of turns time out and it misses 30\% of infeasible turns; on gpt-oss,
+39\% of its clarification requests come on turns it could have solved.
+
+\textbf{Always-Global.} Rebuilding everything solves 99.9--100\% of turns,
+but makes 3.8--5.4 unneeded changes per turn and keeps only 56--69\% of the
+slots the update did not touch. With live agents, a rebuild rarely returns
+the same hotel and restaurants, so the user loses choices they had accepted.
+
+\subsection{Q2: multi-component budget cuts}
+\label{sec:q2cuts}
+
+The cuts separate the coordinators (Table~\ref{tab:main}, lower half;
+Table~\ref{tab:paired}). Always-Global and the LLM coordinator solve almost
+every cut, but change 5.3--7.9 slots per cut that did not need to change and
+keep only 19--63\% of untouched slots. The ask-first rules solve every cut
+with 1.21--1.51 excess edits. The learned coordinator makes the fewest
+excess edits (0.97--1.09), keeps every untouched slot, and uses the fewest
+requests (0.14--0.32 fewer than the rules, 4.2--5.7 fewer than the LLM
+coordinator), but solves 2.4--4.8 points fewer cuts than the rules
+($p\le0.034$). The gap is in L3 cuts, which need three components repaired:
+84--92\% for the learned coordinator against 100\% for the rules. Its remaining
+failures are clarification requests on cuts that can be met (its
+clarification precision is 62--85\%) and a few timeouts (0.7--1.9\% of cuts).
+Section~\ref{sec:fix} explains why.
+
+\begin{table}[t]
+\centering
+\caption{Paired differences, learned coordinator minus another system
+(cluster bootstrap over episodes). Success in points; requests per turn.
+\ns: not significant ($p\ge0.05$); every other difference has $p<0.05$.}
+\label{tab:paired}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll rrr@{}}
+\toprule
+vs.\ & & GLM & gpt-oss & Llama \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Main split}} \\
+Rules & success & $-0.1$\ns & $-0.1$\ns & $-0.1$\ns \\
+LLM coord. & success & $+0.9$ & $+11.9$ & $+8.6$ \\
+ & requests & $-4.38$ & $-5.40$ & $-7.05$ \\
+Single agent & success & $+13.8$ & $+20.1$ & $+57.8$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Multi-component cuts}} \\
+Rules & success & $-4.8$ & $-2.7$ & $-2.4$ \\
+ & requests & $-0.32$ & $-0.14$ & $-0.29$ \\
+ & excess edits & $-0.29$ & $-0.28$ & $-0.57$ \\
+LLM coord. & success & $-4.8$ & $-2.7$ & $-0.2$\ns \\
+ & excess edits & $-5.19$ & $-4.50$ & $-4.65$ \\
+Single agent & success & $+3.1$\ns & $+18.4$ & $+49.8$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{A worked example}
+\label{sec:example}
+
+Figure~\ref{fig:example} shows one test cut (San Jose to Las Vegas, four
+travelers, budget lowered from \$13,900 to \$3,300) with GLM-5.3-Flash. The
+exact solver says three slots must change: both transport legs and the
+hotel. The learned coordinator re-plans the hotel, verifies, re-plans
+transport, verifies, re-plans the hotel again with the money transport freed,
+verifies and stops: three slots changed, four LLM requests (tracker plus
+three agents). The rules follow the same path but re-plan meals instead of
+the hotel in the last step, changing six meals that already fit. The LLM
+coordinator and Always-Global rebuild everything.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/example.png}
+\caption{One budget cut (\$13,900 $\to$ \$3,300), four coordinators. A colored
+cell is a slot the coordinator changed; three changes are needed. chg.:
+slots changed; req.: LLM requests. All four solve the cut.}
+\label{fig:example}
+\end{figure}
+
+\subsection{A live-only failure and its fix}
+\label{sec:fix}
+
+\textbf{Symptom.} In our first live runs, the learned coordinator timed out on
+3.4--8.5\% of cuts: it repeated \act{ReplanLocalAccommodation} $\to$
+\act{Verify} until the 10-step limit.
+
+\textbf{Cause.} A component agent sees only the constraints, its shortlist and
+the other components. After a re-plan that did not help, nothing it depends
+on has changed, so repeating it sends the same request and gets the same
+reply. Offline this never happens: the deterministic agent always takes the
+cheapest option, so the policy never saw a repair that does not help.
+
+\textbf{Fix.} Two structural mask rules (Section~\ref{sec:learned}), developed
+on the validation cuts with GLM only: (1) no action that cannot change
+anything, generalizing the old rule against back-to-back repeats; (2) no ending
+a turn before the verifier passes the plan. Because the expert never takes a
+masked action, the mask removes nothing the policy imitates; we retrained all
+models with the same recipe. On validation, L3 success rose from 84.4--86.7\%
+to 95.6\%.
+
+\textbf{Effect on test} (Table~\ref{tab:fix}). Paired on the same turns,
+success on the cuts rose by 2.7 points for GLM ($p=0.003$) and 1.5 for MiMo
+($p=0.03$); the gains of 0.5 and 0.7 for gpt-oss and Llama are not
+significant. Requests fell on every model, and timeouts fell to 0.7--1.9\%.
+Main-split success rose from 99.2--99.5\% to 99.8--99.9\%.
+
+\begin{table}[t]
+\centering
+\caption{The mask fix on the test cuts, before $\to$ after. $\Delta$: paired
+success change in points with 95\% interval.}
+\label{tab:fix}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l lll l@{}}
+\toprule
+Model & Success & L3 & Timeouts & $\Delta$ success \\
+\midrule
+GLM & 92.5$\to$95.2 & 78$\to$84 & 8.5$\to$1.9 & $+2.7$ [0.7, 5.1] \\
+MiMo & 94.0$\to$95.4 & 81$\to$85 & 6.3$\to$0.7 & $+1.5$ [0.2, 3.1] \\
+gpt-oss & 96.9$\to$97.3 & 90$\to$91 & 3.4$\to$1.7 & $+0.5$ [$-0.5$, 1.7] \\
+Llama & 96.9$\to$97.6 & 90$\to$92 & 3.4$\to$1.0 & $+0.7$ [$-0.2$, 2.2] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{What remains.} After one hotel re-plan, a live agent sometimes keeps a
+hotel that is not the cheapest (no option fits the share of the budget it was
+given, so any choice is accepted). The plan still fails, and the policy asks
+instead of repairing the next component. The expert never needs a second
+round of repairs or a rebuild on this data, so the policy has no example of
+what to do in that state, and a mask cannot supply one. DAgger on states
+visited with live agents could.
+
+\subsection{Second setting: more reasoning and sampling}
+\label{sec:second}
+
+Table~\ref{tab:second} repeats the comparison at high reasoning effort (GLM,
+gpt-oss) and with sampling (Llama, temperature 0.7). Three things change.
+(1) The single agent and the LLM coordinator improve the most: with GLM and
+gpt-oss the single agent reaches 95.5--98.5\% on the main split, and the LLM
+coordinator on gpt-oss goes from 88.0\% to 98.3\%. (2) The modular systems
+with rules or the learned coordinator were already near 100\% on the main
+split; high effort multiplies their tokens by 1.4--2.5 and changes success by
+less than a point.
+(3) On the cuts, the learned coordinator does not gain (94.7\% on both
+models), so its gap to the rules widens to 5.3 points ($p<0.001$). Sampling
+changes every Llama system by less than three points, so our single-run
+numbers are not dominated by sampling noise.
+
+\begin{table*}[t]
+\centering
+\caption{Second setting. Each cell: revision success in the first setting
+$\to$ second setting (\%), with measured tokens per turn in the second setting.
+GLM and gpt-oss: reasoning effort low $\to$ high. Llama: temperature 0 $\to$
+0.7.}
+\label{tab:second}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l lll lll@{}}
+\toprule
+& \multicolumn{3}{c}{Main split} & \multicolumn{3}{c}{Multi-component cuts} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+System & GLM & gpt-oss & Llama & GLM & gpt-oss & Llama \\
+\midrule
+Single agent & 86.1$\to$98.5 (5.3k) & 79.8$\to$95.5 (7.4k) & 41.9$\to$40.9 (4.1k) & 92.0$\to$99.3 (6.0k) & 79.0$\to$97.1 (7.4k) & 47.8$\to$44.9 (4.4k) \\
+Always-Global & 100$\to$100 (4.7k) & 100$\to$100 (9.5k) & 99.9$\to$99.9 (3.0k) & 100$\to$100 (4.9k) & 100$\to$100 (8.2k) & 100$\to$100 (3.3k) \\
+Ask-first rules & 100$\to$100 (1.7k) & 100$\to$100 (2.8k) & 99.9$\to$99.9 (0.9k) & 100$\to$100 (3.2k) & 100$\to$100 (5.4k) & 100$\to$100 (2.2k) \\
+LLM coordinator & 99.0$\to$99.4 (5.7k) & 88.0$\to$98.3 (8.6k) & 91.1$\to$93.0 (6.9k) & 100$\to$100 (8.0k) & 100$\to$100 (11.2k) & 97.8$\to$97.8 (7.7k) \\
+Learned (ours) & 99.9$\to$99.5 (1.7k) & 99.9$\to$100 (2.8k) & 99.8$\to$99.8 (0.9k) & 95.2$\to$94.7 (2.6k) & 97.3$\to$94.7 (4.7k) & 97.6$\to$98.3 (1.9k) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{An LLM as the DAgger teacher}
+\label{sec:teacher}
+
+The scripted expert is privileged: it simulates repairs on a copy of the
+environment, which is not possible with stochastic live agents. We therefore
+tried the LLM coordinator (GLM, low effort, under the current mask) as the
+teacher in the same recipe. To finish in time, both teachers used the first
+30\% of each training family. The LLM teacher produced 50,370 labels from
+7,891 billed calls; 6\% of its choices were invalid and replaced by the rules'
+action. Students reach 92--93\% training accuracy on its labels, against 99\%
+on the expert's: the LLM is a less consistent teacher.
+
+\begin{table}[t]
+\centering
+\caption{Expert-taught versus LLM-taught coordinators, 30\% of training data,
+three seeds. Live: success on GLM / gpt-oss / Llama. Excess: excess edits
+per turn on the live cuts.}
+\label{tab:teacher}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Expert-taught & LLM-taught \\
+\midrule
+Live main, success & 97.7 / 98.2 / 97.8 & 99.3 / 99.2 / 99.2 \\
+Live cuts, success & 95.4 / 97.8 / 97.8 & 100 / 100 / 99.5 \\
+Live cuts, excess & 1.15 / 1.03 / 1.10 & 6.22 / 5.22 / 5.57 \\
+Live cuts, requests & 2.99 / 2.99 / 3.04 & 4.29 / 4.30 / 4.32 \\
+Offline main, calls & 0.74 & 1.44 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The student copies its teacher} (Table~\ref{tab:teacher}). The LLM
+coordinator often rebuilds, so its student does too. It solves the hard cuts
+the expert-taught student gives up on (+4.6 points on GLM, $p=0.002$; +2.2
+and +1.7, not significant), and gains 1.0--1.6 points on the main split
+(all $p<0.05$). But it pays 1.2--1.3 more requests per cut and 4.3--5.3 more
+excess edits, keeping only 36--62\% of untouched slots. Success went up; the
+efficiency that motivates a learned coordinator went down. A teacher that
+rebuilds only when local repairs are exhausted is the natural next step.
+
+\subsection{Fallbacks}
+\label{sec:fallbacks}
+
+Fallbacks are part of the modular design, so we report them for every run
+(Appendix~\ref{app:fallbacks}). On the main split, 2.8--15.4\% of the LLM
+requests of Always-Global, the rules and the learned coordinator end in a
+fallback, depending mostly on the model (gpt-oss highest); on the cuts,
+0.9--6.6\%. Most come from two agents. The
+accommodation agent picks a hotel over its budget while an affordable one is
+on its shortlist; the meals agent repeats a restaurant, misses a required
+cuisine, or exceeds the meal budget. Tracker fallbacks are rare (at most 9
+per run). The LLM coordinator adds its own: on the main split, 943 of Llama's
+coordinator replies were rejected (unparseable, or an action outside the
+allowed list the prompt gives), and 20\% of that run's requests fell back.
+
+Two consequences matter for reading the results. First, the multi-agent
+systems are partly protected by deterministic safeguards that the single
+agent does not have: an invalid single-agent plan is scored as it is (only
+an unusable reply, 0.6--1.4\% of MiMo's requests and none for the other
+models, leaves the plan unchanged). This protection exists because each agent chooses from a
+checkable shortlist, which we consider part of the design rather than a
+confound, but it means the Q1 gap is not purely about the LLM's reasoning.
+Second, the learned coordinator and the rules have nearly identical fallback
+rates (for example 4.4\% each on GLM), so fallbacks do not explain the
+differences between coordinators.
+
+\subsection{Cost}
+\label{sec:cost}
+
+All live runs, including superseded runs and the stopped MiMo reruns, took
+about 87,800 billed requests (82.5M input and 26.2M output tokens) and cost
+\$62.87 at the endpoint's list price (Appendix~\ref{app:cost}). Training the
+expert-taught coordinators costs nothing; the LLM teacher cost 7,891 calls.
+
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{No non-budget multi-component test family.} Our multi-component family
+contains only budget cuts. We did not build a test family where a non-budget
+update (for example a new house rule together with a cuisine requirement)
+forces several components to change, so the learned coordinator's edit
+efficiency on such updates is untested.
+
+\textbf{Distribution shift.} The learned coordinator is trained against
+deterministic agents and deployed with live ones. This caused the failure in
+Section~\ref{sec:fix} and the remaining gap on L3 cuts. DAgger with live
+agents would address it but needs a teacher that can label live states; the
+scripted expert cannot, and the LLM teacher copies the LLM's preference for
+rebuilding.
+
+\textbf{Single runs and shared replies.} Fixed systems are run once per model;
+only the learned coordinator has three seeds. Cached replies make
+comparisons paired but do not sample the LLM's variance. The temperature-0.7
+run suggests this matters little for Llama, but we did not repeat it for other
+models.
+
+\textbf{Coverage.} MiMo is partial (Section~\ref{sec:setup}). All models come
+from one university endpoint. Trips are three-day, single-city, in English,
+and user messages come from templates; real users phrase updates more
+freely, and the tracker would see harder inputs.
+
+\textbf{Fallbacks.} We report but do not ablate the safeguards: we did not
+measure the multi-agent systems with fallbacks disabled.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+For revising travel plans under changing constraints, splitting the work
+among small LLM agents, with a cheap coordinator deciding who acts, was more
+reliable than one LLM rewriting the plan, and four times cheaper in tokens.
+The single agent closes most of the gap only with strong models or high
+reasoning effort, at two to four times the tokens. Among coordinators, a
+small network learned by imitation matches carefully written rules on
+ordinary updates, beats an LLM coordinator in both success and cost, and
+makes the fewest unneeded changes on hard budget cuts. It still solves fewer
+of those cuts than the rules, because its expert never demonstrated a second
+round of repairs. The main lesson for learned coordination is that the
+training distribution must include what live agents do, not only what an
+ideal agent would do.
+
+\textbf{Code and data.} Code, the derived benchmark, trained models, prompts,
+run logs and the reply cache are at
+\url{https://github.com/onetrickollie/taskflow-travel}; the project site is
+\url{https://onetrickollie.github.io/taskflow-travel/}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Offline results}
+\label{app:offline}
+
+Before the live runs, we compared coordinators with deterministic agents and a
+simulated cost model (one simulated LLM call per component re-plan, four per
+rebuild); Table~\ref{tab:offline} gives the final numbers, after the mask fix.
+Offline, the ask-first rules match the expert in calls and success. The
+learned coordinator's offline edge over the rules is edit efficiency on
+multi-component cuts (0.81 against 1.03 excess edits), not call count.
+Forced-mistake recovery (the evaluator forces one wrong action, and we check
+whether the coordinator still solves the turn) is 97--100\% for every learned
+variant; before the mask fix, plain BC recovered 90--96\% and augmentation was
+needed. All learned variants solve 100\% of held-out fourth turns.
+
+\begin{table}[h]
+\centering
+\caption{Offline results, test split, deterministic agents. Calls: simulated
+LLM calls per turn. @1: success with at most one call per turn. Cuts:
+multi-component family. Learned: mean of three seeds.}
+\label{tab:offline}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l rrr rr@{}}
+\toprule
+& \multicolumn{3}{c}{Main split} & \multicolumn{2}{c}{Cuts} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+System & Succ. & Calls & @1 & Succ. & Exc. \\
+\midrule
+Always-Global (det.) & 100.0 & 4.19 & -- & 100.0 & 4.71 \\
+Static rules & 100.0 & 0.95 & 72.4 & 100.0 & 5.94 \\
+Cost-aware rules & 100.0 & 0.84 & 79.7 & 100.0 & 1.03 \\
+Ask-first rules & 100.0 & 0.71 & 98.5 & 100.0 & 1.03 \\
+BC & 100.0 & 0.72 & 97.9 & 100.0 & 0.83 \\
+BC + aug + DAgger (3) & 99.9 & 0.72 & 97.9 & 99.8 & 0.81 \\
+Scripted expert & 100.0 & 0.71 & 98.5 & 100.0 & 0.78 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Observation features}
+\label{app:features}
+
+The 91 features, all computable at deployment time (no simulation):
+\begin{itemize}
+\item \textbf{Change (13):} operation one-hot (4), target one-hot (7), ``no
+  change parsed'', ``budget decreased''.
+\item \textbf{Verifier (20):} report current, report passed, 14 violation
+  kinds (budget, room type, house rule, cuisine, transport rule, rating,
+  cost priority, quality priority, invalid entity, transport conflict,
+  minimum nights, duplicate restaurant, duplicate attraction, incomplete), 4
+  violated components.
+\item \textbf{Progress (44):} 3 search caches current, 4 components changed
+  this turn, a rebuild happened, step one-hot (10), last action one-hot (13,
+  including ``none''), per-action counts (12, capped at 3), failed
+  verifications (capped at 3).
+\item \textbf{Cost and feasibility (14):} 8 ratios to the effective budget
+  (plan total; transport, accommodation and meal costs; possible savings in
+  each of the three; a cost lower bound from cached candidates), clipped to
+  $[-10, 10]$; 2 flags (lower bound over budget, plan over budget); 4
+  infeasibility flags (no hotel candidate, no transport, a required cuisine
+  not covered, fewer than six restaurants).
+\end{itemize}
+
+\section{Fallback rates}
+\label{app:fallbacks}
+
+\begin{table}[h]
+\centering
+\caption{Share of LLM requests that ended in a fallback (\%), first setting.
+--: not run after the fix.}
+\label{tab:fallbacks}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l rrrr@{}}
+\toprule
+System & GLM & MiMo & gpt-oss & Llama \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Main split}} \\
+Single agent & 0.0 & 0.6 & 0.0 & 0.0 \\
+Always-Global & 3.8 & 4.1 & 13.5 & 5.8 \\
+Ask-first rules & 4.4 & 2.9 & 15.4 & 8.3 \\
+LLM coordinator & 8.4 & -- & 8.7 & 20.0 \\
+Learned (ours) & 4.4 & 2.8 & 15.3 & 8.3 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Multi-component cuts}} \\
+Single agent & 0.0 & 1.4 & 0.0 & 0.0 \\
+Always-Global & 0.9 & 1.3 & 4.5 & 2.3 \\
+Ask-first rules & 2.0 & 2.0 & 5.8 & 2.4 \\
+LLM coordinator & 0.8 & 1.2 & 2.8 & 5.3 \\
+Learned (ours) & 1.7 & 1.7 & 6.6 & 1.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cost of the live runs}
+\label{app:cost}
+
+\begin{table}[h]
+\centering
+\caption{Billed requests and cost per model, all live runs (validation and
+smoke runs excluded; superseded runs included). Costs are rounded per period,
+so the rows sum to \$62.86.}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}l rr@{}}
+\toprule
+Model & Requests & Cost (US\$) \\
+\midrule
+\texttt{glm-5-3-flash} & 28,006 & 33.60 \\
+\texttt{mimo-v2-6-pro} & 14,408 & 18.41 \\
+\texttt{gpt-oss-120b} & 19,988 & 2.99 \\
+\texttt{llama4-maverick-17b} & 25,427 & 7.86 \\
+\midrule
+Total & 87,829 & 62.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\input{contribution}
+
+\end{document}
