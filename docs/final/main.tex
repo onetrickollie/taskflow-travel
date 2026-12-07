@@ -25,6 +25,11 @@
 
 \newcommand{\act}[1]{\textsc{#1}}
 \newcommand{\ns}{\textsuperscript{n.s.}}
+% Shrink a table to the column width only if it is wider (never enlarge).
+\newsavebox{\fitbox}
+\newcommand{\fitcol}[1]{\sbox{\fitbox}{#1}%
+  \ifdim\wd\fitbox>\columnwidth\resizebox{\columnwidth}{!}{\usebox{\fitbox}}%
+  \else\usebox{\fitbox}\fi}
 
 \icmltitlerunning{TaskFlow-Travel: Final Report}
 
@@ -193,8 +198,8 @@ ground transport, hotels, restaurants, attractions).
 \textbf{Updates.} Each episode starts from a valid plan, followed by 1--4
 user messages. Each message makes one update of four kinds (add, delete,
 replace, reprioritize) to one of seven targets: budget, room type, house
-rule, cuisine, transport rule, minimum restaurant rating, and a cost-versus-
-quality priority. Messages are generated from templates. Some updates cannot
+rule, cuisine, transport rule, minimum restaurant rating, and a
+cost-versus-quality priority. Messages are generated from templates. Some updates cannot
 be met with the trip's database; then the correct response is to ask the user
 (\act{AskClarification}) and keep the plan.
 
@@ -370,7 +375,7 @@ tokens.}
 \label{tab:models}
 \small
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\fitcol{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 Model & Family & Size (active) & Price \\
@@ -399,8 +404,7 @@ episodes (10,000 resamples; turns of one episode are not independent), with
 averaged per turn. Excess edits are compared on turns both systems solved.
 
 \textbf{Second setting.} To check robustness, we re-ran every system with
-\texttt{glm-5-3-flash} and \texttt{gpt-oss-120b} at
-\texttt{reasoning\_effort=high}, and with \texttt{llama4-maverick-17b} (no
+GLM and gpt-oss at high reasoning effort, and with Llama (which has no
 reasoning setting) at temperature~0.7.
 
 \textbf{Coverage.} \texttt{mimo-v2-6-pro} is partial: we stopped its reruns
@@ -542,7 +546,7 @@ Section~\ref{sec:fix} explains why.
 \label{tab:paired}
 \small
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\fitcol{%
 \begin{tabular}{@{}ll rrr@{}}
 \toprule
 vs.\ & & GLM & gpt-oss & Llama \\
@@ -620,7 +624,7 @@ success change in points with 95\% interval.}
 \label{tab:fix}
 \small
 \setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\fitcol{%
 \begin{tabular}{@{}l lll l@{}}
 \toprule
 Model & Success & L3 & Timeouts & $\Delta$ success \\
@@ -701,7 +705,7 @@ per turn on the live cuts.}
 \label{tab:teacher}
 \small
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\fitcol{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 & Expert-taught & LLM-taught \\
@@ -804,10 +808,11 @@ round of repairs. The main lesson for learned coordination is that the
 training distribution must include what live agents do, not only what an
 ideal agent would do.
 
+{\raggedright
 \textbf{Code and data.} Code, the derived benchmark, trained models, prompts,
 run logs and the reply cache are at
 \url{https://github.com/onetrickollie/taskflow-travel}; the project site is
-\url{https://onetrickollie.github.io/taskflow-travel/}.
+\url{https://onetrickollie.github.io/taskflow-travel/}.\par}
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}
@@ -837,7 +842,7 @@ multi-component family. Learned: mean of three seeds.}
 \label{tab:offline}
 \small
 \setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
+\fitcol{%
 \begin{tabular}{@{}l rrr rr@{}}
 \toprule
 & \multicolumn{3}{c}{Main split} & \multicolumn{2}{c}{Cuts} \\
