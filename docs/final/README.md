@@ -16,7 +16,8 @@ Overleaf needs `main.tex`, `contribution.tex`, `references.bib`, the `.sty` and
 
 ## Before submitting
 
-- Fill in `contribution.tex` (one line per member) and have every member
+- `contribution.tex` is drafted from the commit history; Yusong Liu, Zhuyu Lu
+  and Guangyu Hou must correct their own lines, and every member must
   approve it.
 
 ## Regenerating numbers and figures

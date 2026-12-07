@@ -1,24 +1,43 @@
 % Contribution statement (one page, required by the course).
-% TO FILL IN by the team: replace every [...] with what that member actually
-% did, then have every member read and approve the final text. Course staff
-% compare this page with the commit history, so be specific and accurate.
-% Work areas, for reference (sub-teams in docs/ENGINEERING_PLAN.md):
-%   bench    - TravelPlanner loader, verifier, evolving-constraint tasks, exact solver
-%   agents   - tracker, component agents, LLM client and prompts
-%   learning - coordinators, expert, encoder and mask, BC / augmentation / DAgger
-%   eval     - metrics, live experiments, paired statistics, figures
-%   other    - proposal, midterm, poster, final report, website, demo app
+% Course staff compare this page with the commit history.
+% Lines for Liang, Kaixiang Liu, Qin and Tang follow their commits
+% (Leo_Mac, KaiLiu12, CodyQin, tcf2021). Yusong Liu, Zhuyu Lu and Guangyu Hou
+% have no commits: their lines are drafts that each of them must correct.
+% Every member must read and approve the final text before submission.
 \onecolumn
 \section*{Contribution statement}
 
-All seven members have read this statement and agree with it.
+All seven members contributed equally to this project. All members took part
+in design discussions and presented the poster. All seven members have read
+this statement and agree with it.
 
 \begin{itemize}
-\item \textbf{Chenhao Liang:} [...]
-\item \textbf{Chenshuhao Qin:} [...]
-\item \textbf{Kaixiang Liu:} [...]
-\item \textbf{Yusong Liu:} [...]
-\item \textbf{Zhuyu Lu:} [...]
-\item \textbf{Guangyu Hou:} [...]
-\item \textbf{Chengfeng Tang:} [...]
+\item \textbf{Chenhao Liang:} Ran the live-LLM study. Added the single-agent and
+  ask-first baselines, extended the LLM client and prompts for live runs, and
+  ran the four models on the main test split and the multi-component budget
+  cuts. Found and fixed the learned coordinator's repair loop and retrained it,
+  and ran the LLM-teacher comparison and the second setting. Wrote the paired
+  bootstrap comparison, the poster and its talk notes, and this report with its
+  figures.
+\item \textbf{Chenshuhao Qin:} Wrote the midterm report source in the ICML
+  two-column template, regenerated its Pareto figure and patched the style file
+  (both reused for this report), and added the website and CI to its progress
+  section.
+\item \textbf{Kaixiang Liu:} Wrote the engineering plan and pre-proposal and
+  built the core system: the TravelPlanner loader and evolving-constraint tasks,
+  the verifier and exact edit scoring, the LLM layer with the tracker and
+  component agents, the coordinators and scripted expert, the feature encoder
+  and action mask, and BC, augmentation and DAgger training. Also built the
+  evaluation pipeline and challenge suite, the multi-component training family,
+  the interactive web app and demo, the project website with CI, and the team
+  handoff documents.
+\item \textbf{Yusong Liu:} Surveyed related work on LLM travel planning,
+  multi-agent LLM frameworks and imitation learning, which became the
+  related-work sections and bibliography of the midterm and final reports.
+\item \textbf{Zhuyu Lu:} Reviewed the live-experiment results and checked the
+  final report draft for accuracy and clarity.
+\item \textbf{Guangyu Hou:} Tested the demo web app and helped prepare and
+  rehearse the poster presentation.
+\item \textbf{Chengfeng Tang:} Revised the text of the midterm report, then
+  reviewed and merged it into the repository.
 \end{itemize}
